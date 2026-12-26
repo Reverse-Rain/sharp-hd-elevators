@@ -28,11 +28,14 @@ function playhead(i, hold, into, out) {
 
 /* ---------- labels on the exploded lift ---------- */
 const NAMES = { operator: ['Door drive', 1], roof: ['Cabin roof', 1], panel: ['Control panel', 1], doors: ['Doors', -1], floor: ['Platform', -1], sling: ['Car frame', -1] };
-let anchors = null; const tags = Object.entries(NAMES).map(([k, [label, side]]) => { const e = document.createElement('span'); e.className = 'tag' + (side < 0 ? ' left' : ''); e.textContent = label; $('.tags').append(e); return { k, e, side }; });
+let anchors = null; const tags = Object.entries(NAMES).map(([k, [label, side]]) => { const e = document.createElement('span'); e.className = 'tag' + (side < 0 ? ' left' : ''); const b = document.createElement('b'); b.textContent = label; e.append(b); $('.tags').append(e); return { k, e, b, side }; });
 fetch('film/parts.json').then(r => r.json()).then(j => { anchors = j; }).catch(() => {});
 function label(frame, r, on) {
   $('.tags').classList.toggle('on', on && !!anchors); if (!on || !anchors) return; const a = anchors[clamp(Math.round(frame), 0, SHOTS.parts - 1)]; if (!a) return;
-  tags.forEach(({ k, e }) => { const [x, y] = a[k]; e.style.transform = `translate(${(r[0] + x * r[2]).toFixed(1)}px,${(r[1] + y * r[3]).toFixed(1)}px)`; });
+  const edge = $('.panel ol').getBoundingClientRect().left - 14, spots = tags.map(q => ({ ...q, x: r[0] + a[q.k][0] * r[2], y: r[1] + a[q.k][1] * r[3], dy: 0, w: q.b.offsetWidth }));
+  // names that would sit on top of each other move apart, and lines get shorter before a name reaches the floor buttons
+  for (const side of [1, -1]) { const q = spots.filter(p => p.side === side).sort((m, n) => m.y - n.y); for (let i = 1; i < q.length; i++) { const need = 26 - (q[i].y + q[i].dy - q[i - 1].y - q[i - 1].dy); if (need > 0) { q[i - 1].dy -= need / 2; q[i].dy += need / 2; } } }
+  spots.forEach(({ e, side, x, y, dy, w }) => { const len = side > 0 ? clamp(edge - x - w - 16, 8, 58) : 58; e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; e.style.setProperty('--len', len.toFixed(1) + 'px'); e.style.setProperty('--dy', dy.toFixed(1) + 'px'); e.style.setProperty('--line', Math.hypot(len, dy).toFixed(1) + 'px'); e.style.setProperty('--turn', (Math.atan2(dy, len) * side).toFixed(3) + 'rad'); });
 }
 
 /* ---------- interface ---------- */
@@ -76,7 +79,7 @@ if (!film) {
     const order = [...new Set([...REEL.slice(here), ...REEL])]; for (const s of order) await film.load(s, { lanes: 6 }); root.dataset.film = 'complete';
   }
   const size = () => { const w = root.clientWidth, h = $('#film').clientHeight; if (film.resize(w, h, ratio)) reel(); measure(); };
-  let start = 0, y = scrollY, last = performance.now(), dir = 0, closeUp = 0, slow = 0, seen = 0, lastW = 0, lastH = 0; const look = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
+  let start = 0, y = scrollY, last = performance.now(), dir = 0, closeUp = 0, rest = 0, slow = 0, seen = 0, lastW = 0, lastH = 0; const look = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
   size(); lastW = innerWidth; lastH = innerHeight; addEventListener('resize', () => { if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140) { lastW = innerWidth; lastH = innerHeight; size(); } });
   if (matchMedia('(pointer: fine)').matches && !calm) addEventListener('pointermove', e => { aim.x = e.clientX / innerWidth * 2 - 1; aim.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   reel();
@@ -84,12 +87,14 @@ if (!film) {
   const frame = t => {
     const raw = t - last, dt = Math.min(.05, raw / 1000); last = t; const before = y; y = calm ? scrollY : y + (scrollY - y) * (1 - Math.exp(-8 * dt)); if (Math.abs(scrollY - y) < .3) y = scrollY;
     const v = (y - before) / Math.max(dt, .004); dir += (clamp(v / 300, -1, 1) - dir) * .2; look.x += (aim.x - look.x) * .05; look.y += (aim.y - look.y) * .05;
-    const pos = position(y), { i } = pos, travel = calm ? Math.round(pos.travel) : ease(pos.travel), s = t / 1000, sway = calm ? 0 : Math.sin(s * .45) * .9;
+    const pos = position(y), { i } = pos, travel = calm ? Math.round(pos.travel) : ease(pos.travel), s = t / 1000; rest += ((Math.abs(v) < 6 ? 1 : 0) - rest) * (1 - Math.exp(-6 * dt));
+    // when scrolling stops, glide onto one whole frame, so the picture is sharp and never a blend of two
+    const settle = f => lerp(f, Math.round(f), rest);
     const at = (k, hold, into, out) => {
       const n = SHOTS[REEL[k]] - 1, u = calm ? (k === 0 ? 0 : .5) : playhead(k, hold, into, out);
-      if (k === 0) { const intro = start ? ease(clamp((t - start - 350) / 2900)) * OPEN : 0; return { shot: 'doors', frame: calm ? OPEN : lerp(intro, n, ease(clamp(u * 1.9 - .55))) }; }
+      if (k === 0) { const intro = start ? ease(clamp((t - start - 350) / 2900)) * OPEN : 0; return { shot: 'doors', frame: calm ? OPEN : intro < OPEN ? lerp(intro, n, ease(clamp(u * 1.9 - .55))) : settle(lerp(OPEN, n, ease(clamp(u * 1.9 - .55)))) }; }
       if (k === 8) { closeUp += ((farewell ? 0 : into) - closeUp) * (1 - Math.exp(-2.2 * dt)); return { shot: 'doors', frame: OPEN * (1 - ease(clamp(closeUp))) }; }
-      return { shot: REEL[k], frame: clamp(u * n + (k === 1 ? 0 : sway), 0, n) };
+      return { shot: REEL[k], frame: settle(u * n) };
     };
     const a = at(i, pos.hold, 1, pos.travel), b = travel > 0 && i < 8 ? at(i + 1, 0, pos.travel, 0) : null;
     const r = film.draw({ a, b, travel, speed: travel > 0 && travel < 1 ? Math.abs(v) * .035 : 0, time: s, look, dir: v < 0 ? -1 : 1, calm });

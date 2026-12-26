@@ -32,10 +32,10 @@ main { position: relative; z-index: 2; }
 .tags { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .35s; }
 .tags.on { opacity: 1; }
 .tag { position: absolute; left: 0; top: 0; font-size: .875rem; font-weight: 550; white-space: nowrap; line-height: 1; }
-.tag { padding-left: 74px; margin-top: -.5em; }
-.tag::before { content: ''; position: absolute; left: 6px; top: 50%; width: 58px; height: 1px; background: currentColor; transform-origin: left; scale: 0 1; transition: scale .5s var(--rise) .1s; }
+.tag { padding-left: calc(var(--len, 58px) + 16px); margin-top: -.5em; } .tag b { display: block; font-weight: inherit; translate: 0 var(--dy, 0px); }
+.tag::before { content: ''; position: absolute; left: 6px; top: 50%; width: var(--line, 58px); height: 1px; background: currentColor; transform-origin: left; rotate: var(--turn, 0rad); scale: 0 1; transition: scale .5s var(--rise) .1s; }
 .tag::after { content: ''; position: absolute; left: -3px; top: calc(50% - 3px); width: 7px; height: 7px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 12px var(--lamp); }
-.tag.left { padding: 0 74px 0 0; margin-left: -1px; translate: -100% 0; }
+.tag.left { padding: 0 calc(var(--len, 58px) + 16px) 0 0; margin-left: -1px; translate: -100% 0; }
 .tag.left::before { left: auto; right: 6px; transform-origin: right; } .tag.left::after { left: auto; right: -3px; }
 .on .tag::before { scale: 1; }
 

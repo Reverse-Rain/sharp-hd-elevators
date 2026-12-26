@@ -28,7 +28,7 @@ for shot in shots:
         if os.path.exists(b) and os.path.getmtime(b) > os.path.getmtime(p) and '--force' not in sys.argv: continue
         im = finish(p); W, H = im.size; cw = round(H*680/900); x = round(min(W-cw, max(0, W*FOCUS.get(shot, .66)-cw/2))); t = im.crop((x, 0, x+cw, H))
         if H > 900: im, t = im.resize((1600, 900), Image.LANCZOS), t.resize((680, 900), Image.LANCZOS)
-        im.save(a, quality=76, method=4); t.save(b, quality=72, method=4)
+        im.save(a, quality=88, method=4); t.save(b, quality=86, method=4)
 notes = {}
 for f in glob.glob(f'{SRC}/parts*.json'): notes.update(json.load(open(f)))
 if notes: json.dump([notes.get(str(i)) for i in range(max(map(int, notes))+1)], open(f'{DST}/parts.json', 'w'), separators=(',', ':'))

@@ -14,22 +14,25 @@
 body { font: 400 1rem/1.5 Archivo, system-ui, sans-serif; color: var(--ink); background: var(--page); padding: clamp(36px, 5vw, 72px) max(20px, calc((100vw - 1160px) / 2)) clamp(48px, 7vw, 104px); }
 header { text-align: center; margin-bottom: clamp(28px, 3.6vw, 48px); } header p { max-width: 58ch; margin: 14px auto 0; font-size: 1.125rem; color: var(--muted); }
 h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-stretch: 114%; font-weight: 660; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
-ul { list-style: none; padding: 0; display: grid; gap: 9px; } li { position: relative; padding-left: 26px; } li::before, .yes::before { content: ''; position: absolute; left: 2px; top: .42em; width: 13px; height: 6px; border: solid #c47a00; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+ul { list-style: none; padding: 0; display: grid; gap: 5px; } li { position: relative; padding-left: 26px; } li::before, .yes::before { content: ''; position: absolute; left: 2px; top: .42em; width: 13px; height: 6px; border: solid #c47a00; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 
 /* Each plan is a ticket: the card, a line of holes, and the SEO stub. The cut corners of both parts meet and make the round notches */
 .plans { display: grid; grid-template-columns: 1fr 1.42fr; grid-template-rows: auto auto; column-gap: 28px; }
 .ticket { display: grid; grid-row: span 2; grid-template: subgrid / minmax(0, 1fr); row-gap: 0; filter: drop-shadow(0 1px 1px rgb(20 38 46 / .12)) drop-shadow(0 14px 26px rgb(20 38 46 / .09)); }
-.plan { grid-area: 1 / 1; display: grid; align-content: start; gap: 22px; padding: 30px 32px 34px; background: #fff; border-radius: 16px 16px 0 0; mask: radial-gradient(var(--cut) at 0 100%, #0000 97%, #000), radial-gradient(var(--cut) at 100% 100%, #0000 97%, #000); mask-composite: intersect; }
-.stub { grid-area: 2 / 1; display: grid; align-content: start; gap: 12px; padding: 28px 32px 30px; background: #fff3da; border-radius: 0 0 16px 16px; mask: radial-gradient(var(--cut) at 0 0, #0000 97%, #000), radial-gradient(var(--cut) at 100% 0, #0000 97%, #000); mask-composite: intersect; }
+.plan { grid-area: 1 / 1; display: grid; grid-template-rows: auto auto auto 1fr; gap: 16px; padding: 26px 32px 26px; background: #fff; border-radius: 16px 16px 0 0; mask: radial-gradient(var(--cut) at 0 100%, #0000 97%, #000), radial-gradient(var(--cut) at 100% 100%, #0000 97%, #000); mask-composite: intersect; }
+.stub { grid-area: 2 / 1; display: grid; align-content: start; gap: 9px; padding: 22px 32px 20px; background: #fff3da; border-radius: 0 0 16px 16px; mask: radial-gradient(var(--cut) at 0 0, #0000 97%, #000), radial-gradient(var(--cut) at 100% 0, #0000 97%, #000); mask-composite: intersect; }
 .tear { grid-area: 2 / 1; align-self: start; position: relative; z-index: 1; height: 0; } .tear::before { content: ''; position: absolute; left: 24px; right: 24px; top: -4px; height: 8px; background: radial-gradient(circle, var(--page) 3.2px, #0000 3.7px) center / 16px 8px round; }
 .name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } h2 { font-size: 1.5rem; font-stretch: 112%; font-weight: 660; line-height: 1.2; } .tag { padding: 3px 10px; border-radius: 6px; background: var(--lamp); color: var(--ink); font-size: .8125rem; font-weight: 640; }
-.about { color: var(--muted); margin-top: 4px; } .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 3rem; font-stretch: 106%; font-weight: 700; letter-spacing: -.025em; line-height: 1; } .price small { font-size: 1rem; font-stretch: 100%; font-weight: 450; letter-spacing: 0; color: var(--muted); }
-.shot { display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 4 / 3; border: 1px solid var(--line); } .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .7, .2, 1); } .see:hover img { transform: scale(1.025); } .see { display: block; color: inherit; font-weight: 560; text-underline-offset: 4px; text-decoration-thickness: 1px; } .see .shot { margin-bottom: 10px; }
-h3 { font-size: 1rem; font-weight: 680; margin-bottom: 12px; }
+.about { color: var(--muted); margin-top: 4px; } .top { display: flex; justify-content: space-between; align-items: start; gap: 8px 16px; } .price { flex: none; text-align: right; font-size: 2.5rem; font-stretch: 106%; font-weight: 700; letter-spacing: -.025em; line-height: .9; }
+
+.shot { display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 10; border: 1px solid var(--line); } .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .7, .2, 1); } .see:hover img { transform: scale(1.025); } .see { display: block; color: inherit; font-weight: 560; text-underline-offset: 4px; text-decoration-thickness: 1px; } .see .shot { margin-bottom: 8px; }
+h3 { font-size: 1rem; font-weight: 680; margin-bottom: 7px; }
+.stack { align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .875rem; } .stack b { margin-right: 6px; font-weight: 640; } .stack span { padding: 2px 9px; border: 1px solid #b9c8cc; border-radius: 6px; }
+.premium .stack { border-color: rgb(255 255 255 / .16); } .premium .stack span { border-color: rgb(255 255 255 / .34); }
 .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
-.premium .plan { background: var(--night); color: #f4f1ea; } .premium :is(.about, .price small) { color: #b9c2c4; } .premium .shot { border-color: rgb(255 255 255 / .16); aspect-ratio: 1.98 / 1; } .premium .plan li::before { border-color: var(--lamp); }
-.stub .name { justify-content: space-between; } .stub h2 { font-size: 1.25rem; } .stub b { font-size: 1.25rem; font-weight: 700; line-height: 1.2; } .stub small { font-size: .9375rem; font-weight: 500; } .sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; border-top: 1px solid rgb(20 38 46 / .18); font-weight: 560; } .stub li::before { border-color: var(--ink); }
-.premium .stub { background: var(--lamp); } .premium .stub ul { display: block; columns: 2; column-gap: 28px; } .premium .stub li { break-inside: avoid; padding-bottom: 7px; font-size: .9375rem; }
+.premium .plan { background: var(--night); color: #f4f1ea; } .premium .about { color: #b9c2c4; } .premium .shot { border-color: rgb(255 255 255 / .16); aspect-ratio: 2.379 / 1; } .premium .plan li::before { border-color: var(--lamp); }
+.stub .name { justify-content: space-between; } .stub h2 { font-size: 1.25rem; } .stub b { font-size: 1.25rem; font-weight: 700; line-height: 1.2; } .stub small { font-size: .9375rem; font-weight: 500; } .sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 9px; border-top: 1px solid rgb(20 38 46 / .18); font-weight: 560; } .stub li::before { border-color: var(--ink); }
+.premium .stub { background: var(--lamp); } .premium .stub ul { display: block; columns: 2; column-gap: 28px; } .premium .stub li { break-inside: avoid; padding-bottom: 3px; font-size: .9375rem; }
 
 /* comparison */
 .compare { margin-top: clamp(48px, 6vw, 88px); } .compare > h2 { text-align: center; font-size: clamp(1.6rem, 2.6vw, 2.25rem); margin-bottom: clamp(20px, 2.4vw, 32px); }
@@ -39,10 +42,11 @@ thead :is(th, td) { border-top: 0; padding-block: 24px; font-size: 1.1875rem; fo
 .group :is(th, td) { background: #f3f7f7; font-weight: 680; } td:last-child, thead th:last-child { background: #fff8ea; } .group td:last-child { background: #fdecc8; }
 .yes, .no { position: relative; display: inline-block; width: 20px; height: 1.2em; vertical-align: middle; } .yes::before { left: 3px; top: .3em; width: 14px; height: 7px; border-color: #14262e; } .no::before { content: ''; position: absolute; left: 4px; top: 50%; width: 12px; height: 2px; background: #a9b7bb; }
 :focus-visible { outline: 3px solid #c47a00; outline-offset: 3px; border-radius: 8px; } .premium .plan :focus-visible { outline-color: #fff; }
-@media (max-width: 1040px) { .plans { grid-template-columns: 1fr 1.15fr; column-gap: 20px; } .plan, .stub { padding-inline: 24px; } .lists { grid-template-columns: 1fr; } .premium .stub ul { columns: 1; } .premium .shot { aspect-ratio: 16 / 10; } .static { grid-template-rows: auto auto; align-self: start; } }
-@media (max-width: 760px) { .plans { grid-template-columns: 1fr; } .ticket { display: block; } .ticket + .ticket { margin-top: 28px; } .price { font-size: 2.6rem; }
+@media (max-width: 1040px) { .plans { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 28px; } .ticket { grid-row: auto; grid-template: auto auto / minmax(0, 1fr); } .plan { grid-template: auto auto auto / 2fr 3fr; column-gap: 28px; } .top, .stack { grid-column: 1 / -1; } .plan, .stub { padding-inline: 24px; } .premium .shot { aspect-ratio: 16 / 10; } }
+@media (max-width: 760px) { .plans { grid-template-columns: 1fr; } .plan { display: grid; grid-template: none / minmax(0, 1fr); } .lists { grid-template-columns: 1fr; gap: 14px; } .premium .stub ul { columns: 1; } .price { font-size: 2.125rem; }
   th, td { padding: 12px 10px; font-size: .9375rem; } th:first-child { padding-left: 16px; } col.what { width: 37%; } col.a { width: 25%; } .group td { padding-inline: 4px; } thead :is(th, td) { font-size: 1rem; padding-block: 16px; } thead span { font-size: .875rem; } td { font-size: .8125rem; } }
 @media (max-width: 400px) { .plan, .stub { padding-inline: 20px; } }
+@media (max-width: 350px) { .top { flex-wrap: wrap; } .price { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .see:hover img { transform: none; } }
 </style>
 </head>
@@ -55,10 +59,10 @@ thead :is(th, td) { border-top: 0; padding-block: 24px; font-size: 1.1875rem; fo
   <div class="plans">
     <article class="ticket static">
       <div class="plan">
-        <div><div class="name"><h2>Static</h2></div><p class="about">A clear, photo-based company website</p></div>
-        <p class="price">₹5,999 <small>fixed price</small></p>
-        <a class="see" href="v1/"><span class="shot"><img src="shared/preview-static.webp" width="960" height="720" alt="The Static website"></span>View the Static website</a>
+        <div class="top"><div><div class="name"><h2>Static</h2></div><p class="about">Photo-based company website</p></div><p class="price">₹5,999</p></div>
+        <a class="see" href="v1/"><span class="shot"><img src="shared/preview-static.webp" width="960" height="600" alt="The Static website"></span>View the Static website</a>
         <section><h3>Features</h3><ul><li>Complete product and service listing</li><li>WhatsApp and email quotation form</li><li>Optimised for mobile and desktop</li></ul></section>
+        <p class="stack"><b>Technology</b><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
       </div>
       <i class="tear" aria-hidden="true"></i>
       <div class="stub">
@@ -69,13 +73,13 @@ thead :is(th, td) { border-top: 0; padding-block: 24px; font-size: 1.1875rem; fo
     </article>
     <article class="ticket premium">
       <div class="plan">
-        <div><div class="name"><h2>Premium</h2><span class="tag">Recommended</span></div><p class="about">An interactive website that guides visitors through a building by lift</p></div>
-        <p class="price">₹10,499 <small>fixed price</small></p>
-        <a class="see" href="v2/"><span class="shot"><img src="shared/preview-premium.webp" width="960" height="600" alt="The Premium website"></span>View the Premium website</a>
+        <div class="top"><div><div class="name"><h2>Premium</h2><span class="tag">Recommended</span></div><p class="about">Interactive lift journey through a building</p></div><p class="price">₹12,000</p></div>
+        <a class="see" href="v2/"><span class="shot"><picture><source media="(min-width: 1041px)" srcset="shared/preview-premium-wide.webp" width="1280" height="538"><img src="shared/preview-premium.webp" width="960" height="600" alt="The Premium website"></picture></span>View the Premium website</a>
         <div class="lists">
           <section><h3>Features</h3><ul><li>Products presented floor by floor</li><li>WhatsApp and email quotation form</li><li>Direct enquiry link for each lift type</li><li>Floor menu for quick navigation</li><li>One-tap phone and email contact</li><li>Automatic quality adjustment</li></ul></section>
           <section><h3>Design</h3><ul><li>Animated scenes in place of photos</li><li>Lift door opening and closing</li><li>Animated cabins and escalators</li><li>Exploded view of lift components</li><li>Real-time surface reflections</li><li>Journey across all seven Emirates</li></ul></section>
         </div>
+        <p class="stack"><b>Technology</b><span>Three.js</span><span>WebGL</span><span>GLSL</span><span>Blender</span><span>JavaScript</span><span>HTML</span><span>CSS</span></p>
       </div>
       <i class="tear" aria-hidden="true"></i>
       <div class="stub">
@@ -89,7 +93,7 @@ thead :is(th, td) { border-top: 0; padding-block: 24px; font-size: 1.1875rem; fo
     <h2>Plan comparison</h2>
     <table>
       <colgroup><col class="what"><col class="a"><col></colgroup>
-      <thead><tr><td></td><th scope="col">Static<span>₹5,999</span></th><th scope="col">Premium<span>₹10,499</span></th></tr></thead>
+      <thead><tr><td></td><th scope="col">Static<span>₹5,999</span></th><th scope="col">Premium<span>₹12,000</span></th></tr></thead>
     <tbody>
       <tr class="group"><th scope="rowgroup">Features</th><td></td><td></td></tr>
       <tr><th scope="row">Complete product and service listing</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>

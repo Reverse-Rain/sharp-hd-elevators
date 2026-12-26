@@ -3,105 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHARP HD: choose your website</title>
+<title>SHARP HD: website plans</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="shared/icon.svg" type="image/svg+xml">
 <link rel="preload" href="shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Archivo; src: url(shared/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-:root { --ink: #14262e; --muted: #4a5d65; --line: #d3dddf; --lamp: #ffb02e; }
+:root { --ink: #14262e; --muted: #52656d; --line: #dbe4e6; --page: #edf2f3; --lamp: #ffb02e; --night: #0c1317; --cut: 14px; }
 * { box-sizing: border-box; margin: 0; }
-body { font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif; color: var(--ink); background: #e8eff0; padding: clamp(28px, 4.5vw, 64px) max(20px, calc((100vw - 1320px) / 2)); }
-header { margin-bottom: clamp(24px, 3vw, 40px); }
-h1 { font-size: clamp(2.1rem, 4vw, 3.5rem); font-stretch: 118%; font-weight: 660; letter-spacing: -.02em; line-height: 1.06; margin-bottom: 12px; } header p { font-size: 1.125rem; color: var(--muted); }
-main { display: grid; grid-template-columns: 1fr 1.4fr .8fr; gap: 24px; }
-article { display: flex; flex-direction: column; background: #fff; border-radius: 12px; overflow: hidden; }
-.shot { display: block; position: relative; aspect-ratio: 16 / 9; } .shot img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-article:not(.premium) { align-self: start; } article:not(.premium) .shot { aspect-ratio: 960 / 1300; border-bottom: 1px solid var(--line); }
-.body { display: flex; flex-direction: column; flex: 1; gap: 18px; padding: clamp(22px, 2.6vw, 34px); }
-.name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; } h2 { font-size: 1.75rem; font-stretch: 112%; font-weight: 660; line-height: 1.15; }
-.price { font-size: 1.75rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; } .price small { font-size: .9375rem; font-weight: 500; color: var(--muted); }
-ul { padding: 0; list-style: none; display: grid; gap: 10px; margin-bottom: 8px; } li { position: relative; padding-left: 30px; } li::before { content: ''; position: absolute; left: 3px; top: .36em; width: 14px; height: 7px; border: solid #c47a00; border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1.5px solid currentColor; border-radius: 8px; color: inherit; font-weight: 620; text-decoration: none; transition: background-color .2s, color .2s; } .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
-.btn.solid { background: var(--lamp); border-color: var(--lamp); color: var(--ink); } .btn.solid:hover { background: #f09c0c; border-color: #f09c0c; color: var(--ink); }
-.premium { background: #0b1114; color: #f4f1ea; } .premium .price small { color: #b9c0c1; } .premium li::before { border-color: var(--lamp); } .premium .btn:not(.solid):hover { background: #f4f1ea; border-color: #f4f1ea; color: var(--ink); }
-:focus-visible { outline: 3px solid #c47a00; outline-offset: 3px; border-radius: 8px; } .premium :focus-visible { outline-color: var(--lamp); }
-.premium .body { gap: 14px; } .premium h3 { font-size: 1.125rem; font-weight: 660; color: var(--lamp); margin-top: 6px; } .premium ul { gap: 8px; margin-bottom: 6px; }
-.gift { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; padding: 16px clamp(22px, 2.6vw, 34px); background: var(--lamp); color: var(--ink); } .gift b { font-size: 1.125rem; font-weight: 680; } .gift span { font-weight: 560; }
-.seo { align-self: start; } .seo dl { display: grid; gap: 8px; } .seo dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; padding: 10px 14px; border-radius: 8px; background: #eef3f4; } .seo .free { background: var(--lamp); } .seo dt { font-weight: 560; } .seo dd { font-weight: 700; } .seo small { font-weight: 500; color: var(--muted); font-size: .875rem; } .seo .body { gap: 12px; padding: 24px; font-size: 1rem; } .seo h2 { font-size: 1.5rem; } .seo ul { gap: 7px; margin: 4px 0 8px; } .seo .actions { display: grid; } .seo .btn { justify-content: center; padding: 0 12px; }
-@media (max-width: 1100px) { main { grid-template-columns: 1fr 1.3fr; } .seo { grid-column: 1 / -1; align-self: auto; } .seo ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 7px 24px; } .seo .actions { display: flex; } }
-@media (max-width: 760px) { main { grid-template-columns: 1fr; } article:not(.premium) .shot { aspect-ratio: 16 / 9; } article:not(.premium) { align-self: auto; } }
-@media (max-width: 480px) { .btn { padding: 6px 14px; } }
+body { font: 400 1rem/1.5 Archivo, system-ui, sans-serif; color: var(--ink); background: var(--page); padding: clamp(36px, 5vw, 72px) max(20px, calc((100vw - 1160px) / 2)) clamp(48px, 7vw, 104px); }
+header { text-align: center; margin-bottom: clamp(28px, 3.6vw, 48px); } header p { max-width: 46ch; margin: 14px auto 0; font-size: 1.125rem; color: var(--muted); }
+h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-stretch: 114%; font-weight: 660; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+ul { list-style: none; padding: 0; display: grid; gap: 9px; } li { position: relative; padding-left: 26px; } li::before, .yes::before { content: ''; position: absolute; left: 2px; top: .42em; width: 13px; height: 6px; border: solid #c47a00; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+
+/* Each plan is a ticket: the card, a line of holes, and the SEO stub. The cut corners of both parts meet and make the round notches */
+.plans { display: grid; grid-template-columns: 1fr 1.42fr; grid-template-rows: auto auto; column-gap: 28px; }
+.ticket { display: grid; grid-row: span 2; grid-template: subgrid / minmax(0, 1fr); row-gap: 0; filter: drop-shadow(0 1px 1px rgb(20 38 46 / .12)) drop-shadow(0 14px 26px rgb(20 38 46 / .09)); }
+.plan { grid-area: 1 / 1; display: grid; align-content: start; gap: 22px; padding: 30px 32px 34px; background: #fff; border-radius: 16px 16px 0 0; mask: radial-gradient(var(--cut) at 0 100%, #0000 97%, #000), radial-gradient(var(--cut) at 100% 100%, #0000 97%, #000); mask-composite: intersect; }
+.stub { grid-area: 2 / 1; display: grid; align-content: start; gap: 12px; padding: 28px 32px 30px; background: #fff3da; border-radius: 0 0 16px 16px; mask: radial-gradient(var(--cut) at 0 0, #0000 97%, #000), radial-gradient(var(--cut) at 100% 0, #0000 97%, #000); mask-composite: intersect; }
+.tear { grid-area: 2 / 1; align-self: start; position: relative; z-index: 1; height: 0; } .tear::before { content: ''; position: absolute; left: 24px; right: 24px; top: -4px; height: 8px; background: radial-gradient(circle, var(--page) 3.2px, #0000 3.7px) center / 16px 8px round; }
+.name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } h2 { font-size: 1.5rem; font-stretch: 112%; font-weight: 660; line-height: 1.2; } .tag { padding: 3px 10px; border-radius: 6px; background: var(--lamp); color: var(--ink); font-size: .8125rem; font-weight: 640; }
+.about { color: var(--muted); margin-top: 4px; } .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: 3rem; font-stretch: 106%; font-weight: 700; letter-spacing: -.025em; line-height: 1; } .price small { font-size: 1rem; font-stretch: 100%; font-weight: 450; letter-spacing: 0; color: var(--muted); }
+.shot { display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 4 / 3; border: 1px solid var(--line); } .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .7, .2, 1); } .see:hover img { transform: scale(1.025); } .see { display: block; color: inherit; font-weight: 560; text-underline-offset: 4px; text-decoration-thickness: 1px; } .see .shot { margin-bottom: 10px; }
+h3 { font-size: 1rem; font-weight: 680; margin-bottom: 12px; }
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+.premium .plan { background: var(--night); color: #f4f1ea; } .premium :is(.about, .price small) { color: #b9c2c4; } .premium .shot { border-color: rgb(255 255 255 / .16); aspect-ratio: 1.98 / 1; } .premium .plan li::before { border-color: var(--lamp); }
+.stub .name { justify-content: space-between; } .stub h2 { font-size: 1.25rem; } .stub b { font-size: 1.25rem; font-weight: 700; line-height: 1.2; } .stub small { font-size: .9375rem; font-weight: 500; } .sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; border-top: 1px solid rgb(20 38 46 / .18); font-weight: 560; } .stub li::before { border-color: var(--ink); }
+.premium .stub { background: var(--lamp); } .premium .stub ul { display: block; columns: 2; column-gap: 28px; } .premium .stub li { break-inside: avoid; padding-bottom: 7px; font-size: .9375rem; }
+
+/* comparison */
+.compare { margin-top: clamp(48px, 6vw, 88px); } .compare > h2 { text-align: center; font-size: clamp(1.6rem, 2.6vw, 2.25rem); margin-bottom: clamp(20px, 2.4vw, 32px); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgb(20 38 46 / .12), 0 14px 30px rgb(20 38 46 / .07); }
+th, td { padding: 13px 28px; border-top: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: middle; } td, thead td, thead th:not(:first-child) { text-align: center; } col.what { width: 50%; }
+thead :is(th, td) { border-top: 0; padding-block: 24px; font-size: 1.1875rem; font-weight: 660; line-height: 1.3; } thead span { display: block; font-size: 1rem; font-weight: 450; color: var(--muted); }
+.group :is(th, td) { background: #f3f7f7; font-weight: 680; } td:last-child, thead th:last-child { background: #fff8ea; } .group td:last-child { background: #fdecc8; }
+.yes, .no { position: relative; display: inline-block; width: 20px; height: 1.2em; vertical-align: middle; } .yes::before { left: 3px; top: .3em; width: 14px; height: 7px; border-color: #14262e; } .no::before { content: ''; position: absolute; left: 4px; top: 50%; width: 12px; height: 2px; background: #a9b7bb; }
+:focus-visible { outline: 3px solid #c47a00; outline-offset: 3px; border-radius: 8px; } .premium .plan :focus-visible { outline-color: #fff; }
+@media (max-width: 1040px) { .plans { grid-template-columns: 1fr 1.15fr; column-gap: 20px; } .plan, .stub { padding-inline: 24px; } .lists { grid-template-columns: 1fr; } .premium .stub ul { columns: 1; } .premium .shot { aspect-ratio: 16 / 10; } .static { grid-template-rows: auto auto; align-self: start; } }
+@media (max-width: 760px) { .plans { grid-template-columns: 1fr; } .ticket { display: block; } .ticket + .ticket { margin-top: 28px; } .price { font-size: 2.6rem; }
+  th, td { padding: 12px 10px; font-size: .9375rem; } th:first-child { padding-left: 16px; } col.what { width: 37%; } col.a { width: 25%; } .group td { padding-inline: 4px; } thead :is(th, td) { font-size: 1rem; padding-block: 16px; } thead span { font-size: .875rem; } td { font-size: .8125rem; } }
+@media (max-width: 400px) { .plan, .stub { padding-inline: 20px; } }
+@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .see:hover img { transform: none; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>Choose your website</h1>
-  <p>Both have the same services and the same quote form. Open each one, then choose. SEO comes with Premium and can be added to Static.</p>
+  <h1>Website plans for SHARP HD</h1>
+  <p>Two finished designs with the same services and the same quote form. See both, then choose one.</p>
 </header>
 <main>
-  <article>
-    <a class="shot" href="v1/" aria-label="Open the Static website"><img src="shared/preview-static.webp" width="960" height="1300" alt="First screen of the Static website"></a>
-    <div class="body">
-      <div class="name"><h2>Static</h2><p class="price">₹5,999 <small>fixed price</small></p></div>
-      <p>A clean, simple page with photos.</p>
-      <ul>
-        <li>All products and services on one page</li>
-        <li>Quote form for WhatsApp and email</li>
-        <li>Works on phones and computers</li>
-      </ul>
-      <!-- To send the choice straight to one person, put their WhatsApp number (digits only, with country code) after wa.me/ in all three links -->
-      <p class="actions"><a class="btn" href="v1/">View Static</a><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Static%20website%20for%20SHARP%20HD%20(%E2%82%B95%2C999)." target="_blank" rel="noopener">Choose Static</a></p>
-    </div>
-  </article>
-  <article class="premium">
-    <a class="shot" href="v2/" aria-label="Open the Premium website"><img src="shared/preview-premium.webp" width="960" height="600" alt="First screen of the Premium website"></a>
-    <div class="body">
-      <div class="name"><h2>Premium</h2><p class="price">₹10,499 <small>fixed price</small></p></div>
-      <p>Visitors ride a lift down through a building as they scroll.</p>
-      <h3>Features</h3>
-      <ul>
-        <li>All products and services, with a floor for each</li>
-        <li>Quote form for WhatsApp and email, with the message already written</li>
-        <li>“Ask about” links that fill in the right lift on the form</li>
-        <li>Floor menu to jump straight to any service</li>
-        <li>Phone number and email that open with one tap</li>
-        <li>Works on phones, tablets and computers</li>
-        <li>Picture quality that adjusts to slower phones and laptops</li>
-      </ul>
-      <h3>Design</h3>
-      <ul>
-        <li>Moving scenes in place of photos</li>
-        <li>Lift doors that open at the start, and close to go back to the top</li>
-        <li>Cabins, doors and escalator steps that really move</li>
-        <li>A lift that comes apart to show how you work</li>
-        <li>Live reflections on steel, glass and polished floors</li>
-        <li>A ride down the lift shaft through all seven Emirates</li>
-      </ul>
-      <p class="actions"><a class="btn solid" href="v2/">View Premium</a><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Premium%20website%20with%20complimentary%20SEO%20for%20SHARP%20HD%20%28%E2%82%B910%2C499%29." target="_blank" rel="noopener">Choose Premium</a></p>
-    </div>
-    <p class="gift"><b>SEO friendly plan included</b><span>Complimentary with Premium</span></p>
-  </article>
-  <article class="seo">
-    <div class="body">
-      <h2>SEO friendly</h2>
-      <p>Helps people find you on Google.</p>
-      <dl><div class="free"><dt>With Premium</dt><dd>Complimentary</dd></div><div><dt>With Static</dt><dd>+₹200 <small>one time</small></dd></div></dl>
-      <ul>
-        <li>Text written around what people search for</li>
-        <li>Title and description for Google results</li>
-        <li>Company details that Google can read</li>
-        <li>Sitemap sent to Google and Bing</li>
-        <li>Google Business Profile, for Google Maps</li>
-        <li>Search Console, to see what people search</li>
-        <li>Analytics, to count your visitors</li>
-        <li>Questions and answers section</li>
-        <li>Picture and title when shared on WhatsApp</li>
-      </ul>
-      <p class="actions"><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Static%20website%20with%20SEO%20for%20SHARP%20HD%20%28%E2%82%B96%2C199%29." target="_blank" rel="noopener">Choose Static + SEO, ₹6,199</a></p>
-    </div>
-  </article>
+  <div class="plans">
+    <article class="ticket static">
+      <div class="plan">
+        <div><div class="name"><h2>Static</h2></div><p class="about">A clean, simple page with photos</p></div>
+        <p class="price">₹5,999 <small>fixed price</small></p>
+        <a class="see" href="v1/"><span class="shot"><img src="shared/preview-static.webp" width="960" height="720" alt="The Static website"></span>See the Static website</a>
+        <section><h3>Features</h3><ul><li>All products and services on one page</li><li>Quote form for WhatsApp and email</li><li>Works on phones and computers</li></ul></section>
+      </div>
+      <i class="tear" aria-hidden="true"></i>
+      <div class="stub">
+        <div class="name"><h2>SEO friendly</h2><b>+₹200 <small>one time</small></b></div>
+        <p>Add the same SEO that comes with Premium, to help people find you on Google.</p>
+        <p class="sum">Static with SEO <b>₹6,199</b></p>
+      </div>
+    </article>
+    <article class="ticket premium">
+      <div class="plan">
+        <div><div class="name"><h2>Premium</h2><span class="tag">Recommended</span></div><p class="about">Visitors ride a lift down through a building as they scroll</p></div>
+        <p class="price">₹10,499 <small>fixed price</small></p>
+        <a class="see" href="v2/"><span class="shot"><img src="shared/preview-premium.webp" width="960" height="600" alt="The Premium website"></span>See the Premium website</a>
+        <div class="lists">
+          <section><h3>Features</h3><ul><li>All products, floor by floor</li><li>Quote form for WhatsApp and email</li><li>“Ask about” links for each lift</li><li>Floor menu to jump to any service</li><li>Phone and email open with one tap</li><li>Quality adjusts to slower devices</li></ul></section>
+          <section><h3>Design</h3><ul><li>Moving scenes in place of photos</li><li>Lift doors that open and close</li><li>Moving cabins and escalators</li><li>A lift that comes apart</li><li>Live reflections on steel and glass</li><li>A ride through all seven Emirates</li></ul></section>
+        </div>
+      </div>
+      <i class="tear" aria-hidden="true"></i>
+      <div class="stub">
+        <div class="name"><h2>SEO friendly</h2><b>Complimentary</b></div>
+        <ul><li>Text built on what people search for</li><li>Title and description for Google results</li><li>Company details that Google can read</li><li>Sitemap sent to Google and Bing</li><li>Google Business Profile for Maps</li><li>Search Console, to see the searches</li><li>Analytics, to count your visitors</li><li>Questions and answers section</li><li>Preview picture on WhatsApp</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <section class="compare">
+    <h2>Compare the plans</h2>
+    <table>
+      <colgroup><col class="what"><col class="a"><col></colgroup>
+      <thead><tr><td></td><th scope="col">Static<span>₹5,999</span></th><th scope="col">Premium<span>₹10,499</span></th></tr></thead>
+    <tbody>
+      <tr class="group"><th scope="rowgroup">Features</th><td></td><td></td></tr>
+      <tr><th scope="row">All products and services</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Quote form for WhatsApp and email</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">“Ask about” links that fill in the right lift</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Phone and email open with one tap</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Works on phones, tablets and computers</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Floor menu to jump to any service</th><td><span class="no" role="img" aria-label="Not included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Picture quality that adjusts to slower devices</th><td><span class="no" role="img" aria-label="Not included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+    </tbody>
+    <tbody>
+      <tr class="group"><th scope="rowgroup">Design</th><td></td><td></td></tr>
+      <tr><th scope="row">Pictures</th><td>Photos</td><td>Moving scenes</td></tr>
+      <tr><th scope="row">Lift doors that open at the start and close on the way back up</th><td><span class="no" role="img" aria-label="Not included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Cabins, doors and escalators that move</th><td><span class="no" role="img" aria-label="Not included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">A lift that comes apart to show how you work</th><td><span class="no" role="img" aria-label="Not included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Live reflections on steel, glass and polished floors</th><td><span class="no" role="img" aria-label="Not included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">A shaft ride through all seven Emirates</th><td><span class="no" role="img" aria-label="Not included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+    </tbody>
+    <tbody>
+      <tr class="group"><th scope="rowgroup">SEO friendly</th><td>+₹200</td><td>Complimentary</td></tr>
+      <tr><th scope="row">Text built on what people search for</th><td>Add-on</td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Title and description for Google results</th><td>Add-on</td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Company details that Google can read</th><td>Add-on</td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Sitemap sent to Google and Bing</th><td>Add-on</td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Google Business Profile for Maps</th><td>Add-on</td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Search Console, to see the searches</th><td>Add-on</td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Analytics, to count your visitors</th><td>Add-on</td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Questions and answers section</th><td>Add-on</td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Preview picture on WhatsApp</th><td>Add-on</td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+    </tbody>
+    </table>
+  </section>
 </main>
 </body>
 </html>

@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHARP HD: website plans</title>
-<meta name="theme-color" content="#121213">
+<meta name="theme-color" content="#f7f1e8">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="shared/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="shared/icon-180.png">
 <link rel="preload" href="shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Archivo; src: url(shared/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-:root { color-scheme: dark; --text: #f5f2ed; --soft: #c6c3be; --hair: rgb(255 255 255 / .14); --edge: rgb(255 255 255 / .2); --lamp: #e6bd78; --tick: #a9a6a1; --dark: #1c1307; --cut: 14px; }
+:root { --text: #1d1a16; --soft: #5c554a; --hair: rgb(60 44 20 / .13); --edge: rgb(255 255 255 / .95); --lamp: #e6bd78; --gold: #8a6116; --tick: #8b8375; --dark: #21180a; --cut: 14px; }
 * { box-sizing: border-box; margin: 0; }
-body { font: 400 1rem/1.5 Archivo, system-ui, sans-serif; color: var(--text); background: #121213; padding: 0 max(16px, calc((100vw - 1376px) / 2)) 64px; }
-/* One dark neutral and one gold. Gold marks Premium only. Folds of charcoal silk; they stay still while the glass cards move over it */
-body::before { content: ''; position: fixed; inset: 0; height: 100lvh; z-index: -1; background: url(shared/plans-charcoal.webp) 50% 0 / max(100%, 900px) 100%; }
+body { font: 400 1rem/1.5 Archivo, system-ui, sans-serif; color: var(--text); background: #f7f1e8; padding: 0 max(16px, calc((100vw - 1376px) / 2)) 64px; }
+/* One light pearl and one gold; Premium is the only dark card. Folds of pearl satin; they stay still while the glass cards move over it */
+body::before { content: ''; position: fixed; inset: 0; height: 100lvh; z-index: -1; background: url(shared/plans-pearl.webp) 50% 0 / max(100%, 900px) 100%; }
 /* the heading and both plans always share the first screen: the pictures take whatever height is left */
-.first { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 18px; height: clamp(630px, 100svh, 840px); padding: 22px 16px 26px; }
+.first { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 24px; height: clamp(560px, 100svh, 800px); padding: 28px 16px 32px; }
 header { text-align: center; } header p { margin-top: 6px; color: var(--soft); text-wrap: balance; }
 h1 { font-size: clamp(1.75rem, 2.7vw, 2.5rem); font-stretch: 114%; font-weight: 660; letter-spacing: -.02em; line-height: 1.1; }
 ul { list-style: none; padding: 0; display: grid; gap: 5px; } li { position: relative; padding-left: 26px; } li::before, .yes::before { content: ''; position: absolute; left: 2px; top: .42em; width: 13px; height: 6px; border: solid var(--tick); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
@@ -27,60 +27,53 @@ ul { list-style: none; padding: 0; display: grid; gap: 5px; } li { position: rel
    No transform or filter on anything around the cards: the copy would no longer line up */
 .plans { display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: minmax(0, 1fr) auto; column-gap: 24px; min-height: 0; }
 .ticket { position: relative; display: grid; grid-row: span 2; grid-template: subgrid / minmax(0, 1fr); row-gap: 0; }
-.ticket::before { content: ''; position: absolute; inset: 0; border-radius: 20px; box-shadow: 0 28px 64px rgb(0 0 0 / .5); } .premium.ticket::before { box-shadow: 0 28px 64px rgb(0 0 0 / .5), 0 0 80px rgb(230 189 120 / .12); }
+.ticket::before { content: ''; position: absolute; inset: 0; border-radius: 20px; box-shadow: 0 2px 5px rgb(92 68 30 / .08), 0 24px 56px rgb(92 68 30 / .16); } .premium.ticket::before { box-shadow: 0 2px 5px rgb(60 40 12 / .14), 0 28px 64px rgb(72 48 14 / .32); }
 .plan, .stub, .sheet { position: relative; isolation: isolate; clip-path: inset(0 round var(--round)); } .plan, .stub { mask-composite: intersect; --ring: var(--edge); }
-:is(.plan, .stub, .sheet)::before { content: ''; position: fixed; inset: 0; height: 100lvh; z-index: -1; background: url(shared/plans-charcoal-glass.webp) 50% 0 / max(100%, 900px) 100%; }
+:is(.plan, .stub, .sheet)::before { content: ''; position: fixed; inset: 0; height: 100lvh; z-index: -1; background: url(shared/plans-pearl-glass.webp) 50% 0 / max(100%, 900px) 100%; }
 :is(.plan, .stub, .sheet)::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--round); }
 .plan { --round: 20px 20px 0 0; grid-area: 1 / 1; display: grid; align-content: end; gap: 12px; padding: 20px 24px 22px; mask-image: radial-gradient(var(--cut) at 0 100%, #0000 97%, #000), radial-gradient(var(--cut) at 100% 100%, #0000 97%, #000); }
 .plan::after { background: radial-gradient(15px at 0 100%, var(--ring) 99%, #0000), radial-gradient(15px at 100% 100%, var(--ring) 99%, #0000), var(--glass); box-shadow: inset 0 1.5px 0 var(--edge), inset 1.5px 0 0 var(--edge), inset -1.5px 0 0 var(--edge); }
 .stub { --round: 0 0 20px 20px; grid-area: 2 / 1; display: grid; align-content: start; gap: 7px; padding: 18px 24px 16px; mask-image: radial-gradient(var(--cut) at 0 0, #0000 97%, #000), radial-gradient(var(--cut) at 100% 0, #0000 97%, #000); }
 .stub::after { background: radial-gradient(15px at 0 0, var(--ring) 99%, #0000), radial-gradient(15px at 100% 0, var(--ring) 99%, #0000), var(--glass); box-shadow: inset 0 -1.5px 0 var(--edge), inset 1.5px 0 0 var(--edge), inset -1.5px 0 0 var(--edge); }
-.static .plan { --glass: linear-gradient(165deg, rgb(255 255 255 / .12), rgb(255 255 255 / .05) 50%, rgb(255 255 255 / .07)); }
-.static .stub { --glass: linear-gradient(100deg, rgb(255 255 255 / .15), rgb(255 255 255 / .1)); }
+.static .plan { --glass: linear-gradient(165deg, rgb(255 255 255 / .86), rgb(255 255 255 / .62) 50%, rgb(255 255 255 / .7)); }
+.static .stub { --glass: linear-gradient(100deg, rgb(255 255 255 / .5), rgb(255 255 255 / .36)); }
 .premium .plan { --glass: none; --edge: rgb(230 189 120 / .5); } .premium .plan::after { z-index: 1; pointer-events: none; }
-.premium .stub { --edge: rgb(230 189 120 / .5); --glass: linear-gradient(100deg, rgb(240 180 112 / .2), rgb(240 180 112 / .11)); --tick: var(--lamp); } .premium .stub b { color: var(--lamp); }
-.tear { grid-area: 2 / 1; align-self: start; position: relative; z-index: 1; height: 0; } .tear::before { content: ''; position: absolute; left: 24px; right: 24px; top: -4px; height: 8px; background: radial-gradient(circle, rgb(12 12 13 / .9) 3.2px, #0000 3.7px) center / 16px 8px round; }
-.name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } h2 { font-size: 1.5rem; font-stretch: 112%; font-weight: 660; line-height: 1.2; } .tag { padding: 3px 10px; border-radius: 6px; background: var(--lamp); color: var(--dark); font-size: .8125rem; font-weight: 640; }
-.top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 16px; } .price { grid-area: 1 / 2; font-size: 2.25rem; font-stretch: 106%; font-weight: 700; letter-spacing: -.025em; line-height: 1; } .about, .see { grid-column: 1 / -1; } .about { color: var(--soft); } .see { justify-self: start; color: inherit; font-weight: 580; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.premium .stub { --edge: rgb(255 246 226 / .9); --soft: #57431d; --glass: linear-gradient(100deg, rgb(242 216 166), rgb(228 190 124)); color: var(--dark); }
+.tear { grid-area: 2 / 1; align-self: start; position: relative; z-index: 1; height: 0; } .tear::before { content: ''; position: absolute; left: 24px; right: 24px; top: -4px; height: 8px; background: radial-gradient(circle, rgb(92 78 54 / .42) 3.2px, #0000 3.7px) center / 16px 8px round; }
+.premium .tear::before { background-image: radial-gradient(circle, #fbf5ea 3.2px, #0000 3.7px); }
+.name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } h2 { font-size: 1.625rem; font-stretch: 112%; font-weight: 660; line-height: 1.2; } .tag { padding: 3px 10px; border-radius: 6px; background: var(--lamp); color: var(--dark); font-size: .8125rem; font-weight: 640; }
+.top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; } .price { grid-area: 1 / 2; font-size: 2.375rem; font-stretch: 106%; font-weight: 700; letter-spacing: -.025em; line-height: 1; } .about { grid-column: 1 / -1; color: var(--soft); }
+.lists ul { gap: 8px; } h3 { margin-bottom: 9px; font-size: .9375rem; font-weight: 560; color: var(--soft); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; } .see { color: inherit; font-weight: 600; text-underline-offset: 5px; text-decoration-thickness: 1px; } .stack { font-size: .875rem; color: var(--soft); }
+.stub .name { justify-content: space-between; } .stub :is(h2, b) { font-size: 1.1875rem; font-weight: 660; line-height: 1.25; } .stub small { font-size: .9375rem; font-weight: 480; } .sum { font-size: .9375rem; color: var(--soft); }
 
 /* the preview runs to the edges of the card and melts into the glass */
-.shot { position: relative; display: block; min-height: 0; overflow: hidden; } .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform .9s cubic-bezier(.2, .7, .2, 1), filter .5s; } .shot:hover img { transform: scale(1.03); }
-.static .plan { grid-template-rows: minmax(0, 1fr) auto auto auto; } .static .shot img { filter: saturate(.45) brightness(.94); } .static .shot:hover img { filter: none; } .static .shot { margin: -20px -24px 0; mask-image: linear-gradient(#000 70%, #0000), linear-gradient(90deg, #0000, #000 2.4%, #000 90%, #0000); mask-composite: intersect; }
+.shot { position: relative; display: block; min-height: 0; overflow: hidden; } .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; } .shot img, .blur img { transition: transform .9s cubic-bezier(.2, .7, .2, 1), filter .5s; } .shot:hover img, .shot:hover + .blur img { transform: scale(1.03); }
+.static .plan { grid-template-rows: minmax(0, 1fr) auto auto auto; gap: 18px; } .static .shot { margin: -20px -24px 0; mask-image: linear-gradient(#000 62%, #0000), linear-gradient(90deg, #0000, #000 3%, #000 88%, #0000); mask-composite: intersect; } .static .shot img { filter: saturate(.6); } .static .shot:hover img { filter: none; }
 /* Premium: the picture fills the card and the details stand on dark glass at the right, which fades into the picture.
    .blur is a ready-made blurred copy of the same picture in the same place; one mask fades the blur and the dark tint together */
-.premium .plan { --at: 36%; --in: 14px; grid-template-columns: var(--at) minmax(0, 1fr); align-content: stretch; gap: 0; padding: 0; } .premium .shot, .blur { position: absolute; inset: 0; } .blur { pointer-events: none; mask-image: linear-gradient(90deg, #0000 calc(var(--at) - 9%), rgb(0 0 0 / .5) calc(var(--at) - 2%), rgb(0 0 0 / .88) calc(var(--at) + 4%), #000 calc(var(--at) + 12%)); } .blur::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 12 15 / .62) var(--at), rgb(14 14 18 / .46) 72%, rgb(10 11 15 / .56)); } .blur img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform .9s cubic-bezier(.2, .7, .2, 1); } .premium .shot:hover + .blur img { transform: scale(1.03); }
-.glass { --soft: #d2cfca; --hair: rgb(255 255 255 / .16); --tick: var(--lamp); position: relative; grid-column: 2; display: grid; align-content: space-evenly; gap: 10px; margin: var(--in) var(--in) var(--in) 0; padding: 14px 20px; color: #faf6f0; }
-.glass .lists { grid-auto-columns: auto; justify-content: space-between; font-size: .875rem; } .glass .stack { gap: 4px; font-size: .75rem; } .glass .stack span { padding: 2px 7px; border-color: rgb(255 255 255 / .24); background: rgb(255 255 255 / .1); }
-h3 { font-size: 1rem; font-weight: 680; margin-bottom: 5px; }
-.stack { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: .8125rem; } .stack b { margin-right: 6px; font-weight: 640; } .stack span { padding: 2px 8px; border: 1px solid rgb(255 255 255 / .24); border-radius: 6px; background: rgb(255 255 255 / .1); }
-.lists { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 14px 18px; font-size: .9063rem; } .lists ul { gap: 4px; } .lists li { padding-left: 23px; }
-.stub .name { justify-content: space-between; } .stub h2 { font-size: 1.25rem; } .stub b { font-size: 1.25rem; font-weight: 700; line-height: 1.2; } .stub small { font-size: .9375rem; font-weight: 500; } .sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 7px; border-top: 1px solid var(--hair); font-weight: 560; } .same { font-size: .9063rem; line-height: 1.4; } 
-.premium .stub ul { grid: repeat(3, auto) / auto-flow auto; justify-content: space-between; gap: 3px 20px; } .premium .stub li { font-size: .9063rem; }
+.premium .plan { --at: 37%; grid-template-columns: var(--at) minmax(0, 1fr); align-content: stretch; gap: 0; padding: 0; } .premium .shot, .blur { position: absolute; inset: 0; } .blur img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.blur { pointer-events: none; mask-image: linear-gradient(90deg, #0000 calc(var(--at) - 9%), rgb(0 0 0 / .5) calc(var(--at) - 2%), rgb(0 0 0 / .94) calc(var(--at) + 3%), #000 calc(var(--at) + 7%)); } .blur::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 12 15 / .62) var(--at), rgb(14 14 18 / .46) 72%, rgb(10 11 15 / .56)); }
+.glass { --soft: #d2cfca; --tick: var(--lamp); position: relative; grid-column: 2; display: grid; align-content: center; gap: clamp(18px, 5svh, 40px); padding: 20px 32px 20px 12px; color: #faf6f0; } .glass .lists { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 20px; font-size: .9375rem; }
 
 /* comparison */
 .compare { max-width: 1160px; margin: clamp(28px, 3.4vw, 48px) auto 0; } .compare > h2 { text-align: center; font-size: clamp(1.6rem, 2.6vw, 2.25rem); margin-bottom: clamp(20px, 2.4vw, 32px); }
-.raise { border-radius: 20px; box-shadow: 0 28px 64px rgb(0 0 0 / .45); } .sheet { --round: 20px; } .sheet::after { background: linear-gradient(170deg, rgb(255 255 255 / .11), rgb(255 255 255 / .06)); box-shadow: inset 0 0 0 1.5px var(--edge); }
+.raise { border-radius: 20px; box-shadow: 0 2px 5px rgb(92 68 30 / .08), 0 24px 56px rgb(92 68 30 / .15); } .sheet { --round: 20px; } .sheet::after { background: linear-gradient(170deg, rgb(255 255 255 / .84), rgb(255 255 255 / .66)); box-shadow: inset 0 0 0 1.5px var(--edge); }
 table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 th, td { padding: 13px 28px; border-top: 1px solid var(--hair); text-align: left; font-weight: 400; vertical-align: middle; } td, thead td, thead th:not(:first-child) { text-align: center; } col.what { width: 50%; }
 thead :is(th, td) { border-top: 0; padding-block: 24px; font-size: 1.1875rem; font-weight: 660; line-height: 1.3; } thead span { display: block; font-size: 1rem; font-weight: 450; color: var(--soft); }
-.group :is(th, td) { background: rgb(255 255 255 / .08); font-weight: 680; } td:last-child, thead th:last-child { background: rgb(244 172 108 / .07); } .group td:last-child { background: rgb(244 172 108 / .15); }
-.yes, .no { position: relative; display: inline-block; width: 20px; height: 1.2em; vertical-align: middle; } .yes::before { left: 3px; top: .3em; width: 14px; height: 7px; border-color: var(--text); } td:last-child .yes::before { border-color: var(--lamp); } .no::before { content: ''; position: absolute; left: 4px; top: 50%; width: 12px; height: 2px; background: rgb(255 255 255 / .4); }
+.group :is(th, td) { background: rgb(120 92 44 / .08); font-weight: 680; } td:last-child, thead th:last-child { background: rgb(230 189 120 / .16); } .group td:last-child { background: rgb(230 189 120 / .36); }
+.yes, .no { position: relative; display: inline-block; width: 20px; height: 1.2em; vertical-align: middle; } .yes::before { left: 3px; top: .3em; width: 14px; height: 7px; border-color: var(--text); } td:last-child .yes::before { border-color: var(--gold); } .no::before { content: ''; position: absolute; left: 4px; top: 50%; width: 12px; height: 2px; background: rgb(60 44 20 / .34); }
 :focus-visible { outline: 3px solid var(--tick); outline-offset: 3px; border-radius: 8px; }
-@media (prefers-reduced-transparency: reduce) { :is(.plan, .stub, .sheet)::before { background: #1c1c1d; } }
-@media (max-width: 1420px) and (min-width: 1001px) { .plans { grid-template-columns: 1fr 2.3fr; column-gap: 18px; } .premium .plan { --at: 34%; } .same { font-size: .875rem; } .glass .lists, .premium .stub li { font-size: .8125rem; } .premium .stub ul { column-gap: 12px; } }
-@media (max-width: 1240px) and (min-width: 1001px) { .premium .plan { --at: 30%; } .glass .stack b { display: none; } }
-@media (max-width: 1140px) and (min-width: 1001px) { .premium .plan { --at: 25%; --in: 10px; } .glass { padding-inline: 14px; } .plan, .stub { padding-inline: 18px; } .static .shot { margin-inline: -18px; } .premium .stub li { font-size: .75rem; padding-left: 21px; } .static :is(.lists, .same) { font-size: .8125rem; } .static .stack b { display: none; } .static .stub :is(h2, b) { font-size: 1.0625rem; } .static .stub small { font-size: .8125rem; } .sum { font-size: .875rem; } .glass .lists { column-gap: 8px; font-size: .7813rem; } .glass .lists li { padding-left: 20px; } }
-@media (max-height: 730px) and (min-width: 1001px) { .first { gap: 12px; padding-block: 14px 18px; } h1 { font-size: 1.75rem; } header p { margin-top: 2px; } .static .about { display: none; } .static .plan { gap: 9px; padding-bottom: 18px; } .static .shot { margin-bottom: -14px; } .stub { padding-block: 14px 12px; } .glass { gap: 7px; padding-block: 10px; } .glass .lists ul { gap: 2px; } .stack { padding-top: 9px; } }
-/* tablets and phones: one card above the other, both on one screen; the points left out here are in the comparison right below */
-@media (max-width: 1000px) { .first { height: clamp(560px, 100svh, 800px); gap: 12px; padding: 14px 0 16px; } header p, .lists, .stub ul, .same, .about, .stack b { display: none; } h1 { font-size: clamp(1.125rem, 5.4vw, 1.75rem); }
-  .plans { grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr); row-gap: 14px; } .ticket { grid-row: auto; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .static .plan { grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); gap: 8px; padding: 12px 16px 16px; }
-  .static .shot { margin: -12px -16px 0; mask-image: linear-gradient(#000 74%, #0000), linear-gradient(90deg, #0000, #000 2.4%, #000 90%, #0000); } .stub { gap: 2px; padding: 12px 16px 11px; } }
-@media (min-width: 701px) and (max-width: 1000px) { .first { height: auto; min-height: clamp(820px, 100svh, 1080px); } header p, .glass .about { display: revert; } .lists { display: grid; } .plans { grid-template-rows: minmax(0, 1fr) auto; } .static .plan { grid-template-rows: minmax(130px, 1fr) auto auto auto; padding-inline: 24px; } .static .shot { margin-inline: -24px; } .static .shot img { object-position: 0 44%; } .static h3 { display: none; } .static .lists ul { grid-auto-flow: column; justify-content: space-between; font-size: .8125rem; } .static .stack { padding-top: 10px; }
-  .premium .plan { --at: 29%; } .glass { gap: 12px; padding-inline: 16px; } .glass .lists { font-size: .8125rem; } .stub { padding: 14px 24px; } }
-@media (min-width: 701px) and (max-width: 1000px) and (min-height: 1060px) { .premium .stub ul { display: grid; } .premium .stub li { font-size: .8125rem; } }
-@media (max-width: 700px) { .static .shot img { inset: -22px 0 0; height: calc(100% + 22px); } .price { font-size: 1.75rem; } h2 { font-size: 1.3125rem; }
-  .premium .plan { --at: 42%; --in: 10px; } .glass { gap: 6px; padding: 8px 12px; } .glass .top { grid-template-columns: minmax(0, 1fr); gap: 4px; } .glass .price { grid-area: auto; } .glass .see { font-size: .875rem; }
-  .stack { gap: 0; padding: 0; border: 0; font-size: .75rem; color: var(--soft); } .stack span, .glass .stack span { padding: 0; border: 0; background: none; } .glass .stack { gap: 0; } .stack span:not(:last-child)::after { content: ',\00a0'; } .stub h2, .stub b { font-size: 1rem; } .stub small, .sum { font-size: .875rem; } .sum { padding-top: 0; border: 0; color: var(--soft); }
+@media (prefers-reduced-transparency: reduce) { :is(.plan, .stub, .sheet)::before { background: #fff; } }
+@media (max-width: 1380px) and (min-width: 1001px) { .plans { grid-template-columns: 1fr 2.2fr; column-gap: 20px; } .premium .plan { --at: 34%; } .lists, .glass .lists { font-size: .9063rem; } }
+@media (max-width: 1180px) and (min-width: 1001px) { .premium .plan { --at: 27%; } .glass { padding-right: 20px; } .lists, .glass .lists { gap: 10px; font-size: .8438rem; } .lists li { padding-left: 21px; } .plan, .stub { padding-inline: 18px; } .static .shot { margin-inline: -18px; } .price { font-size: 2.125rem; } .static .stack { display: none; } }
+@media (max-height: 700px) and (min-width: 1001px) { .first { gap: 16px; padding-block: 18px 22px; } .static .plan { gap: 13px; } .stub { padding-block: 14px 12px; } }
+/* tablets and phones: one card above the other, both on one screen */
+@media (max-width: 1000px) { .first { height: clamp(560px, 100svh, 1000px); gap: 14px; padding: 16px 0; } h1 { font-size: clamp(1.125rem, 5.4vw, 1.875rem); } .plans { grid-template: minmax(0, 1fr) minmax(0, 1.35fr) / minmax(0, 1fr); row-gap: 16px; } .ticket { grid-row: auto; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .stub { gap: 3px; padding-block: 13px 12px; } .static .lists { display: none; } .premium .plan { --at: 32%; } .glass { gap: clamp(14px, 2.6svh, 32px); padding-right: 24px; } .glass .lists { gap: 10px; font-size: .875rem; } .glass .lists li { padding-left: 22px; } }
+@media (min-width: 701px) and (max-width: 1000px) { .static .shot img { object-position: 0 40%; } }
+@media (max-width: 700px) { header p, .glass .lists, .about, .premium .sum { display: none; } .plans { grid-template-rows: repeat(2, minmax(0, 1fr)); } .first { height: clamp(540px, 100svh, 780px); } .static .plan { gap: 10px; padding: 12px 16px 18px; } .static .shot { margin: -12px -16px 0; } .static .shot img { inset: -22px 0 0; height: calc(100% + 22px); } .stub { padding-inline: 16px; } .price { font-size: 1.875rem; } h2 { font-size: 1.375rem; } .stub :is(h2, b) { font-size: 1.0625rem; } .stack { font-size: .8125rem; }
+  .premium .plan { --at: 42%; } .glass { gap: 14px; padding: 12px 14px 12px 8px; } .glass .top { grid-template-columns: minmax(0, 1fr); gap: 7px; } .glass .price { grid-area: auto; } .glass .see { font-size: .9375rem; } .glass .foot { gap: 10px; }
   th, td { padding: 12px 10px; font-size: .9375rem; } th:first-child { padding-left: 16px; } col.what { width: 37%; } col.a { width: 25%; } .group td { padding-inline: 4px; } thead :is(th, td) { font-size: 1rem; padding-block: 16px; } thead span { font-size: .875rem; } td { font-size: .8125rem; } }
 @media (max-width: 350px) { .glass .stack { display: none; } }
 @media (prefers-reduced-motion: reduce) { .shot img, .blur img { transition: none; } .shot:hover img, .shot:hover + .blur img { transform: none; } }
@@ -91,40 +84,39 @@ thead :is(th, td) { border-top: 0; padding-block: 24px; font-size: 1.1875rem; fo
   <div class="first">
   <header>
     <h1>Website plans for SHARP&nbsp;HD</h1>
-    <p>Two completed designs, each covering your full range of products and services. Review both and select the plan that suits your business.</p>
+    <p>Two completed designs. Review both and select the plan that suits your business.</p>
   </header>
   <div class="plans">
     <article class="ticket static">
       <div class="plan">
-        <a class="shot" href="v1/" tabindex="-1" aria-hidden="true"><img src="shared/preview-static.webp" width="1200" height="656" alt=""></a>
-        <div class="top"><div class="name"><h2>Static</h2></div><p class="price">₹5,999</p><p class="about">Photo-based company website</p><a class="see" href="v1/">View the Static website</a></div>
-        <section class="lists"><div><h3>Features</h3><ul><li>Complete product and service listing</li><li>WhatsApp and email quotation form</li><li>Optimised for mobile and desktop</li></ul></div></section>
-        <p class="stack"><b>Technology</b><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
+        <a class="shot" href="v1/" tabindex="-1" aria-hidden="true"><img src="shared/preview-static.webp" width="1200" height="657" alt=""></a>
+        <div class="top"><div class="name"><h2>Static</h2></div><p class="price">₹5,999</p><p class="about">Photo-based company website</p></div>
+        <div class="lists"><ul><li>Complete product and service listing</li><li>WhatsApp and email quotations</li><li>Optimised for mobile and desktop</li></ul></div>
+        <div class="foot"><a class="see" href="v1/">View the Static website</a><p class="stack">HTML, CSS, JavaScript</p></div>
       </div>
       <i class="tear" aria-hidden="true"></i>
       <div class="stub">
         <div class="name"><h2>SEO package</h2><b>+₹500 <small>one-time</small></b></div>
-        <p class="same">The same SEO package included with Premium, to support your visibility on Google.</p>
-        <p class="sum">Static with SEO package <b>₹6,499</b></p>
+        <p class="sum">Static with SEO: ₹6,499</p>
       </div>
     </article>
     <article class="ticket premium">
       <div class="plan">
-        <a class="shot" href="v2/" tabindex="-1" aria-hidden="true"><picture><source media="(min-width: 701px) and (max-width: 1240px)" srcset="shared/preview-premium-small.webp"><img src="shared/preview-premium-full.webp" width="1600" height="907" alt=""></picture></a>
+        <a class="shot" href="v2/" tabindex="-1" aria-hidden="true"><img src="shared/preview-premium-lift.webp" width="1600" height="907" alt=""></a>
         <div class="blur" aria-hidden="true"><img src="shared/preview-premium-blur.webp" width="640" height="363" alt=""></div>
         <div class="glass">
-        <div class="top"><div class="name"><h2>Premium</h2><span class="tag">Recommended</span></div><p class="price">₹10,449</p><p class="about">Interactive lift journey through a building</p><a class="see" href="v2/">View the Premium website</a></div>
+        <div class="top"><div class="name"><h2>Premium</h2><span class="tag">Recommended</span></div><p class="price">₹10,449</p><p class="about">Interactive lift journey through a building</p></div>
         <div class="lists">
-          <section><h3>Features</h3><ul><li>Products presented floor by floor</li><li>WhatsApp and email quotation form</li><li>Direct enquiry link for each lift type</li><li>Floor menu for quick navigation</li><li>One-tap phone and email contact</li><li>Automatic quality adjustment</li></ul></section>
-          <section><h3>Design</h3><ul><li>Animated scenes in place of photos</li><li>Lift door opening and closing</li><li>Animated cabins and escalators</li><li>Exploded view of lift components</li><li>Real-time surface reflections</li><li>Journey across all seven Emirates</li></ul></section>
+          <section><h3>Features</h3><ul><li>Products shown floor by floor</li><li>WhatsApp and email quotations</li><li>Floor menu for quick navigation</li></ul></section>
+          <section><h3>Design</h3><ul><li>Opening and closing lift doors</li><li>Animated cabins and escalators</li><li>Exploded view of lift parts</li></ul></section>
         </div>
-        <p class="stack"><b>Technology</b><span>Three.js</span><span>WebGL</span><span>GLSL</span><span>Blender</span><span>JavaScript</span><span>HTML</span><span>CSS</span></p>
+        <div class="foot"><a class="see" href="v2/">View the Premium website</a><p class="stack">Three.js, WebGL, GLSL, Blender</p></div>
         </div>
       </div>
       <i class="tear" aria-hidden="true"></i>
       <div class="stub">
         <div class="name"><h2>SEO package</h2><b>Included free</b></div>
-        <ul><li>Keyword-optimised website content</li><li>Page titles and descriptions for Google</li><li>Structured business data for Google</li><li>Google and Bing sitemap submission</li><li>Google Business Profile setup</li><li>Google Search Console setup</li><li>Visitor analytics setup</li><li>Frequently asked questions section</li><li>WhatsApp link preview image</li></ul>
+        <p class="sum">Nine services to support your visibility on Google</p>
       </div>
     </article>
   </div>

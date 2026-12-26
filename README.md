@@ -28,18 +28,18 @@ Open http://localhost:8123/v1/. Opening the file directly will not work, because
 | File | What it does |
 |---|---|
 | `v1/index.html` | All text for the 3D version |
-| `v1/js/film.js` | Plays the film. Between two frames every point slides along its true path, so it stays smooth at any scroll speed |
-| `v1/js/unpack.js` | Unpacks pictures and motion beside the page, so scrolling never waits |
+| `v1/js/film.js` | Plays the film. Between two frames it draws the 3D shapes where they really are and lays the frames over them, so edges stay exact at any scroll speed |
+| `v1/js/unpack.js` | Unpacks pictures and shapes beside the page, so scrolling never waits |
 | `v1/js/main.js` | Links scrolling to the film, titles, floor buttons, labels |
-| `v1/film/` | The finished frames: `wide` for computers, `tall` for phones, `sharp_…` the same frames larger for when the page stands still, `motion` the paths between frames |
+| `v1/film/` | The finished frames: `wide` for computers, `tall` for phones, `sharp_…` the same frames larger for when the page stands still, `shapes` the 3D shapes and camera moves |
 | `v2/index.html`, `v2/style.css` | The static version |
 | `shared/` | Fonts and the enquiry form used by both |
 | `tools/film.py` | The 3D scenes, lights and camera moves, for Blender |
 | `tools/kaggle.py` | Renders the film on Kaggle and brings it back |
 | `tools/render.sh` | Renders on your own computer instead, gently |
-| `tools/finish.sh` | Enlarges and sharpens the frames, measures the motion between them, and runs the steps below. Mac only |
+| `tools/finish.sh` | Enlarges and sharpens the frames, exports the shapes, and runs the steps below. Mac only |
 | `tools/serve.py` | Shows the sites on this computer |
-| `tools/sharpen.swift`, `ground.py`, `motion.sh`, `motion.py`, `pack_motion.py` | The steps: enlarge, put G on the ground-floor sign, measure the motion, pack it for the web |
+| `tools/sharpen.swift`, `ground.py`, `shapes.sh`, `shapes.py` | The steps: enlarge, put G on the ground-floor sign, write the 3D shapes for the page |
 | `tools/grade.py` | Adds glow and colour, and writes the small web files |
 
 ## Change a shot

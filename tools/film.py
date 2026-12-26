@@ -415,7 +415,7 @@ sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium H
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.compression = 15
 os.makedirs(OUT, exist_ok=True)
 pose = globals()[SHOT](); n = COUNT[SHOT]; notes = {}
-if '--motion' in A: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.py')).read(), 'motion.py', 'exec')); sys.exit()
+if '--shapes' in A: exec(compile(open(opt('--shapes', '')).read(), 'shapes', 'exec')); sys.exit()   # tools/shapes.py: the 3D shapes for the page, without rendering
 todo = range(n) if '--all' in A else [int(v) for v in opt('--frames', '0').split(',')]
 import time
 PI, PN = map(int, opt('--part', '0/1').split('/')); mine = lambda f: f % PN == PI

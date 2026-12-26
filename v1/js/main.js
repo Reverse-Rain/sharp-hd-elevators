@@ -38,7 +38,7 @@ function label(frame, r, on) {
 /* ---------- interface ---------- */
 let shown = -1;
 function paint({ i, travel, hold }, dir) {
-  const at = travel > .5 ? i + 1 : i; panel.dataset.dir = Math.abs(dir) > .2 ? (dir > 0 ? 'down' : 'up') : '';
+  const at = travel > .3 ? i + 1 : i; panel.dataset.dir = Math.abs(dir) > .2 ? (dir > 0 ? 'down' : 'up') : '';
   if (i === 1) { const s = Math.min(4, Math.floor(hold * 5)); stages.forEach((li, k) => li.classList.toggle('on', k === s)); }
   if (i === 7) { const s = Math.min(6, Math.floor(hold * 7)); places.forEach((li, k) => { li.classList.toggle('on', k === s); li.classList.toggle('past', k < s); }); }
   if (at === shown) return; shown = at;

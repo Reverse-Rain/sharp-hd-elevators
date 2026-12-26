@@ -11,7 +11,7 @@ uniform sampler2D a0,b0,a1,b1;uniform float m0,m1,travel,blur,time,dpr,tall,read
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec3 shade(vec3 c,vec2 uv,vec2 s){
   if(tall>.5)return mix(c,vec3(.012,.022,.03),smoothstep(.62,.97,uv.y));
-  c*=mix(.3,1.,smoothstep(.02,.52,s.x));return c;}
+  c*=mix(.13,1.,smoothstep(.12,.56,s.x));return c;}
 vec3 scene(vec2 p){
   float slab=size.y*${SLAB.toFixed(2)},y=p.y+travel*(size.y+slab);
   if(y<size.y){vec2 uv=(vec2(p.x,y)-r0.xy)/r0.zw;return shade(mix(texture2D(a0,uv).rgb,texture2D(b0,uv).rgb,m0),uv,vec2(p.x,y)/size);}
@@ -57,7 +57,7 @@ export function createFilm(canvas, base) {
   async function load(shot, { from = 0, to = SHOTS[shot] - 1, lanes = 6, onFrame } = {}) {
     // every fourth frame first, so a fast scroll always finds something close
     const all = []; for (const s of [4, 2, 1]) for (let i = from; i <= to; i += s) if (!all.includes(i)) all.push(i); if (!all.includes(to)) all.splice(1, 0, to);
-    const run = async () => { while (all.length) { await fetchFrame(shot, all.shift()).catch(() => {}); onFrame?.(); } }; await Promise.all(Array.from({ length: lanes }, run));
+    const run = async () => { while (all.length) { const n = all.shift(); await fetchFrame(shot, n).catch(e => e instanceof TypeError ? fetchFrame(shot, n) : 0).catch(() => {}); onFrame?.(); } }; await Promise.all(Array.from({ length: lanes }, run));
   }
   function decode(k) {
     if (tex.has(k) || decoding.has(k) || !blobs.has(k) || decoding.size > 5) return; decoding.add(k);
@@ -76,6 +76,8 @@ export function createFilm(canvas, base) {
   function pick(shot, f, dir) {
     const last = SHOTS[shot] - 1, x = clamp(f, 0, last), i = Math.floor(x), j = Math.min(last, i + 1);
     for (const n of [i, j, i + 2 * dir, i + 3 * dir, i + 4 * dir, i - dir]) if (n >= 0 && n <= last) decode(id(shot, n));
+    // the exact frame has not arrived yet: show the closest one that has
+    if (!blobs.has(id(shot, i))) for (let d = 1; d <= last; d++) { const n = [i - d, i + d].find(q => q >= 0 && q <= last && blobs.has(id(shot, q))); if (n !== undefined) { decode(id(shot, n)); break; } }
     const exact = tex.has(id(shot, i)) && tex.has(id(shot, j)); return { a: nearest(shot, i), b: nearest(shot, exact ? j : i), m: exact ? x - i : 0 };
   }
 

@@ -7,7 +7,7 @@ wide/ holds full frames. tall/ holds the crop phones use, centred on the subject
 import sys, glob, os, json
 from PIL import Image, ImageChops, ImageFilter, ImageEnhance, ImageDraw
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SRC, DST = os.path.join(ROOT, '.render/frames'), os.path.join(ROOT, 'v1/film')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SRC, DST = os.environ.get('FRAMES', os.path.join(ROOT, '.render/frames')), os.path.join(ROOT, 'v1/film')
 FOCUS = {'shaft': .60, 'escalator': .655}                       # subject position across the frame, .66 unless listed
 for d in ('wide', 'tall'): os.makedirs(os.path.join(DST, d), exist_ok=True)
 

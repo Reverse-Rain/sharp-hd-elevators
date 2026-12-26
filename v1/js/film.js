@@ -1,7 +1,8 @@
 // Plays rendered frames on a full-screen canvas, driven by scroll position.
 // Frames are kept compressed in memory and only the few near the playhead are decoded.
 
-export const SHOTS = { doors: 44, parts: 54, tower: 20, home: 20, hospital: 20, goods: 20, escalator: 20, shaft: 36 };
+// even frames are rendered, odd ones are made in between them so movement stays smooth
+export const SHOTS = { doors: 87, parts: 107, tower: 39, home: 39, hospital: 39, goods: 39, escalator: 39, shaft: 71, ground: 47 };
 const FOCUS = .66, SLAB = .2; // where the subject sits in each frame; slab height as a share of the screen
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -47,20 +48,20 @@ export function createFilm(canvas, base) {
   /* ---------- frames: network → compressed blob → texture ---------- */
   let tall = matchMedia('(max-aspect-ratio: 1/1)').matches, W = 1, H = 1, dpr = 1;
   const blobs = new Map(), waiting = new Map(), tex = new Map(), decoding = new Set(), uploads = []; let tick = 0;
-  const LIMIT = 24, blank = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blank); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([4, 7, 10]));
+  const LIMIT = 28, blank = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blank); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([4, 7, 10]));
   const id = (shot, n) => `${tall ? 'tall' : 'wide'}/${shot}_${String(n).padStart(3, '0')}`;
   function fetchFrame(shot, n) {
     const k = id(shot, n); if (blobs.has(k)) return Promise.resolve(); if (waiting.has(k)) return waiting.get(k);
     const p = fetch(`${base}/${k}.webp`).then(r => { if (!r.ok) throw new Error(`${k}: ${r.status}`); return r.blob(); }).then(b => { blobs.set(k, b); }).finally(() => waiting.delete(k));
     waiting.set(k, p); return p;
   }
-  async function load(shot, { from = 0, to = SHOTS[shot] - 1, lanes = 6, onFrame } = {}) {
-    // every fourth frame first, so a fast scroll always finds something close
-    const all = []; for (const s of [4, 2, 1]) for (let i = from; i <= to; i += s) if (!all.includes(i)) all.push(i); if (!all.includes(to)) all.splice(1, 0, to);
+  async function load(shot, { from = 0, to = SHOTS[shot] - 1, step = 1, lanes = 6, onFrame } = {}) {
+    // every eighth frame first, so a fast scroll always finds something close
+    const all = []; for (const s of [8, 4, 2, 1].filter(s => s >= step)) for (let i = from; i <= to; i += s) if (!all.includes(i)) all.push(i); if (!all.includes(to)) all.splice(1, 0, to);
     const run = async () => { while (all.length) { const n = all.shift(); await fetchFrame(shot, n).catch(e => e instanceof TypeError ? fetchFrame(shot, n) : 0).catch(() => {}); onFrame?.(); } }; await Promise.all(Array.from({ length: lanes }, run));
   }
   function decode(k) {
-    if (tex.has(k) || decoding.has(k) || !blobs.has(k) || decoding.size > 5) return; decoding.add(k);
+    if (tex.has(k) || decoding.has(k) || !blobs.has(k) || decoding.size > 7) return; decoding.add(k);
     createImageBitmap(blobs.get(k)).then(b => uploads.push([k, b]), () => decoding.delete(k));
   }
   function upload() {
@@ -75,7 +76,7 @@ export function createFilm(canvas, base) {
   function nearest(shot, n) { for (let d = 0; d < SHOTS[shot]; d++) for (const q of [n - d, n + d]) { const v = tex.get(id(shot, q)); if (v) { v.used = tick; return v.t; } } return blank; }
   function pick(shot, f, dir) {
     const last = SHOTS[shot] - 1, x = clamp(f, 0, last), i = Math.floor(x), j = Math.min(last, i + 1);
-    for (const n of [i, j, i + 2 * dir, i + 3 * dir, i + 4 * dir, i - dir]) if (n >= 0 && n <= last) decode(id(shot, n));
+    for (const n of [i, j, i + 2 * dir, i + 3 * dir, i + 4 * dir, i + 5 * dir, i + 6 * dir, i - dir]) if (n >= 0 && n <= last) decode(id(shot, n));
     // the exact frame has not arrived yet: show the closest one that has
     if (!blobs.has(id(shot, i))) for (let d = 1; d <= last; d++) { const n = [i - d, i + d].find(q => q >= 0 && q <= last && blobs.has(id(shot, q))); if (n !== undefined) { decode(id(shot, n)); break; } }
     const exact = tex.has(id(shot, i)) && tex.has(id(shot, j)); return { a: nearest(shot, i), b: nearest(shot, exact ? j : i), m: exact ? x - i : 0 };

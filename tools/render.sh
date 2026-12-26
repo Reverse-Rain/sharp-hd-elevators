@@ -22,6 +22,6 @@ for shot in ${@:-doors parts tower home hospital goods escalator shaft}; do
     [ "$after" -eq "$before" ] && { fails=$((fails+1)); [ $fails -ge 3 ] && { echo "$shot makes no progress, see .render/$shot.log"; exit 3; }; } || fails=0
   done
   # the finished scene goes straight into the page
-  PY=.render/venv/bin/python; [ -x $PY ] || PY=python3; nice -n 19 $PY tools/grade.py $shot > /dev/null && echo "$(date +%T) $shot is in the page" >> $STATUS
+  nice -n 19 tools/finish.sh $shot > /dev/null && echo "$(date +%T) $shot is in the page" >> $STATUS
 done
 echo "$(date +%T) finished" >> $STATUS; echo "Film finished"

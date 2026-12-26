@@ -3,7 +3,7 @@
   python tools/kaggle.py test     one picture per shot, to check look and speed
   python tools/kaggle.py full     the whole film
   python tools/kaggle.py status
-  python tools/kaggle.py pull     downloads the finished frames into v1/film
+  python tools/kaggle.py pull     downloads the frames into .render/kaggle_film. The page now has twice as many frames (see finish.sh), so they need that step before they fit
 
 Needs the kaggle tool (pip install kaggle) and its login. The job is private and named "Lift film".
 """
@@ -54,7 +54,7 @@ def push(test):
     json.dump(dict(id=REF, title='Lift film', code_file='job.py', language='python', kernel_type='script', is_private=True, enable_gpu=True, enable_tpu=False, enable_internet=True, dataset_sources=[], kernel_sources=[], competition_sources=[], model_sources=[], machine_shape='NvidiaTeslaT4'), open(os.path.join(JOB, 'kernel-metadata.json'), 'w'))
     subprocess.run([CLI, 'kernels', 'push', '-p', JOB], check=True)
 def pull():
-    shutil.rmtree(GOT, ignore_errors=True); os.makedirs(GOT); subprocess.run([CLI, 'kernels', 'output', REF, '-p', GOT], check=True, stdout=subprocess.DEVNULL); z = zipfile.ZipFile(os.path.join(GOT, 'film.zip')); dest = os.path.join(ROOT, 'v1/film') if '--here' not in sys.argv else GOT
+    shutil.rmtree(GOT, ignore_errors=True); os.makedirs(GOT); subprocess.run([CLI, 'kernels', 'output', REF, '-p', GOT], check=True, stdout=subprocess.DEVNULL); z = zipfile.ZipFile(os.path.join(GOT, 'film.zip')); dest = os.path.join(ROOT, '.render/kaggle_film') if '--here' not in sys.argv else GOT
     bad = [n for n in z.namelist() if n.startswith('/') or '..' in n]; assert not bad, bad
     if dest != GOT: shutil.rmtree(dest, ignore_errors=True)
     z.extractall(dest); print(len(z.namelist()), 'files in', dest)

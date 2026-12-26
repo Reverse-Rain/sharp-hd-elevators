@@ -36,6 +36,8 @@ Open http://localhost:8000/v1/. Opening the file directly will not work, because
 | `tools/film.py` | The 3D scenes, lights and camera moves, for Blender |
 | `tools/kaggle.py` | Renders the film on Kaggle and brings it back |
 | `tools/render.sh` | Renders on your own computer instead, gently |
+| `tools/finish.sh` | Sharpens the frames, makes one more between every two so scrolling is smooth, and runs the steps below. Mac only |
+| `tools/enhance.swift`, `shaft_blur.py`, `ground.py` | The steps: enlarge and add frames, repair the shaft ride, put G on the ground-floor sign |
 | `tools/grade.py` | Adds glow and colour, and writes the small web files |
 
 ## Change a shot
@@ -46,7 +48,7 @@ Edit its function in `tools/film.py`, then render on Kaggle's free graphics card
 python tools/kaggle.py test      one picture per shot
 python tools/kaggle.py full      the whole film
 python tools/kaggle.py status
-python tools/kaggle.py pull      puts the finished frames in v1/film
+python tools/kaggle.py pull      puts the frames in .render/kaggle_film (they need tools/finish.sh before they fit the page)
 ```
 
 `tools/render.sh` does the same on your own computer: slowly, one frame at a time, pausing if memory runs low. It needs the sign font `dots.ttf` (Doto, weight 900) in `.render/fonts`.

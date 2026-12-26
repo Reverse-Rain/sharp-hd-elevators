@@ -17,8 +17,7 @@ h1 { font-size: clamp(2.1rem, 4vw, 3.5rem); font-stretch: 118%; font-weight: 660
 main { display: grid; grid-template-columns: 1fr 1.4fr .8fr; gap: 24px; }
 article { display: flex; flex-direction: column; background: #fff; border-radius: 12px; overflow: hidden; }
 .shot { display: block; position: relative; aspect-ratio: 16 / 9; } .shot img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-/* the Static picture fills whatever height the Premium card leaves */
-article:not(.premium) .shot { flex: 1 0 auto; } article:not(.premium) .body { flex: none; } article:not(.premium) .shot { border-bottom: 1px solid var(--line); }
+article:not(.premium) { align-self: start; } article:not(.premium) .shot { aspect-ratio: 960 / 1300; border-bottom: 1px solid var(--line); }
 .body { display: flex; flex-direction: column; flex: 1; gap: 18px; padding: clamp(22px, 2.6vw, 34px); }
 .name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; } h2 { font-size: 1.75rem; font-stretch: 112%; font-weight: 660; line-height: 1.15; }
 .price { font-size: 1.75rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; } .price small { font-size: .9375rem; font-weight: 500; color: var(--muted); }
@@ -28,10 +27,11 @@ ul { padding: 0; list-style: none; display: grid; gap: 10px; margin-bottom: 8px;
 .btn.solid { background: var(--lamp); border-color: var(--lamp); color: var(--ink); } .btn.solid:hover { background: #f09c0c; border-color: #f09c0c; color: var(--ink); }
 .premium { background: #0b1114; color: #f4f1ea; } .premium .price small { color: #b9c0c1; } .premium li::before { border-color: var(--lamp); } .premium .btn:not(.solid):hover { background: #f4f1ea; border-color: #f4f1ea; color: var(--ink); }
 :focus-visible { outline: 3px solid #c47a00; outline-offset: 3px; border-radius: 8px; } .premium :focus-visible { outline-color: var(--lamp); }
+.premium .body { gap: 14px; } .premium h3 { font-size: 1.125rem; font-weight: 660; color: var(--lamp); margin-top: 6px; } .premium ul { gap: 8px; margin-bottom: 6px; }
 .gift { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; padding: 16px clamp(22px, 2.6vw, 34px); background: var(--lamp); color: var(--ink); } .gift b { font-size: 1.125rem; font-weight: 680; } .gift span { font-weight: 560; }
 .seo { align-self: start; } .seo dl { display: grid; gap: 8px; } .seo dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; padding: 10px 14px; border-radius: 8px; background: #eef3f4; } .seo .free { background: var(--lamp); } .seo dt { font-weight: 560; } .seo dd { font-weight: 700; } .seo small { font-weight: 500; color: var(--muted); font-size: .875rem; } .seo .body { gap: 12px; padding: 24px; font-size: 1rem; } .seo h2 { font-size: 1.5rem; } .seo ul { gap: 7px; margin: 4px 0 8px; } .seo .actions { display: grid; } .seo .btn { justify-content: center; padding: 0 12px; }
 @media (max-width: 1100px) { main { grid-template-columns: 1fr 1.3fr; } .seo { grid-column: 1 / -1; align-self: auto; } .seo ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 7px 24px; } .seo .actions { display: flex; } }
-@media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } article:not(.premium) .shot { aspect-ratio: 16 / 9; } article:not(.premium) { align-self: auto; } }
 @media (max-width: 480px) { .btn { padding: 6px 14px; } }
 </style>
 </head>
@@ -42,7 +42,7 @@ ul { padding: 0; list-style: none; display: grid; gap: 10px; margin-bottom: 8px;
 </header>
 <main>
   <article>
-    <a class="shot" href="v1/" aria-label="Open the Static website"><img src="shared/preview-static.webp" width="960" height="1680" alt="First screen of the Static website"></a>
+    <a class="shot" href="v1/" aria-label="Open the Static website"><img src="shared/preview-static.webp" width="960" height="1300" alt="First screen of the Static website"></a>
     <div class="body">
       <div class="name"><h2>Static</h2><p class="price">₹5,999 <small>fixed price</small></p></div>
       <p>A clean, simple page with photos.</p>
@@ -60,17 +60,24 @@ ul { padding: 0; list-style: none; display: grid; gap: 10px; margin-bottom: 8px;
     <div class="body">
       <div class="name"><h2>Premium</h2><p class="price">₹10,499 <small>fixed price</small></p></div>
       <p>Visitors ride a lift down through a building as they scroll.</p>
+      <h3>Features</h3>
       <ul>
-        <li>Everything in Static, with moving scenes in place of photos</li>
-        <li>Lift doors that open as the website starts</li>
-        <li>A floor each for passenger, home, hospital and goods lifts, and escalators</li>
+        <li>All products and services, with a floor for each</li>
+        <li>Quote form for WhatsApp and email, with the message already written</li>
+        <li>“Ask about” links that fill in the right lift on the form</li>
+        <li>Floor menu to jump straight to any service</li>
+        <li>Phone number and email that open with one tap</li>
+        <li>Works on phones, tablets and computers</li>
+        <li>Picture quality that adjusts to slower phones and laptops</li>
+      </ul>
+      <h3>Design</h3>
+      <ul>
+        <li>Moving scenes in place of photos</li>
+        <li>Lift doors that open at the start, and close to go back to the top</li>
         <li>Cabins, doors and escalator steps that really move</li>
-        <li>A glass lift on a tower, with city lights behind it</li>
-        <li>A lift that comes apart, step by step, to show how you work</li>
+        <li>A lift that comes apart to show how you work</li>
         <li>Live reflections on steel, glass and polished floors</li>
-        <li>Floor buttons and a display that counts the floors</li>
         <li>A ride down the lift shaft through all seven Emirates</li>
-        <li>Lift doors that close and take visitors back to the top</li>
       </ul>
       <p class="actions"><a class="btn solid" href="v2/">View Premium</a><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Premium%20website%20with%20complimentary%20SEO%20for%20SHARP%20HD%20%28%E2%82%B910%2C499%29." target="_blank" rel="noopener">Choose Premium</a></p>
     </div>

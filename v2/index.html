@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHARP HD Elevators &amp; Escalators | Lifts across the UAE</title>
+<meta name="description" content="Design, supply, installation, modernisation and maintenance of lifts, escalators and moving walkways. Based in Ras Al Khaimah, working in all seven Emirates.">
+<!-- Design preview: keep out of search results until the client approves. Remove this line at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module">
+  import { setupForm } from '../shared/enquiry.js';
+  setupForm(document.querySelector('#quote-form'));
+  for (const a of document.querySelectorAll('[data-ask]')) a.addEventListener('click', () => { document.querySelector('#product').value = a.dataset.ask; });
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="#main">SHARP HD<span>Elevators &amp; Escalators</span></a>
+  <nav aria-label="Main"><a href="#products">Products</a><a href="#services">Services</a><a class="btn" href="#quote">Request a quote</a></nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div>
+      <h1>Lifts and escalators for every kind of building</h1>
+      <p>SHARP HD designs, supplies, installs, modernises and maintains lifts and escalators. We are based in Ras Al Khaimah and work in all seven Emirates.</p>
+      <a class="btn solid" href="#quote">Request a quote</a>
+    </div>
+    <img src="images/hero.webp" width="1200" height="1200" alt="A glass panoramic lift arriving at a roof terrace, with mountains behind">
+  </section>
+
+  <section id="products">
+    <h2>What we supply</h2>
+    <ul class="products">
+      <li><img src="images/passenger.webp" width="900" height="600" loading="lazy" alt="A bank of three passenger lifts in an office lobby"><h3>Passenger and panoramic lifts</h3><p>For offices, hotels and apartment towers, in steel or glass.</p><a href="#quote" data-ask="Passenger or panoramic lift">Ask about passenger lifts</a></li>
+      <li><img src="images/home.webp" width="900" height="600" loading="lazy" alt="A round glass home lift in a villa living room"><h3>Home lifts</h3><p>For villas. They take up little floor space and match the rooms they open into.</p><a href="#quote" data-ask="Home lift">Ask about home lifts</a></li>
+      <li><img src="images/hospital.webp" width="900" height="600" loading="lazy" alt="A nurse moving a bed out of a hospital lift"><h3>Hospital lifts</h3><p>Deep enough for a bed and the people moving it, with wide doors.</p><a href="#quote" data-ask="Hospital lift">Ask about hospital lifts</a></li>
+      <li><img src="images/goods.webp" width="900" height="600" loading="lazy" alt="A loaded pallet leaving a goods lift in a warehouse"><h3>Goods, material and hydraulic lifts</h3><p>For warehouses and shops that move heavy loads between floors.</p><a href="#quote" data-ask="Goods, material or hydraulic lift">Ask about goods lifts</a></li>
+      <li><img src="images/dumbwaiter.webp" width="900" height="600" loading="lazy" alt="A dumbwaiter carrying a covered dish in a kitchen"><h3>Dumbwaiters</h3><p>For kitchens, restaurants and hotels. Small loads, no stairs.</p><a href="#quote" data-ask="Dumbwaiter">Ask about dumbwaiters</a></li>
+      <li><img src="images/escalator.webp" width="900" height="600" loading="lazy" alt="An escalator and a moving walkway in a shopping mall"><h3>Escalators and moving walkways</h3><p>For places where people arrive all at once.</p><a href="#quote" data-ask="Escalator or moving walkway">Ask about escalators</a></li>
+    </ul>
+  </section>
+
+  <section id="services" class="services">
+    <h2>What we do</h2>
+    <dl>
+      <div><dt>Design</dt><dd>We start with your building: who uses it, how many floors it has and how much room there is for a shaft.</dd></div>
+      <div><dt>Supply</dt><dd>Cabin, doors, rails, machine and controls are chosen together, so everything fits when it reaches site.</dd></div>
+      <div><dt>Installation</dt><dd>Rails go in first, then the car, then the doors. Each landing is levelled and tested.</dd></div>
+      <div><dt>Modernisation</dt><dd>An older lift can often keep its shaft and get a new cabin, new doors and new controls.</dd></div>
+      <div><dt>Maintenance</dt><dd>Regular checks on doors, brakes and controls find small faults while they are still small.</dd></div>
+    </dl>
+    <p class="who">We work with property developers, building contractors, consultants and facility managers, and directly with schools, hospitals, warehouses and villa owners.</p>
+  </section>
+
+  <section id="quote" class="quote">
+    <h2>Tell us about your building</h2>
+    <form id="quote-form" novalidate>
+      <label>What do you need?<select name="product" id="product"><option>Passenger or panoramic lift</option><option>Home lift</option><option>Hospital lift</option><option>Goods, material or hydraulic lift</option><option>Dumbwaiter</option><option>Escalator or moving walkway</option><option>Not sure yet</option></select></label>
+      <label>Which service?<select name="service"><option>New lift</option><option>Modernise an old lift</option><option>Maintenance</option></select></label>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label class="full">Which Emirate?<select name="emirate"><option>Ras Al Khaimah</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Umm Al Quwain</option><option>Fujairah</option></select></label>
+      <label class="full">Anything else? (optional)<textarea name="note" rows="3" placeholder="Number of floors, drawings ready, start date"></textarea></label>
+      <p class="error full" role="alert" hidden></p>
+      <p class="full actions"><button class="btn solid" type="submit" value="whatsapp">Send on WhatsApp</button><button class="btn" type="submit" value="email">Send by email</button></p>
+    </form>
+  </section>
+</main>
+<footer><p id="contact-line">SHARP HD Elevators &amp; Escalators, Ras Al Khaimah, United Arab Emirates</p></footer>
+</body>
+</html>

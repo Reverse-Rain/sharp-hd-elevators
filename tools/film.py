@@ -3,6 +3,7 @@
   blender -b --factory-startup -P tools/film.py -- --shot doors --out DIR [--frames 0,10,20 | --all]
   shots: doors parts tower home hospital goods escalator shaft
   options: --w 1280 --h 720 --spp 12 --fonts DIR (wide.ttf, dots.ttf)
+           --part i/n  render only every n-th frame, starting at i (one part per graphics card)
            --limit N   stop after N new frames, so memory is handed back often
            --rest S    pause S seconds after each frame, so the computer stays usable
 
@@ -19,7 +20,7 @@ opt = lambda n, d: A[A.index(n) + 1] if n in A else d
 SHOT, OUT = opt('--shot', 'doors'), opt('--out', '/tmp/film')
 RW, RH, SPP = int(opt('--w', 1280)), int(opt('--h', 720)), int(opt('--spp', 12))
 FONTS = opt('--fonts', '')
-COUNT = dict(doors=44, parts=54, tower=20, home=20, hospital=20, goods=20, escalator=20, shaft=36)
+COUNT = dict(doors=60, parts=72, tower=24, home=24, hospital=24, goods=24, escalator=24, shaft=48)
 random.seed(SHOT)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -393,10 +394,16 @@ def shaft():
     return pose
 
 # ------------------------------------------------------------------ render
-r = sc.render; r.engine = 'CYCLES'; pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = 'METAL'; pr.get_devices()
+r = sc.render; r.engine = 'CYCLES'; pr = bpy.context.preferences.addons['cycles'].preferences; 
+for kind in ('METAL', 'OPTIX', 'CUDA'):   # Mac, then NVIDIA cards
+    try: pr.compute_device_type = kind
+    except TypeError: continue
+    pr.get_devices()
+    if any(d.type == kind for d in pr.devices): break
+print('GPU', kind, [d.name for d in pr.devices if d.type == kind], flush=True)
 if hasattr(pr, 'kernel_optimization_level'): pr.kernel_optimization_level = 'OFF'   # no background compiler eating memory
-r.threads_mode = 'FIXED'; r.threads = 3
-for d in pr.devices: d.use = d.type == 'METAL'
+if kind == 'METAL': r.threads_mode = 'FIXED'; r.threads = 3
+for d in pr.devices: d.use = d.type == kind
 c = sc.cycles; c.device = 'GPU'; c.samples = SPP; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
 c.max_bounces = 7; c.diffuse_bounces = 2; c.glossy_bounces = 4; c.transmission_bounces = 3; c.transparent_max_bounces = 10; c.sample_clamp_indirect = 3; c.caustics_reflective = c.caustics_refractive = False; c.blur_glossy = .6
 try: c.denoising_use_gpu = True
@@ -410,12 +417,13 @@ os.makedirs(OUT, exist_ok=True)
 pose = globals()[SHOT](); n = COUNT[SHOT]; notes = {}
 todo = range(n) if '--all' in A else [int(v) for v in opt('--frames', '0').split(',')]
 import time
+PI, PN = map(int, opt('--part', '0/1').split('/')); mine = lambda f: f % PN == PI
 LIMIT, REST = int(opt('--limit', 0)), float(opt('--rest', 0)); done = 0
 for f in todo:
     path = os.path.join(OUT, f'{SHOT}_{f:03d}.png')
-    if SHOT != 'parts' and ('--all' in A and os.path.exists(path) or LIMIT and done >= LIMIT): continue
+    if SHOT != 'parts' and (not mine(f) or '--all' in A and os.path.exists(path) or LIMIT and done >= LIMIT): continue
     note = pose(f/(n-1))
     if note: notes[f] = note
-    if '--all' in A and os.path.exists(path) or LIMIT and done >= LIMIT: continue
+    if not mine(f) or '--all' in A and os.path.exists(path) or LIMIT and done >= LIMIT: continue
     t0 = time.time(); r.filepath = path; bpy.ops.render.render(write_still=True); print('FRAME', SHOT, f, round(time.time()-t0, 1), 's', flush=True); done += 1; time.sleep(REST)
 if notes: json.dump(notes, open(os.path.join(OUT, f'{SHOT}.json'), 'w'))

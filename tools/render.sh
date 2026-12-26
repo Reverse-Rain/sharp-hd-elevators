@@ -9,7 +9,7 @@ OUT=.render/frames; mkdir -p "$OUT"; STATUS=.render/status.txt
 if ! mkdir .render/lock 2>/dev/null; then echo "A render is already running (or crashed: remove .render/lock)"; exit 1; fi
 trap 'kill $pid 2>/dev/null; rmdir .render/lock' EXIT; trap 'exit 130' INT TERM
 free() { memory_pressure | awk -F': ' '/free percentage/ {print int($2)}'; }
-count() { case $1 in doors) echo 44;; parts) echo 54;; shaft) echo 36;; *) echo 20;; esac; }
+count() { grep -oE "^COUNT = dict\(.*\)" tools/film.py | grep -oE "$1=[0-9]+" | cut -d= -f2; }
 for shot in ${@:-doors parts tower home hospital goods escalator shaft}; do
   while [ "$(ls $OUT/${shot}_*.png 2>/dev/null | wc -l)" -lt "$(count $shot)" ]; do
     n=0; while [ "$(free)" -lt $((MINFREE + 10)) ]; do echo "$(date +%T) waiting for memory ($(free)% free)" >> $STATUS; sleep 20; n=$((n+1)); [ $n -gt 30 ] && { echo "Gave up waiting for memory"; exit 2; }; done

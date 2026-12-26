@@ -34,19 +34,22 @@ Open http://localhost:8000/v1/. Opening the file directly will not work, because
 | `v2/index.html`, `v2/style.css` | The static version |
 | `shared/` | Fonts and the enquiry form used by both |
 | `tools/film.py` | The 3D scenes, lights and camera moves, for Blender |
-| `tools/render.sh` | Renders the film gently: one frame at a time, pausing if memory runs low |
+| `tools/kaggle.py` | Renders the film on Kaggle and brings it back |
+| `tools/render.sh` | Renders on your own computer instead, gently |
 | `tools/grade.py` | Adds glow and colour, and writes the small web files |
 
 ## Change a shot
 
-Edit its function in `tools/film.py`, delete its old frames from `.render/frames`, then:
+Edit its function in `tools/film.py`, then render on Kaggle's free graphics cards:
 
 ```
-tools/render.sh tower
-python tools/grade.py tower
+python tools/kaggle.py test      one picture per shot
+python tools/kaggle.py full      the whole film
+python tools/kaggle.py status
+python tools/kaggle.py pull      puts the finished frames in v1/film
 ```
 
-`render.sh` can be stopped at any time. Run it again and it carries on. It needs two sign fonts in `.render/fonts`: `wide.ttf` (Archivo, width 125, weight 700) and `dots.ttf` (Doto, weight 900).
+`tools/render.sh` does the same on your own computer: slowly, one frame at a time, pausing if memory runs low. It needs the sign font `dots.ttf` (Doto, weight 900) in `.render/fonts`.
 
 ## Licences
 

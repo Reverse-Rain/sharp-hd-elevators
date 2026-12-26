@@ -22,7 +22,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skip:focus { top: 12px; }
 
 #film { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; }
-.still #film { background: url(../film/wide/doors_023.webp) 66% center / cover; }
+.still #film { background: url(../film/wide/doors_031.webp) 66% center / cover; }
 main { position: relative; z-index: 2; }
 
 /* floor number painted on the slab that slides past between floors */

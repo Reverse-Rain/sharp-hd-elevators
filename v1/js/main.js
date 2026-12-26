@@ -6,7 +6,7 @@ const root = document.documentElement, calm = matchMedia('(prefers-reduced-motio
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 const sections = $$('.stop'), stages = $$('.stages li'), places = $$('.places li'), links = $$('#floors a'), panel = $('.panel'), display = $('.display'), now = $('#floor-now'), slabNo = $('.slab-no');
 const FLOOR = ['R', '6', '5', '4', '3', '2', '1', '', 'G'], REEL = ['doors', 'parts', 'tower', 'home', 'hospital', 'goods', 'escalator', 'shaft', 'doors'];
-const OPEN = 23; // the frame where the opening doors stand fully open
+const OPEN = 31; // the frame where the opening doors stand fully open
 
 /* ---------- moving titles: each word rises out of its own line ---------- */
 $$('h1, h2').forEach(t => { const words = t.textContent.trim().split(/\s+/); t.setAttribute('aria-label', words.join(' ')); t.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><i style="--i:${i}">${w}</i></span>`).join(' '); });
@@ -93,7 +93,7 @@ if (!film) {
     };
     const a = at(i, pos.hold, 1, pos.travel), b = travel > 0 && i < 8 ? at(i + 1, 0, pos.travel, 0) : null;
     const r = film.draw({ a, b, travel, speed: travel > 0 && travel < 1 ? Math.abs(v) * .035 : 0, time: s, look, dir: v < 0 ? -1 : 1, calm });
-    paint(pos, dir); label(a.frame, r, i === 1 && !travel && !film.tall && a.frame > 11 && a.frame < 22.5);
+    paint(pos, dir); label(a.frame, r, i === 1 && !travel && !film.tall && a.frame > 15 && a.frame < 30);
     if (travel > 0 && travel < 1 && FLOOR[i + 1]) { const h = $('#film').clientHeight, c = h - travel * h * (1 + film.SLAB) + h * film.SLAB / 2; slabNo.textContent = FLOOR[i + 1]; slabNo.style.transform = `translateY(${c.toFixed(1)}px) translateY(-50%)`; slabNo.hidden = false; } else slabNo.hidden = true;
     // on slower devices, soften the picture before dropping frames
     if (raw < 200) { slow += raw; if (++seen === 60) { if (slow / 60 > 24 && ratio > .7) { ratio *= .8; film.resize(root.clientWidth, $('#film').clientHeight, ratio); } slow = seen = 0; } }

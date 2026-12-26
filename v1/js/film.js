@@ -1,7 +1,7 @@
 // Plays rendered frames on a full-screen canvas, driven by scroll position.
 // Frames are kept compressed in memory and only the few near the playhead are decoded.
 
-export const SHOTS = { doors: 44, parts: 54, tower: 20, home: 20, hospital: 20, goods: 20, escalator: 20, shaft: 36 };
+export const SHOTS = { doors: 60, parts: 72, tower: 24, home: 24, hospital: 24, goods: 24, escalator: 24, shaft: 48 };
 const FOCUS = .66, SLAB = .2; // where the subject sits in each frame; slab height as a share of the screen
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -47,7 +47,7 @@ export function createFilm(canvas, base) {
   /* ---------- frames: network → compressed blob → texture ---------- */
   let tall = matchMedia('(max-aspect-ratio: 1/1)').matches, W = 1, H = 1, dpr = 1;
   const blobs = new Map(), waiting = new Map(), tex = new Map(), decoding = new Set(), uploads = []; let tick = 0;
-  const LIMIT = 30, blank = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blank); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([4, 7, 10]));
+  const LIMIT = 24, blank = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blank); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([4, 7, 10]));
   const id = (shot, n) => `${tall ? 'tall' : 'wide'}/${shot}_${String(n).padStart(3, '0')}`;
   function fetchFrame(shot, n) {
     const k = id(shot, n); if (blobs.has(k)) return Promise.resolve(); if (waiting.has(k)) return waiting.get(k);

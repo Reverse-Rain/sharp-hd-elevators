@@ -19,7 +19,7 @@ body::before { content: ''; position: fixed; inset: 0; height: 100lvh; z-index: 
 /* the heading and both plans always share the first screen: the pictures take whatever height is left */
 .first { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 24px; height: clamp(560px, 100svh, 800px); padding: 28px 16px 32px; }
 header { text-align: center; } header p { margin-top: 6px; color: var(--soft); text-wrap: balance; }
-.by { display: block; height: 36px; margin: 0 auto 14px; fill: currentColor; }
+.by { display: block; height: 18px; margin: 0 auto 10px; fill: var(--soft); opacity: .5; }
 h1 { font-size: clamp(1.75rem, 2.7vw, 2.5rem); font-stretch: 114%; font-weight: 660; letter-spacing: -.02em; line-height: 1.1; }
 ul { list-style: none; padding: 0; display: grid; gap: 5px; } li { position: relative; padding-left: 26px; } li::before, .yes::before { content: ''; position: absolute; left: 2px; top: .42em; width: 13px; height: 6px; border: solid var(--tick); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 
@@ -69,15 +69,15 @@ thead :is(th, td) { border-top: 0; padding-block: 24px; font-size: 1.1875rem; fo
 @media (prefers-reduced-transparency: reduce) { :is(.plan, .stub, .sheet)::before { background: #fff; } }
 @media (max-width: 1380px) and (min-width: 1001px) { .plans { grid-template-columns: 1fr 2.2fr; column-gap: 20px; } .premium .plan { --at: 34%; } .lists, .glass .lists { font-size: .9063rem; } }
 @media (max-width: 1180px) and (min-width: 1001px) { .premium .plan { --at: 27%; } .glass { padding-right: 20px; } .lists, .glass .lists { gap: 10px; font-size: .8438rem; } .lists li { padding-left: 21px; } .plan, .stub { padding-inline: 18px; } .static .shot { margin-inline: -18px; } .price { font-size: 2.125rem; } .static .stack { display: none; } }
-@media (max-height: 700px) and (min-width: 1001px) { .by { height: 30px; margin-bottom: 9px; } .first { gap: 16px; padding-block: 18px 22px; } .static .plan { gap: 13px; } .stub { padding-block: 14px 12px; } }
+@media (max-height: 700px) and (min-width: 1001px) { .by { height: 16px; margin-bottom: 6px; } .first { gap: 16px; padding-block: 18px 22px; } .static .plan { gap: 13px; } .stub { padding-block: 14px 12px; } }
 /* tablets and phones: one card above the other, both on one screen */
-@media (max-width: 1000px) { .by { height: 30px; margin-bottom: 9px; } .first { height: clamp(560px, 100svh, 1000px); gap: 14px; padding: 16px 0; } h1 { font-size: clamp(1.125rem, 5.4vw, 1.875rem); } .plans { grid-template: minmax(0, 1fr) minmax(0, 1.35fr) / minmax(0, 1fr); row-gap: 16px; } .ticket { grid-row: auto; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .stub { gap: 3px; padding-block: 13px 12px; } .static .lists { display: none; } .premium .plan { --at: 32%; } .glass { gap: clamp(14px, 2.6svh, 32px); padding-right: 24px; } .glass .lists { gap: 10px; font-size: .875rem; } .glass .lists li { padding-left: 22px; } }
+@media (max-width: 1000px) { .by { height: 16px; margin-bottom: 6px; } .first { height: clamp(560px, 100svh, 1000px); gap: 14px; padding: 16px 0; } h1 { font-size: clamp(1.125rem, 5.4vw, 1.875rem); } .plans { grid-template: minmax(0, 1fr) minmax(0, 1.35fr) / minmax(0, 1fr); row-gap: 16px; } .ticket { grid-row: auto; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .stub { gap: 3px; padding-block: 13px 12px; } .static .lists { display: none; } .premium .plan { --at: 32%; } .glass { gap: clamp(14px, 2.6svh, 32px); padding-right: 24px; } .glass .lists { gap: 10px; font-size: .875rem; } .glass .lists li { padding-left: 22px; } }
 @media (min-width: 701px) and (max-width: 1000px) { .static .shot img { object-position: 0 40%; } }
 @media (max-width: 700px) { header p, .glass .lists, .about, .premium .sum { display: none; } .plans { grid-template-rows: repeat(2, minmax(0, 1fr)); } .first { height: clamp(540px, 100svh, 780px); } .static .plan { gap: 10px; padding: 12px 16px 18px; } .static .shot { margin: -12px -16px 0; } .static .shot img { inset: -22px 0 0; height: calc(100% + 22px); } .stub { padding-inline: 16px; } .price { font-size: 1.875rem; } h2 { font-size: 1.375rem; } .stub :is(h2, b) { font-size: 1.0625rem; } .stack { font-size: .8125rem; }
   .premium .plan { --at: 42%; } .glass { gap: 14px; padding: 12px 14px 12px 8px; } .glass .top { grid-template-columns: minmax(0, 1fr); gap: 7px; } .glass .price { grid-area: auto; } .glass .see { font-size: .9375rem; } .glass .foot { gap: 10px; }
   th, td { padding: 12px 10px; font-size: .9375rem; } th:first-child { padding-left: 16px; } col.what { width: 37%; } col.a { width: 25%; } .group td { padding-inline: 4px; } thead :is(th, td) { font-size: 1rem; padding-block: 16px; } thead span { font-size: .875rem; } td { font-size: .8125rem; } }
 /* short phones: the logo takes its room from the gaps, so the cards keep their size */
-@media (max-width: 700px) and (max-height: 700px) { .by { height: 22px; margin-bottom: 5px; } .first { gap: 9px; padding: 9px 0; } .plans { row-gap: 11px; } }
+@media (max-width: 700px) and (max-height: 700px) { .by { height: 14px; margin-bottom: 4px; } .first { gap: 10px; padding: 11px 0; } .plans { row-gap: 13px; } }
 @media (max-width: 350px) { .glass .stack { display: none; } }
 @media (prefers-reduced-motion: reduce) { .shot img, .blur img { transition: none; } .shot:hover img, .shot:hover + .blur img { transform: none; } }
 </style>

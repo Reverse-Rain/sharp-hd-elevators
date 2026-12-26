@@ -134,6 +134,8 @@ legend, .field { font-size: .9375rem; font-weight: 550; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
 .field { display: block; width: 100%; } .field small { font-weight: 400; color: var(--muted); font-size: inherit; }
 .field input, .field select, .field textarea { display: block; width: 100%; margin-top: 6px; min-height: 50px; padding: 12px 14px; font-weight: 400; font-size: 1rem; background: var(--plate); border: 1.5px solid var(--line); border-radius: 8px; resize: vertical; }
+/* Safari squashes its own dropdowns: drawn here instead, as tall as the other fields */
+.row .field select { appearance: none; -webkit-appearance: none; padding-right: 38px; background: var(--plate) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f3efe8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; }
 .field :is(input, select, textarea):focus { outline: 0; border-color: var(--lamp); box-shadow: 0 0 0 2px var(--lamp); }
 .field ::placeholder { color: #a5adae; opacity: 1; }
 .field option { color: #14262e; background: #fff; }

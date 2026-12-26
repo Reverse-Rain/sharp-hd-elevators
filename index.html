@@ -28,7 +28,8 @@ ul { padding: 0; list-style: none; display: grid; gap: 10px; margin-bottom: 8px;
 .btn.solid { background: var(--lamp); border-color: var(--lamp); color: var(--ink); } .btn.solid:hover { background: #f09c0c; border-color: #f09c0c; color: var(--ink); }
 .premium { background: #0b1114; color: #f4f1ea; } .premium .price small { color: #b9c0c1; } .premium li::before { border-color: var(--lamp); } .premium .btn:not(.solid):hover { background: #f4f1ea; border-color: #f4f1ea; color: var(--ink); }
 :focus-visible { outline: 3px solid #c47a00; outline-offset: 3px; border-radius: 8px; } .premium :focus-visible { outline-color: var(--lamp); }
-.seo { align-self: start; } .seo .body { gap: 12px; padding: 24px; font-size: 1rem; } .seo h2 { font-size: 1.5rem; } .seo .price { font-size: 1.5rem; } .seo ul { gap: 7px; margin: 4px 0 8px; } .seo .actions { display: grid; } .seo .btn { justify-content: center; padding: 0 12px; }
+.gift { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; padding: 16px clamp(22px, 2.6vw, 34px); background: var(--lamp); color: var(--ink); } .gift b { font-size: 1.125rem; font-weight: 680; } .gift span { font-weight: 560; }
+.seo { align-self: start; } .seo dl { display: grid; gap: 8px; } .seo dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; padding: 10px 14px; border-radius: 8px; background: #eef3f4; } .seo .free { background: var(--lamp); } .seo dt { font-weight: 560; } .seo dd { font-weight: 700; } .seo small { font-weight: 500; color: var(--muted); font-size: .875rem; } .seo .body { gap: 12px; padding: 24px; font-size: 1rem; } .seo h2 { font-size: 1.5rem; } .seo ul { gap: 7px; margin: 4px 0 8px; } .seo .actions { display: grid; } .seo .btn { justify-content: center; padding: 0 12px; }
 @media (max-width: 1100px) { main { grid-template-columns: 1fr 1.3fr; } .seo { grid-column: 1 / -1; align-self: auto; } .seo ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 7px 24px; } .seo .actions { display: flex; } }
 @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .btn { padding: 6px 14px; } }
@@ -37,11 +38,11 @@ ul { padding: 0; list-style: none; display: grid; gap: 10px; margin-bottom: 8px;
 <body>
 <header>
   <h1>Choose your website</h1>
-  <p>Both have the same services and the same quote form. Open each one, then choose. SEO can be added to either.</p>
+  <p>Both have the same services and the same quote form. Open each one, then choose. SEO comes with Premium and can be added to Static.</p>
 </header>
 <main>
   <article>
-    <a class="shot" href="v1/" aria-label="Open the Static website"><img src="shared/preview-static.webp" width="960" height="1440" alt="First screen of the Static website"></a>
+    <a class="shot" href="v1/" aria-label="Open the Static website"><img src="shared/preview-static.webp" width="960" height="1680" alt="First screen of the Static website"></a>
     <div class="body">
       <div class="name"><h2>Static</h2><p class="price">₹5,999 <small>fixed price</small></p></div>
       <p>A clean, simple page with photos.</p>
@@ -50,14 +51,14 @@ ul { padding: 0; list-style: none; display: grid; gap: 10px; margin-bottom: 8px;
         <li>Quote form for WhatsApp and email</li>
         <li>Works on phones and computers</li>
       </ul>
-      <!-- To send the choice straight to one person, put their WhatsApp number (digits only, with country code) after wa.me/ in all four links -->
+      <!-- To send the choice straight to one person, put their WhatsApp number (digits only, with country code) after wa.me/ in all three links -->
       <p class="actions"><a class="btn" href="v1/">View Static</a><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Static%20website%20for%20SHARP%20HD%20(%E2%82%B95%2C999)." target="_blank" rel="noopener">Choose Static</a></p>
     </div>
   </article>
   <article class="premium">
     <a class="shot" href="v2/" aria-label="Open the Premium website"><img src="shared/preview-premium.webp" width="960" height="600" alt="First screen of the Premium website"></a>
     <div class="body">
-      <div class="name"><h2>Premium</h2><p class="price">₹10,000 <small>fixed price</small></p></div>
+      <div class="name"><h2>Premium</h2><p class="price">₹10,499 <small>fixed price</small></p></div>
       <p>Visitors ride a lift down through a building as they scroll.</p>
       <ul>
         <li>Everything in Static, with moving scenes in place of photos</li>
@@ -71,14 +72,15 @@ ul { padding: 0; list-style: none; display: grid; gap: 10px; margin-bottom: 8px;
         <li>A ride down the lift shaft through all seven Emirates</li>
         <li>Lift doors that close and take visitors back to the top</li>
       </ul>
-      <p class="actions"><a class="btn solid" href="v2/">View Premium</a><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Premium%20website%20for%20SHARP%20HD%20(%E2%82%B910%2C000)." target="_blank" rel="noopener">Choose Premium</a></p>
+      <p class="actions"><a class="btn solid" href="v2/">View Premium</a><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Premium%20website%20with%20complimentary%20SEO%20for%20SHARP%20HD%20%28%E2%82%B910%2C499%29." target="_blank" rel="noopener">Choose Premium</a></p>
     </div>
+    <p class="gift"><b>SEO friendly plan included</b><span>Complimentary with Premium</span></p>
   </article>
   <article class="seo">
     <div class="body">
       <h2>SEO friendly</h2>
-      <p class="price">+₹200 <small>one time</small></p>
-      <p>Add it to Static or Premium to help people find you on Google.</p>
+      <p>Helps people find you on Google.</p>
+      <dl><div class="free"><dt>With Premium</dt><dd>Complimentary</dd></div><div><dt>With Static</dt><dd>+₹200 <small>one time</small></dd></div></dl>
       <ul>
         <li>Text written around what people search for</li>
         <li>Title and description for Google results</li>
@@ -90,7 +92,7 @@ ul { padding: 0; list-style: none; display: grid; gap: 10px; margin-bottom: 8px;
         <li>Questions and answers section</li>
         <li>Picture and title when shared on WhatsApp</li>
       </ul>
-      <p class="actions"><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Static%20website%20with%20SEO%20for%20SHARP%20HD%20%28%E2%82%B96%2C199%29." target="_blank" rel="noopener">Static + SEO, ₹6,199</a><a class="btn solid" href="https://wa.me/?text=We%20choose%20the%20Premium%20website%20with%20SEO%20for%20SHARP%20HD%20%28%E2%82%B910%2C200%29." target="_blank" rel="noopener">Premium + SEO, ₹10,200</a></p>
+      <p class="actions"><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Static%20website%20with%20SEO%20for%20SHARP%20HD%20%28%E2%82%B96%2C199%29." target="_blank" rel="noopener">Choose Static + SEO, ₹6,199</a></p>
     </div>
   </article>
 </main>

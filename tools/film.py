@@ -390,7 +390,7 @@ def shaft():
     view((0, 0, 0), (0, 0, -1), 20, 0, 22)
     for i, z in enumerate(zs):
         f = i-1; q = Matrix.Rotation(math.radians(mix(-7, 9, i/K)), 4, 'Z') @ Matrix.Rotation(math.radians(mix(16, 5, i/K)), 4, 'X'); cam.location = (mix(-.35, -.1, i/K), mix(-.75, -.35, i/K), z); cam.rotation_quaternion = q.to_quaternion(); cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_quaternion', frame=f)
-    def pose(t): sc.frame_set(round(t*(COUNT['shaft']-1)))
+    def pose(t): v = round(t*(COUNT['shaft']-1), 4); sc.frame_set(int(v), subframe=v % 1)
     return pose
 
 # ------------------------------------------------------------------ render
@@ -415,6 +415,7 @@ sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium H
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.image_settings.compression = 15
 os.makedirs(OUT, exist_ok=True)
 pose = globals()[SHOT](); n = COUNT[SHOT]; notes = {}
+if '--motion' in A: exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion.py')).read(), 'motion.py', 'exec')); sys.exit()
 todo = range(n) if '--all' in A else [int(v) for v in opt('--frames', '0').split(',')]
 import time
 PI, PN = map(int, opt('--part', '0/1').split('/')); mine = lambda f: f % PN == PI

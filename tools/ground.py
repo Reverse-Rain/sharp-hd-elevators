@@ -1,11 +1,11 @@
 """Makes the ground-floor version of the opening doors: the same frames, with G instead of R on the display.
 
-  python tools/ground.py      reads .render/smooth/doors_000-046, writes ground_000-046 beside them. Needs Pillow.
+  python tools/ground.py      reads .render/sharp/doors_000-023, writes ground_000-023 beside them. Needs Pillow.
 """
 import os
 from PIL import Image, ImageDraw, ImageFont, ImageStat
-os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); D = '.render/smooth/'
-for i in range(47):
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); D = '.render/sharp/'
+for i in range(24):
     im = Image.open(f'{D}doors_{i:03d}.png').convert('RGB'); W, H = im.size
     # the display is centred at two thirds of the width. Go down between its arrow and letter: light strip, metal frame, then the dark display
     px, cx = im.load(), round(W*.6694); col = cx-round(W*.012); metal = lambda x, y: max(px[x, y]) > 105
@@ -20,4 +20,4 @@ for i in range(47):
     k = 6; box = lambda s: ImageFont.truetype('.render/fonts/dots.ttf', s).getbbox('G'); s = 100*k; bb = box(s); s = round(s*(B-T+1)*k/(bb[3]-bb[1])); bb = box(s)
     mask = Image.new('L', ((R-L+1+2*m)*k, (B-T+1+2*m)*k)); ImageDraw.Draw(mask).text((m*k-bb[0]+((R-L+1)*k-(bb[2]-bb[0]))/2, m*k-bb[1]), 'G', 255, ImageFont.truetype('.render/fonts/dots.ttf', s), stroke_width=round(s*.012), stroke_fill=255)
     mask = mask.resize((R-L+1+2*m, B-T+1+2*m), Image.LANCZOS); im.paste(Image.new('RGB', mask.size, amber), (L-m, T-m), mask); im.save(f'{D}ground_{i:03d}.png', compress_level=1)
-print('ground 47 frames')
+print('ground 24 frames')

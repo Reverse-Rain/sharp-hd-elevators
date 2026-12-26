@@ -6,7 +6,7 @@ const root = document.documentElement, calm = matchMedia('(prefers-reduced-motio
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 const sections = $$('.stop'), stages = $$('.stages li'), places = $$('.places li'), links = $$('#floors a'), panel = $('.panel'), display = $('.display'), now = $('#floor-now'), slabNo = $('.slab-no');
 const FLOOR = ['R', '6', '5', '4', '3', '2', '1', '', 'G'], REEL = ['doors', 'parts', 'tower', 'home', 'hospital', 'goods', 'escalator', 'shaft', 'ground'];
-const OPEN = 46; // the frame where the opening doors stand fully open
+const OPEN = 23; // the frame where the opening doors stand fully open
 
 /* ---------- moving titles: each word rises out of its own line ---------- */
 $$('h1, h2').forEach(t => { const words = t.textContent.trim().split(/\s+/); t.setAttribute('aria-label', words.join(' ')); t.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><i style="--i:${i}">${w}</i></span>`).join(' '); });
@@ -31,8 +31,8 @@ const NAMES = { operator: ['Door drive', 1], roof: ['Cabin roof', 1], panel: ['C
 let anchors = null; const tags = Object.entries(NAMES).map(([k, [label, side]]) => { const e = document.createElement('span'); e.className = 'tag' + (side < 0 ? ' left' : ''); const b = document.createElement('b'); b.textContent = label; e.append(b); $('.tags').append(e); return { k, e, b, side }; });
 fetch('film/parts.json').then(r => r.json()).then(j => { anchors = j; }).catch(() => {});
 function label(frame, r, on) {
-  $('.tags').classList.toggle('on', on && !!anchors); if (!on || !anchors) return; // positions are known for every second frame: slide between them
-  const f = clamp(frame / 2, 0, anchors.length - 1), a0 = anchors[Math.floor(f)], a1 = anchors[Math.ceil(f)]; if (!a0 || !a1) return; const a = {}; for (const k in NAMES) a[k] = a0[k].map((v, i) => lerp(v, a1[k][i], f % 1));
+  $('.tags').classList.toggle('on', on && !!anchors); if (!on || !anchors) return;
+  const f = clamp(frame, 0, anchors.length - 1), a0 = anchors[Math.floor(f)], a1 = anchors[Math.ceil(f)]; if (!a0 || !a1) return; const a = {}; for (const k in NAMES) a[k] = a0[k].map((v, i) => lerp(v, a1[k][i], f % 1));
   const edge = $('.panel ol').getBoundingClientRect().left - 14, spots = tags.map(q => ({ ...q, x: r[0] + a[q.k][0] * r[2], y: r[1] + a[q.k][1] * r[3], dy: 0, w: q.b.offsetWidth }));
   // names that would sit on top of each other move apart, and lines get shorter before a name reaches the floor buttons
   for (const side of [1, -1]) { const q = spots.filter(p => p.side === side).sort((m, n) => m.y - n.y); for (let i = 1; i < q.length; i++) { const need = 26 - (q[i].y + q[i].dy - q[i - 1].y - q[i - 1].dy); if (need > 0) { q[i - 1].dy -= need / 2; q[i].dy += need / 2; } } }
@@ -71,16 +71,16 @@ try { film = createFilm($('#film'), 'film'); } catch (err) { console.warn('Showi
 if (!film) {
   root.classList.add('still', 'ready'); const f = () => paint(position(scrollY), 0); addEventListener('scroll', f, { passive: true }); addEventListener('resize', () => { measure(); f(); }); f();
 } else {
-  let ratio = Math.min(devicePixelRatio || 1, 1.5);
+  let ratio = Math.min(devicePixelRatio || 1, 2);
   async function reel() {
     root.dataset.film = 'loading'; const count = ['G', '1', '2', '3', '4', '5', '6', 'R']; let got = 0;
-    const here = position(scrollY).i, first = here === 0 || here === 8 ? [REEL[here], { to: OPEN, step: 2 }] : [REEL[here], { step: 2 }];
-    const total = (first[1].to ?? SHOTS[first[0]] - 1) / 2 + 1; await film.load(first[0], { ...first[1], lanes: 8, onFrame: () => { now.textContent = count[Math.min(7, Math.floor(++got / total * 8))]; } });
+    const here = position(scrollY).i, first = here === 0 || here === 8 ? [REEL[here], { to: OPEN }] : [REEL[here], {}];
+    const total = (first[1].to ?? SHOTS[first[0]] - 1) + 1; await film.load(first[0], { ...first[1], lanes: 8, onFrame: () => { now.textContent = count[Math.min(7, Math.floor(++got / total * 8))]; } });
     root.dataset.film = 'playing'; start = performance.now(); shown = -1; root.classList.add('ready');
     const order = [...new Set([...REEL.slice(here), ...REEL])]; for (const s of order) await film.load(s, { lanes: 6 }); root.dataset.film = 'complete';
   }
   const size = () => { const w = root.clientWidth, h = $('#film').clientHeight; if (film.resize(w, h, ratio)) reel(); measure(); };
-  const PULL = 9; let start = 0, y = scrollY, last = performance.now(), dir = 0, closeUp = 0, rest = 0, vel = 0, slow = 0, seen = 0, lastW = 0, lastH = 0; const look = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
+  const PULL = 9; let start = 0, y = scrollY, last = performance.now(), dir = 0, closeUp = 0, vel = 0, slow = 0, seen = 0, lastW = 0, lastH = 0; const leads = new Map(), look = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
   size(); lastW = innerWidth; lastH = innerHeight; addEventListener('resize', () => { if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140) { lastW = innerWidth; lastH = innerHeight; size(); } });
   if (matchMedia('(pointer: fine)').matches && !calm) addEventListener('pointermove', e => { aim.x = e.clientX / innerWidth * 2 - 1; aim.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   reel();
@@ -90,21 +90,28 @@ if (!film) {
     // the film follows the scroll like a weight on a soft spring: it speeds up and slows down, and never jumps with the wheel
     if (calm) { y = scrollY; vel = 0; } else { const gap = y - scrollY, k = (vel + PULL * gap) * dt, e = Math.exp(-PULL * dt); vel = (vel - PULL * k) * e; y = scrollY + (gap + k) * e; if (Math.abs(scrollY - y) < .2 && Math.abs(vel) < 4) { y = scrollY; vel = 0; } }
     const v = vel; dir += (clamp(v / 300, -1, 1) - dir) * .2; look.x += (aim.x - look.x) * .05; look.y += (aim.y - look.y) * .05;
-    const pos = position(y), { i } = pos, travel = calm ? Math.round(pos.travel) : ease(pos.travel), s = t / 1000; rest += ((Math.abs(v) < 6 ? 1 : 0) - rest) * (1 - Math.exp(-3.5 * dt));
-    // when scrolling stops, glide onto the nearest rendered frame, so the picture is sharp and never a blend of two
-    const settle = f => lerp(f, 2 * Math.round(f / 2), rest);
+    const pos = position(y), { i } = pos, travel = calm ? Math.round(pos.travel) : ease(pos.travel), s = t / 1000;
+    const resting = Math.abs(v) < 6 && !(travel > 0 && travel < 1);
+    // when scrolling stops, glide on to the next whole frame, where the larger picture waits. Once it moves again, this small lead melts away without ever turning the film back
+    const settle = (shot, f, n) => {
+      const q = leads.get(shot) || leads.set(shot, { f, lead: 0, to: null }).get(shot), step = Math.abs(f - q.f); q.f = f;
+      if (resting) { if (q.to === null) { const x = f + q.lead, near = Math.round(x); q.to = clamp(Math.abs(x - near) < .2 ? near : dir < 0 ? Math.floor(x) : Math.ceil(x), 0, n); } const gap = q.to - f - q.lead; q.lead = Math.abs(gap) < .003 ? q.to - f : q.lead + gap * (1 - Math.exp(-3.2 * dt)); }
+      else { q.to = null; q.lead -= Math.sign(q.lead) * Math.min(Math.abs(q.lead), step * .5); }
+      return clamp(f + q.lead, 0, n);
+    };
     const at = (k, hold, into, out) => {
-      const n = SHOTS[REEL[k]] - 1, u = calm ? (k === 0 ? 0 : .5) : playhead(k, hold, into, out);
-      if (k === 0) { const intro = start ? ease(clamp((t - start - 350) / 2900)) * OPEN : 0; return { shot: 'doors', frame: calm ? OPEN : intro < OPEN ? lerp(intro, n, ease(clamp(u * 1.9 - .55))) : settle(lerp(OPEN, n, ease(clamp(u * 1.9 - .55)))) }; }
+      const n = SHOTS[REEL[k]] - 1, u = calm ? 0 : playhead(k, hold, into, out);
+      if (k === 0) { const intro = start ? ease(clamp((t - start - 350) / 2900)) * OPEN : 0; return { shot: 'doors', frame: calm ? OPEN : intro < OPEN ? lerp(intro, n, ease(clamp(u * 1.9 - .55))) : settle('doors', lerp(OPEN, n, ease(clamp(u * 1.9 - .55))), n) }; }
       if (k === 8) { closeUp += ((farewell ? 0 : into) - closeUp) * (1 - Math.exp(-2.2 * dt)); return { shot: 'ground', frame: OPEN * (1 - ease(clamp(closeUp))) }; }
-      return { shot: REEL[k], frame: settle(u * n) };
+      return { shot: REEL[k], frame: calm ? Math.round(n / 2) : settle(REEL[k], u * n, n) };
     };
     const a = at(i, pos.hold, 1, pos.travel), b = travel > 0 && i < 8 ? at(i + 1, 0, pos.travel, 0) : null;
-    const r = film.draw({ a, b, travel, speed: travel > 0 && travel < 1 ? Math.abs(v) * .035 : 0, time: s, look, dir: v < 0 ? -1 : 1, calm });
-    paint(pos, dir); label(a.frame, r, i === 1 && !travel && !film.tall && a.frame > 22 && a.frame < 45);
+    const up = v < 0, k = up ? i - 1 : i + 1, next = b || !REEL[k] ? null : { shot: REEL[k], frame: up ? SHOTS[REEL[k]] - 1 : k === 8 ? OPEN : 0 };
+    const r = film.draw({ a, b, next, travel, speed: travel > 0 && travel < 1 ? Math.abs(v) * .035 : 0, time: s, dt, look, dir: v < 0 ? -1 : 1, calm, idle: !b && Math.abs(v) < 6 });
+    paint(pos, dir); label(a.frame, r, i === 1 && !travel && !film.tall && a.frame > 11 && a.frame < 22.5);
     if (travel > 0 && travel < 1 && FLOOR[i + 1]) { const h = $('#film').clientHeight, c = h - travel * h * (1 + film.SLAB) + h * film.SLAB / 2; slabNo.textContent = FLOOR[i + 1]; slabNo.style.transform = `translateY(${c.toFixed(1)}px) translateY(-50%)`; slabNo.hidden = false; } else slabNo.hidden = true;
     // on slower devices, soften the picture before dropping frames
-    if (raw < 200) { slow += raw; if (++seen === 60) { if (slow / 60 > 24 && ratio > .7) { ratio *= .8; film.resize(root.clientWidth, $('#film').clientHeight, ratio); } slow = seen = 0; } }
+    if (raw < 200) { slow += raw; if (++seen === 60) { if (slow / 60 > 20.5 && ratio > .7) { ratio *= .8; film.resize(root.clientWidth, $('#film').clientHeight, ratio); } slow = seen = 0; } }
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

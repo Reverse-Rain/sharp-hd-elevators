@@ -11,10 +11,10 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing loads from ot
 ## Run it on your computer
 
 ```
-python3 -m http.server 8000
+python3 tools/serve.py
 ```
 
-Open http://localhost:8000/v1/. Opening the file directly will not work, because browsers block 3D files loaded that way.
+Open http://localhost:8123/v1/. Opening the file directly will not work, because browsers block 3D files loaded that way.
 
 ## Before launch
 
@@ -28,16 +28,18 @@ Open http://localhost:8000/v1/. Opening the file directly will not work, because
 | File | What it does |
 |---|---|
 | `v1/index.html` | All text for the 3D version |
-| `v1/js/film.js` | Plays the film frames, with the floor-to-floor slide, grain and dust |
+| `v1/js/film.js` | Plays the film. Between two frames every point slides along its true path, so it stays smooth at any scroll speed |
+| `v1/js/unpack.js` | Unpacks pictures and motion beside the page, so scrolling never waits |
 | `v1/js/main.js` | Links scrolling to the film, titles, floor buttons, labels |
-| `v1/film/` | The finished frames: `wide` for computers, `tall` for phones |
+| `v1/film/` | The finished frames: `wide` for computers, `tall` for phones, `sharp_…` the same frames larger for when the page stands still, `motion` the paths between frames |
 | `v2/index.html`, `v2/style.css` | The static version |
 | `shared/` | Fonts and the enquiry form used by both |
 | `tools/film.py` | The 3D scenes, lights and camera moves, for Blender |
 | `tools/kaggle.py` | Renders the film on Kaggle and brings it back |
 | `tools/render.sh` | Renders on your own computer instead, gently |
-| `tools/finish.sh` | Sharpens the frames, makes one more between every two so scrolling is smooth, and runs the steps below. Mac only |
-| `tools/enhance.swift`, `shaft_blur.py`, `ground.py` | The steps: enlarge and add frames, repair the shaft ride, put G on the ground-floor sign |
+| `tools/finish.sh` | Enlarges and sharpens the frames, measures the motion between them, and runs the steps below. Mac only |
+| `tools/serve.py` | Shows the sites on this computer |
+| `tools/sharpen.swift`, `ground.py`, `motion.sh`, `motion.py`, `pack_motion.py` | The steps: enlarge, put G on the ground-floor sign, measure the motion, pack it for the web |
 | `tools/grade.py` | Adds glow and colour, and writes the small web files |
 
 ## Change a shot

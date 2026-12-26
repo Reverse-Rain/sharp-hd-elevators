@@ -11,6 +11,6 @@ for shot in ${@:-doors parts tower home hospital goods escalator shaft}; do
   nice .render/sharpen .render/todo .render/sharp || exit 1
   $PY tools/grade.py $shot || exit 1
   [ $shot = doors ] && { $PY tools/ground.py && $PY tools/grade.py ground --force || exit 1; }
-  [ v1/film/shapes/$shot.bin -nt tools/film.py ] || tools/shapes.sh $shot || exit 1
+  [ v2/film/shapes/$shot.bin -nt tools/film.py ] || tools/shapes.sh $shot || exit 1
 done
 exit 0

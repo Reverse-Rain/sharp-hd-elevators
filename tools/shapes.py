@@ -1,4 +1,4 @@
-# Run by film.py with --shapes tools/shapes.py: writes the 3D shapes of a scene for the page, v1/film/shapes/<shot>.bin. Nothing is rendered.
+# Run by film.py with --shapes tools/shapes.py: writes the 3D shapes of a scene for the page, v2/film/shapes/<shot>.bin. Nothing is rendered.
 # The page lays the finished frames over these shapes, so every edge stays exact at any moment between two frames.
 #
 # File, gzipped: uint32 length of the JSON, the JSON padded to 4 bytes, then the parts it lists:
@@ -8,7 +8,7 @@
 #   path    float32, groups x moments x 16: rows of a 3 x 4 matrix, then (1 shown or 0 hidden, 0, 0, 0). STEPS moments for every frame
 #   view    float32, moments x 12: rows x, y and w (distance) of the camera
 import numpy as np, struct, gzip
-STEPS = 4; DIR = opt('--to', 'v1/film/shapes'); os.makedirs(DIR, exist_ok=True); FAR = 60; SKY = 250; RIM = .07; tubes = 0
+STEPS = 4; DIR = opt('--to', 'v2/film/shapes'); os.makedirs(DIR, exist_ok=True); FAR = 60; SKY = 250; RIM = .07; tubes = 0
 def clear(o): return any(s.material and ('glass' in s.material.name.lower() or s.material.name.lower().startswith('bag')) for s in o.material_slots)
 mesh = [o for o in sc.objects if o.type == 'MESH' and not clear(o)]; S = STEPS*(n-1)+1; mats = np.empty((len(mesh), S, 4, 4)); shown = np.empty((len(mesh), S), bool); views = np.empty((S, 3, 4)); eyes = np.empty((S, 3))
 for s in range(S):

@@ -1,4 +1,4 @@
-"""The film behind v1. Each shot is a short camera move that the page plays as you scroll.
+"""The film behind v2. Each shot is a short camera move that the page plays as you scroll.
 
   blender -b --factory-startup -P tools/film.py -- --shot doors --out DIR [--frames 0,10,20 | --all]
   shots: doors parts tower home hospital goods escalator shaft

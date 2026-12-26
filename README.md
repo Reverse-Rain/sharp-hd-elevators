@@ -2,9 +2,10 @@
 
 | Address | Design |
 |---|---|
-| `/v1/` | A 3D film you play by scrolling. The lift doors open and you ride down, one product per floor. |
-| `/v2/` | Static website with the same information and still pictures. |
-| `/` | Page that links to both |
+| `/` | Page where the client compares both designs, sees the prices and chooses one |
+| `/v1/` | Static: a simple page with photos |
+| `/v2/` | Premium: a 3D ride you control by scrolling, drawn live. The lift doors open and you ride down, one product per floor |
+| `/v2/?film` | The older form of Premium, made of recorded pictures. Works only on the computer that has `v2/film/` (92 MB, not in this repo) |
 
 Plain HTML, CSS and JavaScript. There is no build step and nothing loads from other servers, so GitHub Pages can host the folder as it is.
 
@@ -14,12 +15,12 @@ Plain HTML, CSS and JavaScript. There is no build step and nothing loads from ot
 python3 tools/serve.py
 ```
 
-Open http://localhost:8123/v1/. Opening the file directly will not work, because browsers block 3D files loaded that way.
+Open http://localhost:8123/. Opening the file directly will not work, because browsers block 3D files loaded that way.
 
 ## Before launch
 
 1. Put the real WhatsApp number, phone and email in `shared/enquiry.js`. Until then, the form opens WhatsApp or email without a recipient.
-2. Remove the `noindex` line from `v1/index.html` or `v2/index.html`. It keeps the preview out of Google.
+2. Remove the `noindex` line from `v2/index.html` or `v1/index.html`. It keeps the preview out of Google.
 3. Swap the text name for the client's logo.
 4. Have the client check every sentence about their services.
 
@@ -27,33 +28,35 @@ Open http://localhost:8123/v1/. Opening the file directly will not work, because
 
 | File | What it does |
 |---|---|
-| `v1/index.html` | All text for the 3D version |
-| `v1/js/film.js` | Plays the film. Between two frames it draws the 3D shapes where they really are and lays the frames over them, so edges stay exact at any scroll speed |
-| `v1/js/unpack.js` | Unpacks pictures and shapes beside the page, so scrolling never waits |
-| `v1/js/main.js` | Links scrolling to the film, titles, floor buttons, labels |
-| `v1/film/` | The finished frames: `wide` for computers, `tall` for phones, `sharp_…` the same frames larger for when the page stands still, `shapes` the 3D shapes and camera moves |
-| `v2/index.html`, `v2/style.css` | The static version |
+| `index.html` | The page with both designs, prices and what each includes |
+| `v2/index.html` | All text for Premium |
+| `v2/js/main.js` | Links scrolling to the scenes, titles, floor buttons, labels |
+| `v2/js/live.js` | Loads the scenes and draws the one or two on screen |
+| `v2/js/stage.js` | Colours, lamps, glow, the floor that slides past, grain |
+| `v2/js/rooms.js` | Draws every room: metal, glass, polished floors, moving parts |
+| `v2/js/lift.js` | Draws the lift that comes apart in "How we work" |
+| `v2/models/` | Shapes, movements, patterns and the light on every wall. About 3 MB for the whole ride |
+| `v2/js/film.js`, `v2/js/unpack.js` | Player for the older film. Not loaded unless the address ends in `?film` |
+| `v2/images/` | Steel and bronze of the doors that close when going back to the top |
+| `v1/index.html`, `v1/style.css` | Static |
+| `v1/images/` | Free photos (CC0), listed in `CREDITS.txt`. Swap them for the client's own project photos |
 | `shared/` | Fonts and the enquiry form used by both |
-| `tools/film.py` | The 3D scenes, lights and camera moves, for Blender |
-| `tools/kaggle.py` | Renders the film on Kaggle and brings it back |
-| `tools/render.sh` | Renders on your own computer instead, gently |
-| `tools/finish.sh` | Enlarges and sharpens the frames, exports the shapes, and runs the steps below. Mac only |
+| `shared/vendor/three.js` | three.js, the 3D library (MIT licence) |
+| `tools/film.py` | The 3D scenes, lamps and camera moves, for Blender |
+| `tools/live.sh` | Writes scenes from Blender into `v2/models` (uses `live.py`, `live_clean.py`, `live_pack.py`) |
+| `tools/live_parts.sh` | The same for the lift that comes apart |
 | `tools/serve.py` | Shows the sites on this computer |
-| `tools/sharpen.swift`, `ground.py`, `shapes.sh`, `shapes.py` | The steps: enlarge, put G on the ground-floor sign, write the 3D shapes for the page |
-| `tools/grade.py` | Adds glow and colour, and writes the small web files |
+| `tools/kaggle.py`, `render.sh`, `finish.sh`, `sharpen.swift`, `ground.py`, `shapes.sh`, `shapes.py`, `grade.py` | Only for the older film |
 
-## Change a shot
+## Change a scene
 
-Edit its function in `tools/film.py`, then render on Kaggle's free graphics cards:
+Edit its function in `tools/film.py`, then write it again. One scene takes 2 to 6 minutes on an M1 laptop:
 
 ```
-python tools/kaggle.py test      one picture per shot
-python tools/kaggle.py full      the whole film
-python tools/kaggle.py status
-python tools/kaggle.py pull      puts the frames in .render/kaggle_film (they need tools/finish.sh before they fit the page)
+tools/live.sh hospital
 ```
 
-`tools/render.sh` does the same on your own computer: slowly, one frame at a time, pausing if memory runs low. It needs the sign font `dots.ttf` (Doto, weight 900) in `.render/fonts`.
+This works out the light in the room once and saves it as pictures, so the page only has to draw metal, glass and reflections. `ARGS=--nobake tools/live.sh hospital` keeps the light and writes only shapes and movements.
 
 ## Licences
 

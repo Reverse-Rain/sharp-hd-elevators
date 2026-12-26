@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How we work, live 3D test</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04070a">
+<link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../v2/css/style.css">
+<style>
+  canvas { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; transition: opacity .25s; }
+  canvas.off { opacity: 0; }
+  .switch { position: fixed; z-index: 21; right: var(--gutter); top: 18px; display: flex; gap: 4px; padding: 4px; border: 0; border-radius: 999px; background: #0c1316; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .switch button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: none; font-weight: 600; cursor: pointer; }
+  .switch button[aria-pressed=true] { background: var(--lamp); color: var(--ink); }
+  .note { position: fixed; z-index: 3; left: var(--gutter); bottom: 28px; color: var(--muted); }
+  @media (max-aspect-ratio: 1/1) { .switch { top: 12px; } .switch button { padding: 0 14px; } .copy { padding-bottom: 40px; } }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<canvas id="live" aria-hidden="true"></canvas>
+<canvas id="old" class="off" aria-hidden="true"></canvas>
+<div class="tags" aria-hidden="true"></div>
+<header class="top"><a class="mark" href="../v2/">SHARP HD<span>Elevators &amp; Escalators</span></a></header>
+<div class="switch" role="group" aria-label="Compare"><button type="button" id="b-live" aria-pressed="true">Live 3D</button><button type="button" id="b-old" aria-pressed="false">Film</button></div>
+<p class="note" id="note" role="status">Loading</p>
+<main>
+  <section id="f6" class="stop steps">
+    <div class="copy">
+      <h2>One team, from first drawing to yearly service</h2>
+      <ol class="stages">
+        <li><h3>Design</h3><p>We start with your building: who uses it, how many floors it has and how much room there is for a shaft.</p></li>
+        <li><h3>Supply</h3><p>Cabin, doors, rails, machine and controls are chosen together, so everything fits when it reaches site.</p></li>
+        <li><h3>Install</h3><p>Rails go in first, then the car, then the doors. Each landing is levelled and tested.</p></li>
+        <li><h3>Modernise</h3><p>An older lift can often keep its shaft and get a new cabin, new doors and new controls.</p></li>
+        <li><h3>Maintain</h3><p>Regular checks on doors, brakes and controls find small faults while they are still small.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+</body>
+</html>

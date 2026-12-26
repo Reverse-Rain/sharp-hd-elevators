@@ -1,6 +1,6 @@
 """Finishes rendered frames: glow around lamps, a light colour grade, then small WebP files.
 
-  python tools/grade.py [shot ...]      needs Pillow. Reads .render/sharp, writes v1/film.
+  python tools/grade.py [shot ...]      needs Pillow. Reads .render/sharp, writes v2/film.
 
 wide/ holds full frames, tall/ the crop phones use, centred on the subject. The page plays these while it moves.
 sharp_wide/ and sharp_tall/ hold the same frames larger. The page fetches one when it stands still.
@@ -8,7 +8,7 @@ sharp_wide/ and sharp_tall/ hold the same frames larger. The page fetches one wh
 import sys, glob, os, json
 from PIL import Image, ImageChops, ImageFilter, ImageEnhance, ImageDraw
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SRC, DST = os.environ.get('FRAMES', os.path.join(ROOT, '.render/sharp')), os.environ.get('FILM', os.path.join(ROOT, 'v1/film'))
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SRC, DST = os.environ.get('FRAMES', os.path.join(ROOT, '.render/sharp')), os.environ.get('FILM', os.path.join(ROOT, 'v2/film'))
 FOCUS = {'shaft': .60, 'escalator': .655}                       # subject position across the frame, .66 unless listed
 SIZES = {'wide': ((1920, 1080), 86), 'tall': ((816, 1080), 85), 'sharp_wide': ((2560, 1440), 88), 'sharp_tall': ((1088, 1440), 88)}  # size, WebP quality
 for d in SIZES: os.makedirs(os.path.join(DST, d), exist_ok=True)

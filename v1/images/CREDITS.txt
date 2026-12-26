@@ -1,0 +1,10 @@
+Photos on this page. All are CC0: free for commercial use, no credit needed.
+They are stand-ins. Replace them with photos of the client's own projects when they send some.
+
+hero.webp       Elevator and escalator at Haneda, CC0, https://commons.wikimedia.org/wiki/File:Elevator_and_escalator_at_Haneda.jpg
+passenger.webp  Elevator at Haneda Airport Terminal 1, CC0, https://commons.wikimedia.org/wiki/File:Elevator_at_Haneda_Airport_Terminal_1.jpg
+home.webp       BiVi shin Sapporo-ElevatorHall, CC0, https://commons.wikimedia.org/wiki/File:BiVi_shin_Sapporo-ElevatorHall.jpg
+hospital.webp   Elevators at point A2 - NÄL hospital 1, CC0, https://commons.wikimedia.org/wiki/File:Elevators_at_point_A2_-_N%C3%84L_hospital_1.jpg
+goods.webp      Elevators at point F3 - NÄL hospital 2, CC0, https://commons.wikimedia.org/wiki/File:Elevators_at_point_F3_-_N%C3%84L_hospital_2.jpg
+escalator.webp  Escalators at Auber RER station in Paris, recently renovated, with clean and modern underground architecture, CC0, https://commons.wikimedia.org/wiki/File:Escalators_at_Auber_RER_station_in_Paris,_recently_renovated,_with_clean_and_modern_underground_architecture.jpg
+service.webp    Elevator Arrows, CC0, https://commons.wikimedia.org/wiki/File:Elevator_Arrows.jpg

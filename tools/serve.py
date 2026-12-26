@@ -1,4 +1,4 @@
-"""Shows the websites on this computer: python3 tools/serve.py, then open http://localhost:8123/v1/"""
+"""Shows the websites on this computer: python3 tools/serve.py, then open http://localhost:8123/"""
 import http.server, os, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 class Files(http.server.SimpleHTTPRequestHandler):

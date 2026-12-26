@@ -3,23 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHARP HD website designs</title>
+<title>SHARP HD: choose your website</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="shared/icon.svg" type="image/svg+xml">
+<link rel="preload" href="shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: Archivo; src: url(shared/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
-* { box-sizing: border-box; margin: 0; } body { min-height: 100vh; font: 400 1.0625rem/1.5 Archivo, system-ui, sans-serif; color: #14262e; background: #eaf0f1; padding: clamp(24px, 6vw, 88px); display: grid; align-content: center; gap: 36px; }
-h1 { font-size: clamp(2rem, 4.4vw, 3.8rem); font-stretch: 118%; font-weight: 640; letter-spacing: -.02em; line-height: 1.06; }
-div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
-a { color: inherit; text-decoration: none; display: grid; gap: 4px; } img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 12px; }
-b { font-size: 1.3125rem; font-weight: 640; } a:hover b { text-decoration: underline; text-underline-offset: 6px; } a:focus-visible { outline: 3px solid #ffb02e; outline-offset: 6px; border-radius: 8px; }
+@font-face { font-family: Archivo; src: url(shared/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --ink: #14262e; --muted: #4a5d65; --line: #d3dddf; --lamp: #ffb02e; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif; color: var(--ink); background: #e8eff0; padding: clamp(28px, 4.5vw, 64px) max(20px, calc((100vw - 1240px) / 2)); }
+header { margin-bottom: clamp(24px, 3vw, 40px); }
+h1 { font-size: clamp(2.1rem, 4vw, 3.5rem); font-stretch: 118%; font-weight: 660; letter-spacing: -.02em; line-height: 1.06; margin-bottom: 12px; } header p { font-size: 1.125rem; color: var(--muted); }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+article { display: flex; flex-direction: column; background: #fff; border-radius: 12px; overflow: hidden; }
+.shot { display: block; } .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; } article:not(.premium) .shot { border-bottom: 1px solid var(--line); }
+.body { display: flex; flex-direction: column; flex: 1; gap: 18px; padding: clamp(22px, 2.6vw, 34px); }
+.name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; } h2 { font-size: 1.75rem; font-stretch: 112%; font-weight: 660; line-height: 1.15; }
+.price { font-size: 1.75rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; } .price small { font-size: .9375rem; font-weight: 500; color: var(--muted); }
+ul { padding: 0; list-style: none; display: grid; gap: 10px; margin-bottom: 8px; } li { position: relative; padding-left: 30px; } li::before { content: ''; position: absolute; left: 3px; top: .36em; width: 14px; height: 7px; border: solid #c47a00; border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1.5px solid currentColor; border-radius: 8px; color: inherit; font-weight: 620; text-decoration: none; transition: background-color .2s, color .2s; } .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.solid { background: var(--lamp); border-color: var(--lamp); color: var(--ink); } .btn.solid:hover { background: #f09c0c; border-color: #f09c0c; color: var(--ink); }
+.premium { background: #0b1114; color: #f4f1ea; } .premium .price small { color: #b9c0c1; } .premium li::before { border-color: var(--lamp); } .premium .btn:not(.solid):hover { background: #f4f1ea; border-color: #f4f1ea; color: var(--ink); }
+:focus-visible { outline: 3px solid #c47a00; outline-offset: 3px; border-radius: 8px; } .premium :focus-visible { outline-color: var(--lamp); }
+.seo { grid-column: 1 / -1; } .seo .body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(28px, 5vw, 62px); } .seo .name { margin-bottom: 14px; } .seo ul { grid-row: span 2; margin: 0; align-content: start; } .seo .actions { align-self: end; }
+@media (max-width: 820px) { main, .seo .body { grid-template-columns: 1fr; } .seo ul { grid-row: auto; } }
+@media (max-width: 480px) { .btn { padding: 6px 14px; } }
 </style>
 </head>
 <body>
-<h1>Two designs for SHARP HD</h1>
-<div>
-<a href="v1/"><img src="shared/preview-v1.webp" width="960" height="600" alt=""><b>Version 1: 3D lift ride</b><span>Scroll to travel down a working tower, floor by floor.</span></a>
-<a href="v2/"><img src="shared/preview-v2.webp" width="960" height="600" alt=""><b>Version 2: static website</b><span>A simple page with the same information and still pictures.</span></a>
-</div>
+<header>
+  <h1>Choose your website</h1>
+  <p>Both have the same services and the same quote form. Open each one, then choose. SEO can be added to either.</p>
+</header>
+<main>
+  <article>
+    <a class="shot" href="v1/" aria-label="Open the Static website"><img src="shared/preview-static.webp" width="960" height="600" alt="First screen of the Static website"></a>
+    <div class="body">
+      <div class="name"><h2>Static</h2><p class="price">₹5,999 <small>fixed price</small></p></div>
+      <p>A clean, simple page with photos.</p>
+      <ul>
+        <li>All products and services on one page</li>
+        <li>Quote form that opens WhatsApp or email with the message written</li>
+        <li>Works on phones, tablets and computers</li>
+        <li>Your logo and your own project photos added</li>
+      </ul>
+      <!-- To send the choice straight to one person, put their WhatsApp number (digits only, with country code) after wa.me/ in all four links -->
+      <p class="actions"><a class="btn" href="v1/">View Static</a><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Static%20website%20for%20SHARP%20HD%20(%E2%82%B95%2C999)." target="_blank" rel="noopener">Choose Static</a></p>
+    </div>
+  </article>
+  <article class="premium">
+    <a class="shot" href="v2/" aria-label="Open the Premium website"><img src="shared/preview-premium.webp" width="960" height="600" alt="First screen of the Premium website"></a>
+    <div class="body">
+      <div class="name"><h2>Premium</h2><p class="price">₹10,000 <small>fixed price</small></p></div>
+      <p>Visitors ride a lift down through a building as they scroll.</p>
+      <ul>
+        <li>Everything in Static, with moving scenes in place of photos</li>
+        <li>A floor for each type of lift, with doors, cabins and escalators that move</li>
+        <li>A lift that comes apart to show how you work</li>
+        <li>Floor buttons to travel, and lift doors that close to take you back to the top</li>
+      </ul>
+      <p class="actions"><a class="btn solid" href="v2/">View Premium</a><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Premium%20website%20for%20SHARP%20HD%20(%E2%82%B910%2C000)." target="_blank" rel="noopener">Choose Premium</a></p>
+    </div>
+  </article>
+  <article class="seo">
+    <div class="body">
+      <div>
+        <div class="name"><h2>SEO friendly</h2><p class="price">+₹501 <small>one time</small></p></div>
+        <p>Add it to Static or Premium, so Google can understand the website and show it to people looking for lifts.</p>
+      </div>
+      <ul>
+        <li>Page titles and text written around what people search for, such as “home lift Ras Al Khaimah”</li>
+        <li>Company name, location and services marked up so Google can read them</li>
+        <li>Sitemap made and the website submitted to Google</li>
+        <li>A picture and title that show when the link is shared on WhatsApp</li>
+      </ul>
+      <p class="actions"><a class="btn" href="https://wa.me/?text=We%20choose%20the%20Static%20website%20with%20SEO%20for%20SHARP%20HD%20%28%E2%82%B96%2C500%29." target="_blank" rel="noopener">Choose Static + SEO, ₹6,500</a><a class="btn solid" href="https://wa.me/?text=We%20choose%20the%20Premium%20website%20with%20SEO%20for%20SHARP%20HD%20%28%E2%82%B910%2C501%29." target="_blank" rel="noopener">Choose Premium + SEO, ₹10,501</a></p>
+    </div>
+  </article>
+</main>
 </body>
 </html>

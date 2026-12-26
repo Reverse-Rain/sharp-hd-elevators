@@ -6,51 +6,60 @@
 <title>SHARP HD: website plans</title>
 <meta name="theme-color" content="#e9f2f7">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="shared/icon.svg" type="image/svg+xml">
+<link rel="icon" href="shared/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="shared/icon-180.png">
 <link rel="preload" href="shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Archivo; src: url(shared/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root { --text: #13252e; --soft: #3b4f5a; --hair: rgb(19 50 70 / .13); --edge: rgb(255 255 255 / .95); --lamp: #ffb02e; --tick: #a35f00; --dark: #1c1307; --cut: 14px; }
 * { box-sizing: border-box; margin: 0; }
-body { font: 400 1rem/1.5 Archivo, system-ui, sans-serif; color: var(--text); background: #e9f2f7; padding: clamp(36px, 5vw, 72px) max(20px, calc((100vw - 1160px) / 2)) clamp(48px, 7vw, 104px); }
+body { font: 400 1rem/1.5 Archivo, system-ui, sans-serif; color: var(--text); background: #e9f2f7; padding: 0 max(16px, calc((100vw - 1376px) / 2)) 64px; }
 /* soft folds of sky blue, white and peach; they stay still while the glass cards move over it */
 body::before { content: ''; position: fixed; inset: 0; height: 100lvh; z-index: -1; background: url(shared/plans-light.webp) 50% 0 / max(100%, 900px) 100%; }
-header { text-align: center; margin-bottom: clamp(28px, 3.6vw, 48px); } header p { max-width: 58ch; margin: 14px auto 0; font-size: 1.125rem; color: var(--soft); }
-h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-stretch: 114%; font-weight: 660; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+/* the heading and both plans always share the first screen: the pictures take whatever height is left */
+.first { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 18px; height: clamp(630px, 100svh, 840px); padding: 22px 16px 26px; }
+header { text-align: center; } header p { margin-top: 6px; color: var(--soft); text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 2.7vw, 2.5rem); font-stretch: 114%; font-weight: 660; letter-spacing: -.02em; line-height: 1.1; }
 ul { list-style: none; padding: 0; display: grid; gap: 5px; } li { position: relative; padding-left: 26px; } li::before, .yes::before { content: ''; position: absolute; left: 2px; top: .42em; width: 13px; height: 6px; border: solid var(--tick); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 
 /* Each plan is a ticket of frosted glass: the card, a line of holes, and the SEO stub. The cut corners of both parts meet and make the round notches.
    The glass shows a ready-made blurred copy of the light, fixed in the same place, so nothing is blurred while scrolling and it looks the same in every browser.
    No transform or filter on anything around the cards: the copy would no longer line up */
-.plans { display: grid; grid-template-columns: 1fr 1.42fr; grid-template-rows: auto auto; column-gap: 28px; }
+.plans { display: grid; grid-template-columns: 1fr 2fr; grid-template-rows: minmax(0, 1fr) auto; column-gap: 24px; min-height: 0; }
 .ticket { position: relative; display: grid; grid-row: span 2; grid-template: subgrid / minmax(0, 1fr); row-gap: 0; }
 .ticket::before { content: ''; position: absolute; inset: 0; border-radius: 20px; box-shadow: 0 2px 6px rgb(38 74 100 / .1), 0 26px 60px rgb(38 74 100 / .2); } .premium.ticket::before { box-shadow: 0 2px 6px rgb(110 66 14 / .12), 0 28px 70px rgb(168 98 20 / .28); }
 .plan, .stub, .sheet { position: relative; isolation: isolate; clip-path: inset(0 round var(--round)); } .plan, .stub { mask-composite: intersect; --ring: var(--edge); }
 :is(.plan, .stub, .sheet)::before { content: ''; position: fixed; inset: 0; height: 100lvh; z-index: -1; background: url(shared/plans-glass.webp) 50% 0 / max(100%, 900px) 100%; }
 :is(.plan, .stub, .sheet)::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--round); }
-.plan { --round: 20px 20px 0 0; grid-area: 1 / 1; display: grid; grid-template-rows: auto auto auto 1fr; gap: 16px; padding: 26px 32px 26px; mask-image: radial-gradient(var(--cut) at 0 100%, #0000 97%, #000), radial-gradient(var(--cut) at 100% 100%, #0000 97%, #000); }
+.plan { --round: 20px 20px 0 0; grid-area: 1 / 1; display: grid; align-content: end; gap: 12px; padding: 20px 24px 22px; mask-image: radial-gradient(var(--cut) at 0 100%, #0000 97%, #000), radial-gradient(var(--cut) at 100% 100%, #0000 97%, #000); }
 .plan::after { background: radial-gradient(15px at 0 100%, var(--ring) 99%, #0000), radial-gradient(15px at 100% 100%, var(--ring) 99%, #0000), var(--glass); box-shadow: inset 0 1.5px 0 var(--edge), inset 1.5px 0 0 var(--edge), inset -1.5px 0 0 var(--edge); }
-.stub { --round: 0 0 20px 20px; grid-area: 2 / 1; display: grid; align-content: start; gap: 9px; padding: 22px 32px 20px; mask-image: radial-gradient(var(--cut) at 0 0, #0000 97%, #000), radial-gradient(var(--cut) at 100% 0, #0000 97%, #000); }
+.stub { --round: 0 0 20px 20px; grid-area: 2 / 1; display: grid; align-content: start; gap: 7px; padding: 18px 24px 16px; mask-image: radial-gradient(var(--cut) at 0 0, #0000 97%, #000), radial-gradient(var(--cut) at 100% 0, #0000 97%, #000); }
 .stub::after { background: radial-gradient(15px at 0 0, var(--ring) 99%, #0000), radial-gradient(15px at 100% 0, var(--ring) 99%, #0000), var(--glass); box-shadow: inset 0 -1.5px 0 var(--edge), inset 1.5px 0 0 var(--edge), inset -1.5px 0 0 var(--edge); }
 .static .plan { --glass: linear-gradient(165deg, rgb(255 255 255 / .72), rgb(255 255 255 / .38) 45%, rgb(255 255 255 / .5)); }
 .static .stub { --glass: linear-gradient(100deg, rgb(196 226 243 / .75), rgb(226 240 248 / .6)); }
 .premium .plan { --glass: linear-gradient(160deg, rgb(255 255 255 / .8), rgb(255 238 212 / .5) 45%, rgb(255 226 184 / .62)); }
 .premium .stub { --ring: rgb(255 240 208 / .95); --edge: rgb(255 232 188 / .9); --glass: linear-gradient(100deg, rgb(255 190 78 / .94), rgb(255 170 48 / .84)); color: var(--dark); }
 .tear { grid-area: 2 / 1; align-self: start; position: relative; z-index: 1; height: 0; } .tear::before { content: ''; position: absolute; left: 24px; right: 24px; top: -4px; height: 8px; background: radial-gradient(circle, rgb(66 88 102 / .5) 3.2px, #0000 3.7px) center / 16px 8px round; }
-.name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } h2 { font-size: 1.5rem; font-stretch: 112%; font-weight: 660; line-height: 1.2; } .tag { padding: 3px 10px; border-radius: 6px; background: var(--lamp); color: var(--dark); font-size: .8125rem; font-weight: 640; }
-.about { color: var(--soft); margin-top: 4px; } .top { display: flex; justify-content: space-between; align-items: start; gap: 8px 16px; } .price { flex: none; text-align: right; font-size: 2.5rem; font-stretch: 106%; font-weight: 700; letter-spacing: -.025em; line-height: .9; }
+.name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } h2 { font-size: 1.5rem; font-stretch: 112%; font-weight: 660; line-height: 1.2; } .tag { padding: 3px 10px; border-radius: 6px; background: var(--lamp); color: var(--dark); font-size: .8125rem; font-weight: 640; }
+.top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 16px; } .price { grid-area: 1 / 2; font-size: 2.25rem; font-stretch: 106%; font-weight: 700; letter-spacing: -.025em; line-height: 1; } .about, .see { grid-column: 1 / -1; } .about { color: var(--soft); } .see { justify-self: start; color: inherit; font-weight: 580; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
-/* the preview: a lit screen that throws its own light on the glass */
-.shot { display: block; overflow: hidden; border-radius: 12px; aspect-ratio: 16 / 10; border: 1px solid rgb(19 50 70 / .14); box-shadow: 0 14px 34px rgb(30 66 92 / .2); } .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .7, .2, 1); } .see:hover img { transform: scale(1.025); } .see { display: block; color: inherit; font-weight: 560; text-underline-offset: 4px; text-decoration-thickness: 1px; } .see .shot { margin-bottom: 10px; }
-.premium .shot { aspect-ratio: 2.379 / 1; border-color: rgb(80 46 10 / .3); box-shadow: 0 14px 36px rgb(90 52 12 / .3), 0 0 70px rgb(255 160 60 / .4); }
-h3 { font-size: 1rem; font-weight: 680; margin-bottom: 7px; }
-.stack { align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 14px; border-top: 1px solid var(--hair); font-size: .875rem; } .stack b { margin-right: 6px; font-weight: 640; } .stack span { padding: 2px 9px; border: 1px solid rgb(19 50 70 / .2); border-radius: 6px; background: rgb(255 255 255 / .62); }
-.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
-.stub .name { justify-content: space-between; } .stub h2 { font-size: 1.25rem; } .stub b { font-size: 1.25rem; font-weight: 700; line-height: 1.2; } .stub small { font-size: .9375rem; font-weight: 500; } .sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 9px; border-top: 1px solid var(--hair); font-weight: 560; } .stub li::before { border-color: var(--dark); }
-.premium .stub ul { grid: repeat(5, auto) / auto-flow 1fr; gap: 3px 28px; } .premium .stub li { font-size: .9375rem; }
+/* the preview runs to the edges of the card and melts into the glass */
+.shot { position: relative; display: block; min-height: 0; overflow: hidden; } .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform .9s cubic-bezier(.2, .7, .2, 1); } .shot:hover img { transform: scale(1.03); }
+.static .plan { grid-template-rows: minmax(0, 1fr) auto auto auto; } .static .shot { margin: -20px -24px 0; mask-image: linear-gradient(#000 58%, #0000), linear-gradient(90deg, #0000, #000 5%, #000 88%, #0000); mask-composite: intersect; }
+/* Premium: the picture fills the card and the details stand on dark glass at the right, which fades into the picture.
+   .blur is a ready-made blurred copy of the same picture in the same place; one mask fades the blur and the dark tint together */
+.premium .plan { --at: 36%; --in: 14px; grid-template-columns: var(--at) minmax(0, 1fr); align-content: stretch; gap: 0; padding: 0; } .premium .shot, .blur { position: absolute; inset: 0; } .blur { pointer-events: none; mask-image: linear-gradient(90deg, #0000 calc(var(--at) - 9%), rgb(0 0 0 / .5) calc(var(--at) - 2%), rgb(0 0 0 / .88) calc(var(--at) + 4%), #000 calc(var(--at) + 12%)); } .blur::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 12 15 / .62) var(--at), rgb(14 14 18 / .46) 72%, rgb(10 11 15 / .56)); } .blur img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform .9s cubic-bezier(.2, .7, .2, 1); } .premium .shot:hover + .blur img { transform: scale(1.03); }
+.glass { --soft: #d3d6d8; --hair: rgb(255 255 255 / .18); --tick: var(--lamp); position: relative; grid-column: 2; display: grid; align-content: space-evenly; gap: 10px; margin: var(--in) var(--in) var(--in) 0; padding: 14px 20px; color: #faf6f0; }
+.glass .lists { grid-auto-columns: auto; justify-content: space-between; font-size: .875rem; } .glass .stack { gap: 4px; font-size: .75rem; } .glass .stack span { padding: 2px 7px; border-color: rgb(255 255 255 / .24); background: rgb(255 255 255 / .1); }
+.premium .tear::before { background-image: radial-gradient(circle, rgb(255 243 222) 3.2px, #0000 3.7px); }
+h3 { font-size: 1rem; font-weight: 680; margin-bottom: 5px; }
+.stack { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: .8125rem; } .stack b { margin-right: 6px; font-weight: 640; } .stack span { padding: 2px 8px; border: 1px solid rgb(19 50 70 / .2); border-radius: 6px; background: rgb(255 255 255 / .62); }
+.lists { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 14px 18px; font-size: .9063rem; } .lists ul { gap: 4px; } .lists li { padding-left: 23px; }
+.stub .name { justify-content: space-between; } .stub h2 { font-size: 1.25rem; } .stub b { font-size: 1.25rem; font-weight: 700; line-height: 1.2; } .stub small { font-size: .9375rem; font-weight: 500; } .sum { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 7px; border-top: 1px solid var(--hair); font-weight: 560; } .same { font-size: .9063rem; line-height: 1.4; } .stub li::before { border-color: var(--dark); }
+.premium .stub ul { grid: repeat(3, auto) / auto-flow auto; justify-content: space-between; gap: 3px 20px; } .premium .stub li { font-size: .9063rem; }
 
 /* comparison */
-.compare { margin-top: clamp(48px, 6vw, 88px); } .compare > h2 { text-align: center; font-size: clamp(1.6rem, 2.6vw, 2.25rem); margin-bottom: clamp(20px, 2.4vw, 32px); }
+.compare { max-width: 1160px; margin: clamp(28px, 3.4vw, 48px) auto 0; } .compare > h2 { text-align: center; font-size: clamp(1.6rem, 2.6vw, 2.25rem); margin-bottom: clamp(20px, 2.4vw, 32px); }
 .raise { border-radius: 20px; box-shadow: 0 2px 6px rgb(38 74 100 / .1), 0 26px 60px rgb(38 74 100 / .18); } .sheet { --round: 20px; } .sheet::after { background: linear-gradient(170deg, rgb(255 255 255 / .74), rgb(255 255 255 / .52)); box-shadow: inset 0 0 0 1.5px var(--edge); }
 table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 th, td { padding: 13px 28px; border-top: 1px solid var(--hair); text-align: left; font-weight: 400; vertical-align: middle; } td, thead td, thead th:not(:first-child) { text-align: center; } col.what { width: 50%; }
@@ -59,44 +68,59 @@ thead :is(th, td) { border-top: 0; padding-block: 24px; font-size: 1.1875rem; fo
 .yes, .no { position: relative; display: inline-block; width: 20px; height: 1.2em; vertical-align: middle; } .yes::before { left: 3px; top: .3em; width: 14px; height: 7px; border-color: var(--text); } td:last-child .yes::before { border-color: var(--tick); } .no::before { content: ''; position: absolute; left: 4px; top: 50%; width: 12px; height: 2px; background: rgb(19 50 70 / .36); }
 :focus-visible { outline: 3px solid var(--tick); outline-offset: 3px; border-radius: 8px; }
 @media (prefers-reduced-transparency: reduce) { :is(.plan, .stub, .sheet)::before { background: #fff; } }
-@media (max-width: 1040px) { .plans { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 28px; } .ticket { grid-row: auto; grid-template: auto auto / minmax(0, 1fr); } .plan { grid-template: auto auto auto / 2fr 3fr; column-gap: 28px; } .top, .stack { grid-column: 1 / -1; } .plan, .stub { padding-inline: 24px; } .premium .shot { aspect-ratio: 16 / 10; } }
-@media (max-width: 760px) { .plans { grid-template-columns: 1fr; } .plan { display: grid; grid-template: none / minmax(0, 1fr); } .lists { grid-template-columns: 1fr; gap: 14px; } .premium .stub ul { grid: none; gap: 3px; } .price { font-size: 2.125rem; }
+@media (max-width: 1420px) and (min-width: 1001px) { .plans { grid-template-columns: 1fr 2.3fr; column-gap: 18px; } .premium .plan { --at: 34%; } .same { font-size: .875rem; } .glass .lists, .premium .stub li { font-size: .8125rem; } .premium .stub ul { column-gap: 12px; } }
+@media (max-width: 1240px) and (min-width: 1001px) { .premium .plan { --at: 30%; } .glass .stack b { display: none; } }
+@media (max-width: 1140px) and (min-width: 1001px) { .premium .plan { --at: 25%; --in: 10px; } .glass { padding-inline: 14px; } .plan, .stub { padding-inline: 18px; } .static .shot { margin-inline: -18px; } .premium .stub li { font-size: .75rem; padding-left: 21px; } .static :is(.lists, .same) { font-size: .8125rem; } .static .stack b { display: none; } .static .stub :is(h2, b) { font-size: 1.0625rem; } .static .stub small { font-size: .8125rem; } .sum { font-size: .875rem; } .glass .lists { column-gap: 8px; font-size: .7813rem; } .glass .lists li { padding-left: 20px; } }
+@media (max-height: 730px) and (min-width: 1001px) { .first { gap: 12px; padding-block: 14px 18px; } h1 { font-size: 1.75rem; } header p { margin-top: 2px; } .static .about { display: none; } .static .plan { gap: 9px; padding-bottom: 18px; } .static .shot { margin-bottom: -14px; } .stub { padding-block: 14px 12px; } .glass { gap: 7px; padding-block: 10px; } .glass .lists ul { gap: 2px; } .stack { padding-top: 9px; } }
+/* tablets and phones: one card above the other, both on one screen; the points left out here are in the comparison right below */
+@media (max-width: 1000px) { .first { height: clamp(560px, 100svh, 800px); gap: 12px; padding: 14px 0 16px; } header p, .lists, .stub ul, .same, .about, .stack b { display: none; } h1 { font-size: clamp(1.125rem, 5.4vw, 1.75rem); }
+  .plans { grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr); row-gap: 14px; } .ticket { grid-row: auto; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .static .plan { grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); gap: 8px; padding: 12px 16px 16px; }
+  .static .shot { margin: -12px -16px 0; mask-image: linear-gradient(#000 60%, #0000), linear-gradient(90deg, #0000, #000 5%, #000 88%, #0000); } .stub { gap: 2px; padding: 12px 16px 11px; } }
+@media (min-width: 701px) and (max-width: 1000px) { .first { height: auto; min-height: clamp(820px, 100svh, 1080px); } header p, .glass .about { display: revert; } .lists { display: grid; } .plans { grid-template-rows: minmax(0, 1fr) auto; } .static .plan { grid-template-rows: minmax(130px, 1fr) auto auto auto; padding-inline: 24px; } .static .shot { margin-inline: -24px; } .static .shot img { object-position: 0 44%; } .static h3 { display: none; } .static .lists ul { grid-auto-flow: column; justify-content: space-between; font-size: .8125rem; } .static .stack { padding-top: 10px; }
+  .premium .plan { --at: 29%; } .glass { gap: 12px; padding-inline: 16px; } .glass .lists { font-size: .8125rem; } .stub { padding: 14px 24px; } }
+@media (min-width: 701px) and (max-width: 1000px) and (min-height: 1060px) { .premium .stub ul { display: grid; } .premium .stub li { font-size: .8125rem; } }
+@media (max-width: 700px) { .static .shot img { inset: -22px 0 0; height: calc(100% + 22px); } .price { font-size: 1.75rem; } h2 { font-size: 1.3125rem; }
+  .premium .plan { --at: 42%; --in: 10px; } .glass { gap: 6px; padding: 8px 12px; } .glass .top { grid-template-columns: minmax(0, 1fr); gap: 4px; } .glass .price { grid-area: auto; } .glass .see { font-size: .875rem; }
+  .stack { gap: 0; padding: 0; border: 0; font-size: .75rem; color: var(--soft); } .stack span, .glass .stack span { padding: 0; border: 0; background: none; } .glass .stack { gap: 0; } .stack span:not(:last-child)::after { content: ',\00a0'; } .stub h2, .stub b { font-size: 1rem; } .stub small, .sum { font-size: .875rem; } .sum { padding-top: 0; border: 0; color: var(--soft); }
   th, td { padding: 12px 10px; font-size: .9375rem; } th:first-child { padding-left: 16px; } col.what { width: 37%; } col.a { width: 25%; } .group td { padding-inline: 4px; } thead :is(th, td) { font-size: 1rem; padding-block: 16px; } thead span { font-size: .875rem; } td { font-size: .8125rem; } }
-@media (max-width: 400px) { .plan, .stub { padding-inline: 20px; } }
-@media (max-width: 350px) { .top { flex-wrap: wrap; } .price { text-align: left; } }
-@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .see:hover img { transform: none; } }
+@media (max-width: 350px) { .glass .stack { display: none; } }
+@media (prefers-reduced-motion: reduce) { .shot img, .blur img { transition: none; } .shot:hover img, .shot:hover + .blur img { transform: none; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Website plans for SHARP&nbsp;HD</h1>
-  <p>Two completed designs, each covering your full range of products and services. Review both and select the plan that suits your business.</p>
-</header>
 <main>
+  <div class="first">
+  <header>
+    <h1>Website plans for SHARP&nbsp;HD</h1>
+    <p>Two completed designs, each covering your full range of products and services. Review both and select the plan that suits your business.</p>
+  </header>
   <div class="plans">
     <article class="ticket static">
       <div class="plan">
-        <div class="top"><div><div class="name"><h2>Static</h2></div><p class="about">Photo-based company website</p></div><p class="price">₹5,999</p></div>
-        <a class="see" href="v1/"><span class="shot"><img src="shared/preview-static.webp" width="960" height="600" alt="The Static website"></span>View the Static website</a>
-        <section><h3>Features</h3><ul><li>Complete product and service listing</li><li>WhatsApp and email quotation form</li><li>Optimised for mobile and desktop</li></ul></section>
+        <a class="shot" href="v1/" tabindex="-1" aria-hidden="true"><img src="shared/preview-static.webp" width="1200" height="656" alt=""></a>
+        <div class="top"><div class="name"><h2>Static</h2></div><p class="price">₹5,999</p><p class="about">Photo-based company website</p><a class="see" href="v1/">View the Static website</a></div>
+        <section class="lists"><div><h3>Features</h3><ul><li>Complete product and service listing</li><li>WhatsApp and email quotation form</li><li>Optimised for mobile and desktop</li></ul></div></section>
         <p class="stack"><b>Technology</b><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
       </div>
       <i class="tear" aria-hidden="true"></i>
       <div class="stub">
         <div class="name"><h2>SEO package</h2><b>+₹500 <small>one-time</small></b></div>
-        <p>The same SEO package included with Premium, to support your visibility on Google.</p>
+        <p class="same">The same SEO package included with Premium, to support your visibility on Google.</p>
         <p class="sum">Static with SEO package <b>₹6,499</b></p>
       </div>
     </article>
     <article class="ticket premium">
       <div class="plan">
-        <div class="top"><div><div class="name"><h2>Premium</h2><span class="tag">Recommended</span></div><p class="about">Interactive lift journey through a building</p></div><p class="price">₹10,449</p></div>
-        <a class="see" href="v2/"><span class="shot"><picture><source media="(min-width: 1041px)" srcset="shared/preview-premium-wide.webp" width="1280" height="538"><img src="shared/preview-premium.webp" width="960" height="600" alt="The Premium website"></picture></span>View the Premium website</a>
+        <a class="shot" href="v2/" tabindex="-1" aria-hidden="true"><picture><source media="(min-width: 701px) and (max-width: 1240px)" srcset="shared/preview-premium-small.webp"><img src="shared/preview-premium-full.webp" width="1600" height="907" alt=""></picture></a>
+        <div class="blur" aria-hidden="true"><img src="shared/preview-premium-blur.webp" width="640" height="363" alt=""></div>
+        <div class="glass">
+        <div class="top"><div class="name"><h2>Premium</h2><span class="tag">Recommended</span></div><p class="price">₹10,449</p><p class="about">Interactive lift journey through a building</p><a class="see" href="v2/">View the Premium website</a></div>
         <div class="lists">
           <section><h3>Features</h3><ul><li>Products presented floor by floor</li><li>WhatsApp and email quotation form</li><li>Direct enquiry link for each lift type</li><li>Floor menu for quick navigation</li><li>One-tap phone and email contact</li><li>Automatic quality adjustment</li></ul></section>
           <section><h3>Design</h3><ul><li>Animated scenes in place of photos</li><li>Lift door opening and closing</li><li>Animated cabins and escalators</li><li>Exploded view of lift components</li><li>Real-time surface reflections</li><li>Journey across all seven Emirates</li></ul></section>
         </div>
         <p class="stack"><b>Technology</b><span>Three.js</span><span>WebGL</span><span>GLSL</span><span>Blender</span><span>JavaScript</span><span>HTML</span><span>CSS</span></p>
+        </div>
       </div>
       <i class="tear" aria-hidden="true"></i>
       <div class="stub">
@@ -104,6 +128,7 @@ thead :is(th, td) { border-top: 0; padding-block: 24px; font-size: 1.1875rem; fo
         <ul><li>Keyword-optimised website content</li><li>Page titles and descriptions for Google</li><li>Structured business data for Google</li><li>Google and Bing sitemap submission</li><li>Google Business Profile setup</li><li>Google Search Console setup</li><li>Visitor analytics setup</li><li>Frequently asked questions section</li><li>WhatsApp link preview image</li></ul>
       </div>
     </article>
+  </div>
   </div>
 
   <section class="compare">

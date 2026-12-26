@@ -19,7 +19,7 @@ opt = lambda n, d: A[A.index(n) + 1] if n in A else d
 SHOT, OUT = opt('--shot', 'doors'), opt('--out', '/tmp/film')
 RW, RH, SPP = int(opt('--w', 1280)), int(opt('--h', 720)), int(opt('--spp', 12))
 FONTS = opt('--fonts', '')
-COUNT = dict(doors=54, parts=66, tower=26, home=26, hospital=26, goods=26, escalator=26, shaft=44)
+COUNT = dict(doors=44, parts=54, tower=20, home=20, hospital=20, goods=20, escalator=20, shaft=36)
 random.seed(SHOT)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -385,10 +385,10 @@ def shaft():
     [rod((x, .25, zb), (x, .25, top+5), .009, STEEL, 8) for x in (-.09, -.03, .03, .09)]; [rod((x, -S+.12, zb), (x, -S+.12, top+5), .014, RUBBER, 8) for x in (-1.2, -1.12)]
     zend = top+4-(n+1)*G; car = empty((0, 0, zend-1.6)); box(-1.15, 1.15, -1.1, 1.1, 0, .12, BLACKM, .01, car); box(-1.2, 1.2, .18, .32, .3, .48, DARK, .01, car); box(-.9, -.3, -.8, -.3, .12, .42, DARK, .02, car); ring((-.6, -.55, .43), .16, [(0, 0), (.025, 0), (.025, .02), (0, .02)], CHROME, parent=car); [box(s*1.05-.02, s*1.05+.02, -1, 1, .12, .15, LAMPS, 0, car) for s in (-1, 1)]; ring((.45, -.4, .125), .3, [(0, 0), (.03, 0), (.03, .01), (0, .01)], AMBER, parent=car)
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .55
-    zs = [mix(top+1.6, zend+1.2, .5*(i/43)+.5*ease(0, 1, i/43)) for i in range(-1, 46)]
+    K = COUNT['shaft']; zs = [mix(top+1.6, zend+1.2, .5*(i/(K-1))+.5*ease(0, 1, i/(K-1))) for i in range(-1, K+2)]
     view((0, 0, 0), (0, 0, -1), 20, 0, 22)
     for i, z in enumerate(zs):
-        f = i-1; q = Matrix.Rotation(math.radians(mix(-7, 9, i/46)), 4, 'Z') @ Matrix.Rotation(math.radians(mix(16, 5, i/46)), 4, 'X'); cam.location = (mix(-.35, -.1, i/46), mix(-.75, -.35, i/46), z); cam.rotation_quaternion = q.to_quaternion(); cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_quaternion', frame=f)
+        f = i-1; q = Matrix.Rotation(math.radians(mix(-7, 9, i/K)), 4, 'Z') @ Matrix.Rotation(math.radians(mix(16, 5, i/K)), 4, 'X'); cam.location = (mix(-.35, -.1, i/K), mix(-.75, -.35, i/K), z); cam.rotation_quaternion = q.to_quaternion(); cam.keyframe_insert('location', frame=f); cam.keyframe_insert('rotation_quaternion', frame=f)
     def pose(t): sc.frame_set(round(t*(COUNT['shaft']-1)))
     return pose
 

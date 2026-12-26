@@ -1,7 +1,7 @@
 // Plays rendered frames on a full-screen canvas, driven by scroll position.
 // Frames are kept compressed in memory and only the few near the playhead are decoded.
 
-export const SHOTS = { doors: 54, parts: 66, tower: 26, home: 26, hospital: 26, goods: 26, escalator: 26, shaft: 44 };
+export const SHOTS = { doors: 44, parts: 54, tower: 20, home: 20, hospital: 20, goods: 20, escalator: 20, shaft: 36 };
 const FOCUS = .66, SLAB = .2; // where the subject sits in each frame; slab height as a share of the screen
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 

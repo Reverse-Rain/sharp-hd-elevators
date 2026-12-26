@@ -2,7 +2,7 @@
 
 | Address | Design |
 |---|---|
-| `/v1/` | 3D lift ride. Scrolling takes you down a working tower, from sunrise on the roof to the lobby at night. |
+| `/v1/` | A 3D film you play by scrolling. The lift doors open and you ride down, one product per floor. |
 | `/v2/` | Static website with the same information and still pictures. |
 | `/` | Page that links to both |
 
@@ -28,21 +28,26 @@ Open http://localhost:8000/v1/. Opening the file directly will not work, because
 | File | What it does |
 |---|---|
 | `v1/index.html` | All text for the 3D version |
-| `v1/js/scene.js` | Tower, sky, moving equipment and the camera position for each floor (`STOPS`) |
-| `v1/js/lift.js` | Lift cars, doors and machine |
-| `v1/js/main.js` | Links scrolling to the lift, floor buttons, opening doors |
+| `v1/js/film.js` | Plays the film frames, with the floor-to-floor slide, grain and dust |
+| `v1/js/main.js` | Links scrolling to the film, titles, floor buttons, labels |
+| `v1/film/` | The finished frames: `wide` for computers, `tall` for phones |
 | `v2/index.html`, `v2/style.css` | The static version |
-| `shared/` | Fonts, three.js and the enquiry form used by both |
-| `tools/build_tower.py` | Builds the rooms in Blender and bakes their lighting |
-| `tools/compress.sh` | Shrinks the 3D files after a bake |
+| `shared/` | Fonts and the enquiry form used by both |
+| `tools/film.py` | The 3D scenes, lights and camera moves, for Blender |
+| `tools/render.sh` | Renders the film gently: one frame at a time, pausing if memory runs low |
+| `tools/grade.py` | Adds glow and colour, and writes the small web files |
 
-To change a room, edit its function in `tools/build_tower.py`, then:
+## Change a shot
+
+Edit its function in `tools/film.py`, delete its old frames from `.render/frames`, then:
 
 ```
-blender -b --factory-startup -P tools/build_tower.py -- --part f4 --res 2048 --spp 48 --font wide.ttf
-tools/compress.sh f4
+tools/render.sh tower
+python tools/grade.py tower
 ```
+
+`render.sh` can be stopped at any time. Run it again and it carries on. It needs two sign fonts in `.render/fonts`: `wide.ttf` (Archivo, width 125, weight 700) and `dots.ttf` (Doto, weight 900).
 
 ## Licences
 
-three.js is MIT. Archivo and Doto are SIL Open Font License. Copies are next to the files.
+Archivo and Doto are SIL Open Font License. Copies are next to the files.

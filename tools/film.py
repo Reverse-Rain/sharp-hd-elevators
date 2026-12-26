@@ -20,7 +20,7 @@ opt = lambda n, d: A[A.index(n) + 1] if n in A else d
 SHOT, OUT = opt('--shot', 'doors'), opt('--out', '/tmp/film')
 RW, RH, SPP = int(opt('--w', 1280)), int(opt('--h', 720)), int(opt('--spp', 12))
 FONTS = opt('--fonts', '')
-COUNT = dict(doors=60, parts=72, tower=24, home=24, hospital=24, goods=24, escalator=24, shaft=48)
+COUNT = dict(doors=44, parts=54, tower=20, home=20, hospital=20, goods=20, escalator=20, shaft=36)
 random.seed(SHOT)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene

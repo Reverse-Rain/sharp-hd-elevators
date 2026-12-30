@@ -29,6 +29,7 @@
 
 .next { display: grid; justify-items: start; gap: 1.2rem; padding: clamp(96px, 12vw, 190px) var(--edge) clamp(80px, 9vw, 140px) var(--gutter); } .next p { max-width: 46ch; color: var(--muted); } .next .actions { margin-top: .5rem; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 26px var(--edge) calc(max(26px, env(safe-area-inset-bottom)) + var(--bar)) var(--gutter); border-top: 1px solid rgb(243 239 232 / .14); font-size: .9375rem; color: var(--muted); }
+.tried { width: 100%; color: var(--text); }
 #contact-line { display: flex; flex-wrap: wrap; gap: 4px 24px; } #contact-line a { padding: 4px 0; }
 
 /* brands: the logos themselves, large, in one colour whatever their own colours are. Logo files need a see-through background */

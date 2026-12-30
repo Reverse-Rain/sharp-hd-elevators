@@ -41,7 +41,7 @@ Where the portal answers, the form in Premium has the buttons "Send enquiry" and
 
 ## The portal
 
-The client reads enquiries, and adds and changes projects and brands, at `/v2/admin/`. For now it works only on this computer, at http://localhost:8123/v2/admin/ while `tools/serve.py` runs. On GitHub Pages it says "Not available", because nothing answers there.
+The client reads enquiries, and adds and changes projects and brands, at `/v2/admin/`. For now it works only on this computer, at http://localhost:8123/v2/admin/ while `tools/serve.py` runs. On GitHub Pages the same address shows a **test version** for the client (`v2/js/preview.js`): a test sign-in and sample enquiries. The code is public, so the test sign-in protects nothing: keep nothing private there. What they change there stays in their own browser, and only they see it on Our work and Brands. On any other address it is off. Remove it when the version with the database is ready; the top of the file says how.
 
 - The first visit asks for an email and a password. To start again with a new sign-in, delete `.portal/login.json`. There is no password reset yet.
 - There is no database. `tools/portal.py` keeps everything in files: `.portal/` (full list, last 50 versions, enquiries, sign-in; never in git), `v2/data/content.json` (what visitors see) and `v2/uploads/` (photos and logos).
@@ -59,6 +59,7 @@ The client reads enquiries, and adds and changes projects and brands, at `/v2/ad
 | `v2/js/doors.js` | The lift: doors and floor display for going up and between pages. Going down, the page scrolls (`main.js` decides) |
 | `v2/js/pages.js` | Puts the projects and brands on those two pages |
 | `v2/admin/` | The client's portal |
+| `v2/js/preview.js` | Lets the client try the portal on GitHub Pages, without a server |
 | `v2/js/main.js` | Links scrolling to the scenes, titles, floor buttons, labels |
 | `v2/js/live.js` | Loads the scenes and draws the one or two on screen |
 | `v2/js/stage.js` | Colours, lamps, glow, the floor that slides past, grain |

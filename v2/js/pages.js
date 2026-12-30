@@ -1,5 +1,6 @@
 import { CONTACT } from '../../shared/enquiry.js';
 import { wait, open, pagesByLift, setupPanel } from './doors.js';
+import { preview, previewContent } from './preview.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const make = (tag, more = {}, ...inside) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(more)) if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v); e.append(...inside.filter(Boolean)); return e; };
 
@@ -8,7 +9,7 @@ const shutList = setupPanel(); pagesByLift($$('a[href^="../"], .panel a, .go a')
 
 /* ---------- the projects and brands the client has put in through the portal ---------- */
 const root = new URL('../', location.href), file = p => new URL(p, root).href, sample = x => x.sample && make('span', { class: 'sample' }, 'Sample');
-const { projects: works = [], brands = [] } = await fetch(new URL('data/content.json', root)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const tried = preview && await previewContent().catch(() => null), { projects: works = [], brands = [] } = tried || await fetch(new URL('data/content.json', root)).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 const photo = (p, first) => make('a', { class: 'photo', href: file(p.photo) }, make('img', { src: file(p.photo), alt: `${p.lift}, ${p.name}, ${p.emirate}`, style: `object-position: ${p.focus[0]}% ${p.focus[1]}%`, loading: first ? undefined : 'lazy', fetchpriority: first ? 'high' : undefined }), !first && sample(p));
 const about = p => make('div', { class: 'about' }, make('h2', {}, p.name), make('p', {}, p.lift), make('p', {}, p.emirate + (p.year ? `, ${p.year}` : p.sample ? ', year' : '')));
 const opening = $('.opening'), logos = $('.logos');
@@ -17,6 +18,7 @@ if (opening) {
   $('.projects').append(...rest.map(p => make('li', { class: 'project' }, photo(p), about(p)))); if (!rest.length) $('.projects').hidden = true;
 }
 if (logos) { logos.append(...brands.map((b, n) => make('li', { style: `--i: ${n}`, class: b.colour ? 'own' : undefined }, make('img', { src: file(b.logo), alt: b.name }), sample(b)))); if (!brands.length) logos.replaceWith(make('p', { class: 'lead' }, 'Contact us for the list of brands we supply.')); }
+if (tried) $('.foot').prepend(make('p', { class: 'tried' }, 'Test version: this page shows your own changes. Other visitors do not see them.'));
 const projects = $$('.project');
 // reached by lift: the doors open once the first picture is there
 if (document.documentElement.classList.contains('arriving')) Promise.race([Promise.all([wait(350), $('.opening .photo img, .logos img')?.decode().catch(() => {})]), wait(3000)]).then(() => open()); else for (const s of ['steel', 'bronze']) new Image().src = new URL(`images/${s}.webp`, root).href;

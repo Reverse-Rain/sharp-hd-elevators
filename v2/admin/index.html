@@ -32,6 +32,7 @@
   </section>
 
   <section id="desk" hidden>
+    <p id="trial" hidden><span><b>Test version.</b> Your changes stay in this browser. The website itself does not change.</span><button class="link" type="button">Start again</button></p>
     <div class="tabs" role="tablist" aria-label="Parts of the portal"><button type="button" role="tab" id="tab-enquiries" aria-controls="list" data-tab="enquiries">Enquiries<span class="new" hidden></span></button><button type="button" role="tab" id="tab-projects" aria-controls="list" data-tab="projects">Our work</button><button type="button" role="tab" id="tab-brands" aria-controls="list" data-tab="brands">Brands</button></div>
     <div class="head"><div><h1></h1><p class="note"></p></div><button class="btn solid" type="button" id="add"></button></div>
     <div id="list" role="tabpanel"></div>
@@ -81,7 +82,7 @@
       <label class="field">Password of this mailbox<input name="password" type="password" maxlength="200" autocomplete="new-password"></label>
       <p class="hint" data-gmail hidden>Gmail needs an app password here, not the normal one. Create it in the <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">Google account</a>.</p>
       <label class="field">Mail server<input name="host" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" required></label>
-      <p class="hint">The website signs in to this mailbox to send the alerts, like a mail app on a phone. The password is stored on this computer and is not shown again. A separate mailbox, used only for the website, is the safest choice.</p>
+      <p class="hint" data-how>The website signs in to this mailbox to send the alerts, like a mail app on a phone. The password is stored on this computer and is not shown again. A separate mailbox, used only for the website, is the safest choice.</p>
       <p class="error" role="alert" hidden></p>
     </div>
     <footer><button class="link" type="button" data-off>Turn off</button><button class="btn solid" type="submit">Save and send a test</button></footer>

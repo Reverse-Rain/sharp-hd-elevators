@@ -1,11 +1,12 @@
 import { setupForm } from '../../shared/enquiry.js';
+import { calm, wait, shut, travel, open, clear, pagesByLift, setupPanel } from './doors.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 // scenes are drawn live in 3D. ?film shows the older version, recorded pictures, for comparison
 const old = new URLSearchParams(location.search).has('film'), { createFilm, SHOTS } = await import(old ? './film.js' : './live.js');
-const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
-const sections = $$('.stop'), stages = $$('.stages li'), places = $$('.places li'), links = $$('#floors a'), panel = $('.panel'), display = $('.display'), now = $('#floor-now'), slabNo = $('.slab-no');
+const sections = $$('.stop'), stages = $$('.stages li'), places = $$('.places li'), links = $$('#floors a'), panel = $('.panel'), now = $('#floor-now'), slabNo = $('.slab-no');
 const FLOOR = ['R', '6', '5', '4', '3', '2', '1', '', 'G'], REEL = ['doors', 'parts', 'tower', 'home', 'hospital', 'goods', 'escalator', 'shaft', 'ground'];
 const OPEN = 23; // the frame where the opening doors stand fully open
 
@@ -55,9 +56,8 @@ function paint({ i, travel, hold }, dir) {
   if (root.dataset.film !== 'loading') now.textContent = FLOOR[at] || '↓';
   links.forEach(a => { const on = +a.dataset.stop === (at === 7 ? 8 : at); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on) $('#floor-name').textContent = at === 7 ? 'All seven Emirates' : $('span', a).textContent; });
 }
-const close = () => { panel.classList.remove('open'); display.setAttribute('aria-expanded', 'false'); };
-display.addEventListener('click', () => display.setAttribute('aria-expanded', String(panel.classList.toggle('open'))));
-// The ride to another floor: a calm start, one steady speed, a soft stop, so every scene on the way can be seen. most: the longest it may take, in seconds. Scrolling by hand takes over at once
+const close = setupPanel();
+// The way down: a calm start, one steady speed, a soft stop, so every scene on the way can be seen. most: the longest it may take, in seconds. Scrolling by hand takes over at once
 let glide = 0; const letGo = () => { glide++; }; ['wheel', 'touchstart', 'pointerdown'].forEach(k => addEventListener(k, letGo, { passive: true })); addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End|Tab| )/.test(e.key)) letGo(); });
 function go(to, most = 10) {
   to = clamp(to, 0, document.documentElement.scrollHeight - innerHeight); if (calm) return scrollTo(0, to);
@@ -66,40 +66,47 @@ function go(to, most = 10) {
   const step = t => { if (id !== glide) return; const u = clamp((t - t0) / T); scrollTo({ top: from + (to - from) * way(u), behavior: 'instant' }); if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
 }
 
-/* ---------- back to the top: the doors close over the page, the lift goes up, the doors open ---------- */
-const ride = $('.ride'), count = $('.count'), ASIDE = 104; let riding = false, land = () => {};
-const wait = ms => new Promise(r => setTimeout(r, ms)), hold = e => { if (e.type !== 'keydown' || /^(Arrow|Page|Home|End| )/.test(e.key)) e.preventDefault(); };
-async function toTheRoof() {
-  if (riding) return; riding = true; glide++; ride.hidden = false; count.textContent = FLOOR[position(scrollY).i] || '1'; const HOLD = ['wheel', 'touchmove', 'keydown'], pin = () => { if (scrollY) scrollTo({ top: 0, behavior: 'instant' }); }, free = () => { HOLD.forEach(k => removeEventListener(k, hold)); removeEventListener('scroll', pin); }; HOLD.forEach(k => addEventListener(k, hold, { passive: false }));
-  const move = (s, frames, o) => $(s, ride).animate(frames, { fill: 'forwards', ...o }), slide = (from, to, o) => [['.leaf.l', -1], ['.leaf.r', 1]].map(([s, d]) => move(s, { transform: [`translateX(${from * d}%)`, `translateX(${to * d}%)`] }, o)), all = [];
+/* ---------- the way up is by lift: the doors close over the page, the display counts, the doors open on the higher floor ---------- */
+const ORDER = ['R', '6', '5', '4', '3', '2', '1', 'G'], level = k => ORDER.indexOf(FLOOR[k] || '1'); let riding = false, land = () => {};
+// where a floor is seen best. The lift stops a little before that point, and the scene glides on while the doors open
+const place = (k, early) => k === 0 ? 0 : marks[k].top + (marks[k].end - marks[k].top) * (k === 1 || k === 8 ? 0 : early ? .1 : .35);
+const hold = e => { if (e.type !== 'keydown' || /^(Arrow|Page|Home|End| )/.test(e.key)) e.preventDefault(); }, HOLD = ['wheel', 'touchmove', 'keydown'];
+let still = 0; const pin = () => { if (Math.abs(scrollY - still) > 1.5) scrollTo({ top: still, behavior: 'instant' }); };
+function stand(k) { root.style.overflow = 'hidden'; if (k) root.classList.add('riding'); measure(); still = place(k, true); scrollTo({ top: still, behavior: 'instant' }); land(); addEventListener('scroll', pin); }
+const letIn = () => HOLD.forEach(t => addEventListener(t, hold, { passive: false })), letOut = () => { HOLD.forEach(t => removeEventListener(t, hold)); removeEventListener('scroll', pin); root.style.overflow = ''; root.classList.remove('riding'); };
+async function arrive(k) { removeEventListener('scroll', pin); root.style.overflow = ''; root.classList.remove('riding'); if (k > 1 && k < 8) go(place(k), 2); await open(letOut); }
+async function liftUp(from, k) {
+  if (riding) return; riding = true; glide++; const floors = ORDER.slice(level(k), level(from) + 1).reverse(); letIn();
   try {
-    all.push(...slide(ASIDE, 0, { duration: 900, easing: 'cubic-bezier(.62, 0, .2, 1)' }), move('.lintel', { transform: ['translateY(-140%)', 'none'] }, { duration: 700, delay: 120, easing: 'cubic-bezier(.3, 0, .15, 1)' })); await wait(960);
-    // behind closed doors the page goes to the top at once
-    root.style.overflow = 'hidden'; scrollTo({ top: 0, behavior: 'instant' }); land(); addEventListener('scroll', pin); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    // the lights of the floors run down over the doors, slowly, faster, slowly
-    const floors = ['1', '2', '3', '4', '5', '6', 'R'].slice(Math.max(0, '123456R'.indexOf(count.textContent))), n = Math.max(2, Math.round(floors.length * .6)), T = 500 + floors.length * 110, pass = Array.from({ length: n }, (_, i) => [i / n, (i + 1) / n]).flatMap(([a, b]) => [{ transform: 'translateY(-75vh)', offset: a }, { transform: 'translateY(105vh)', offset: b }]);
-    all.push(move('.passing', pass, { duration: T, easing: 'cubic-bezier(.4, 0, .5, 1)' }), move('.gap i', pass, { duration: T, easing: 'cubic-bezier(.4, 0, .5, 1)' }), move('.gap', { opacity: [0, 1, 1, 0], offset: [0, .1, .9, 1] }, { duration: T }));
-    for (const f of floors) { count.textContent = f; await wait(T / floors.length); }
-    root.style.overflow = '';
-    all.push(...slide(0, ASIDE, { duration: 1150, easing: 'cubic-bezier(.55, 0, .15, 1)' }), move('.lintel', { transform: ['none', 'translateY(-140%)'] }, { duration: 800, delay: 180, easing: 'cubic-bezier(.6, 0, .3, 1)' })); await wait(700); free(); await wait(520);
-  } finally { root.style.overflow = ''; free(); ride.hidden = true; all.forEach(a => a.cancel()); riding = false; }
+    // behind closed doors the page goes to the floor at once. The doors wait until its scene is ready
+    await shut(floors[0]); stand(k); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await Promise.all([travel(floors), film?.live && Promise.race([film.load(REEL[k]), wait(6000)])]); await arrive(k);
+  } finally { letOut(); clear(); riding = false; }
 }
+// coming from Our work or Brands: the doors are closed already, and open when the scene is ready
+async function comeIn() {
+  const k = Math.max(0, sections.findIndex(s => s.id === location.hash.slice(1))), up = ORDER.slice(level(k)).reverse(); riding = true; letIn(); stand(k); const late = performance.now() + 7000;
+  try { await travel(up); while (!root.classList.contains('ready') && performance.now() < late) await travel(up.slice(-1)); land(); await arrive(k); } finally { letOut(); clear(); riding = false; }
+}
+// Our work and Brands are pages of their own
+pagesByLift($$('a[href="work/"], a[href="brands/"]'), () => FLOOR[position(scrollY).i] || '1', () => { if (riding) return false; close(); glide++; return riding = true; });
+addEventListener('pageshow', e => { if (e.persisted) riding = false; });
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#"]'); if (!a) { if (!e.target.closest('.panel')) close(); return; }
-  const k = sections.findIndex(s => s.id === a.hash.slice(1)); if (k < 0) return;
-  e.preventDefault(); measure();
-  // when the link was used by keyboard, the next Tab goes on from the top
-  if (k === 0 && !calm && position(scrollY).i > 0) { close(); history.replaceState(null, '', a.hash); if (!e.detail) $('.mark').focus({ preventScroll: true }); return toTheRoof(); }
-  go(k === 0 ? 0 : marks[k].top + (marks[k].end - marks[k].top) * (k === 1 || k === 8 ? 0 : .35), a.closest('.panel') ? 10 : 5.5); history.replaceState(null, '', a.hash); close();
-  if (k === 8) $('#f0 input:checked').focus({ preventScroll: true });
+  const a = e.target.closest('a[href^="#"]'), k = a ? sections.findIndex(s => s.id === a.hash.slice(1)) : -1; if (k < 0) return;
+  e.preventDefault(); close(); if (riding) return; measure(); history.replaceState(null, '', a.hash);
+  // where is the visitor now? Between two floors it is the one the display shows. A higher floor: by lift. A lower one, or the same: the page scrolls there
+  const { i, travel: between } = position(scrollY), here = between > .3 ? i + 1 : i;
+  if (k < here && !calm) liftUp(here, k); else go(place(k), a.closest('.panel') ? 10 : 5.5);
+  // when the link was used by keyboard, the next Tab goes on from the top, or in the form
+  if (k === 0 && !e.detail) $('.mark').focus({ preventScroll: true }); if (k === 8) $('#f0 input:checked').focus({ preventScroll: true });
 });
 stages.forEach((li, k) => li.addEventListener('click', () => { measure(); go(marks[1].top + (marks[1].end - marks[1].top) * (k + .55) / 5); }));
-let farewell = 0; setupForm($('#quote'), () => { farewell = 1; });
+let farewell = 0; setupForm($('#quote'), () => { farewell = 1; }, 'api/enquiry');
 $$('[data-ask]').forEach(a => a.addEventListener('click', () => { $('#product').value = a.dataset.ask; }));
 
 /* ---------- start ---------- */
 measure(); document.fonts?.ready.then(measure);
-let film = null;
+let film = null; if (root.classList.contains('arriving')) comeIn();
 try { film = createFilm($('#film'), old ? 'film' : 'models'); } catch (err) { console.warn('Showing still pictures instead of the film.', err); }
 
 if (!film) {
@@ -136,7 +143,7 @@ if (!film) {
     poor = ms > 20.5 ? poor + 1 : 0; if (poor >= 3 && soft < SOFT.length - 1) { poor = 0; trial = { ms, soft }; film.soften(SOFT[++soft]); }
   };
 
-  land = () => { y = scrollY; vel = 0; dir = 0; start = performance.now() + 700; }; // the opening of the first scene plays again when the doors open
+  land = () => { y = scrollY; vel = 0; dir = 0; if (start) start = performance.now() + 700; }; // the opening of the first scene plays again when the doors open
 
   const frame = t => {
     const raw = t - last, dt = Math.min(.05, raw / 1000); last = t; 

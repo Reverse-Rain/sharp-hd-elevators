@@ -19,10 +19,35 @@ Open http://localhost:8123/. Opening the file directly will not work, because br
 
 ## Before launch
 
-1. Put the real WhatsApp number, phone and email in `shared/enquiry.js`. Until then, the form opens WhatsApp or email without a recipient.
-2. Remove the `noindex` line from `v2/index.html` or `v1/index.html`. It keeps the preview out of Google.
+1. Have the client confirm the WhatsApp number, phone and email in `shared/enquiry.js`. They come from their request for quotation.
+2. Remove the `noindex` line from `v2/index.html`, `v2/work/index.html` and `v2/brands/index.html`, or from `v1/index.html`. It keeps the preview out of Google.
 3. Swap the text name for the client's logo.
 4. Have the client check every sentence about their services.
+5. Replace every sample project and sample logo. `grep -c '"sample": true' v2/data/content.json; grep -c 'class="sample"' v1/index.html` counts what is left. The preview on GitHub Pages may show them, marked "Sample" and hidden from Google. The client's own address may not, until both say 0.
+6. Connect the portal to the client's database (see below), or leave `v2/admin/` out.
+
+## Our work and Brands
+
+- **Premium:** both have a page of their own, `v2/work/` and `v2/brands/` (looks in `v2/css/pages.css`). What they show comes from `v2/data/content.json`, which the portal writes. The first project opens the page over the whole screen, so give it the best wide photo.
+- **Do not edit `v2/data/content.json` by hand once the portal has saved something.** The portal keeps the full list in `.portal/content.json` and writes over the other file at the next save.
+- **Static:** written in `v1/index.html`, with photos of 1080 x 720 in `v1/images/work/` and logos in `shared/brands/`. The portal does not change this design.
+- Show only projects, names and logos the client has permission to use.
+
+## Enquiries
+
+Where the portal answers, the form in Premium has the buttons "Send enquiry" and "Send on WhatsApp". Both keep the enquiry in the portal. Where it does not answer, as on GitHub Pages, the form opens WhatsApp or the visitor's email app as before. Enquiries hold names and phone numbers: before launch, agree with the client how long they are kept and say so on the website. 
+
+**Email alerts:** in the portal, Enquiries > Email alerts. The website signs in to one of the company's own mailboxes and sends from there, so no other service is involved and there is nothing to pay. It needs the mailbox, its password and the mail server (`mail.sharphdelevators.com` for the client's domain; Gmail works with an app password). A separate mailbox, used only for the website, is the safest choice, because the password is stored: for now in `.portal/mail.json`, readable only by this computer's user. It is never sent back to the browser, and never sent over a connection that is not secure (port 465, or 587 with STARTTLS). The settings are saved only after a test email has worked. At launch the password belongs in an encrypted secret, not as plain text in the database.
+
+## The portal
+
+The client reads enquiries, and adds and changes projects and brands, at `/v2/admin/`. For now it works only on this computer, at http://localhost:8123/v2/admin/ while `tools/serve.py` runs. On GitHub Pages it says "Not available", because nothing answers there.
+
+- The first visit asks for an email and a password. To start again with a new sign-in, delete `.portal/login.json`. There is no password reset yet.
+- There is no database. `tools/portal.py` keeps everything in files: `.portal/` (full list, last 50 versions, enquiries, sign-in; never in git), `v2/data/content.json` (what visitors see) and `v2/uploads/` (photos and logos).
+- Photos are made smaller in the browser before they are sent. Logos lose a plain background and are saved as PNG.
+
+**Adding the database later,** in an account that belongs to the client: it has to answer the same addresses as `Portal.answer` in `tools/portal.py`: `session`, `setup`, `login`, `logout`, `content` (read and save), `photo`, `enquiry` (open to every visitor, so keep its checks and its limit), `enquiries` (read, mark, delete) and `mail` (email alerts), all under `/v2/api/`. It must also serve `v2/data/content.json` and `v2/uploads/`. The portal and the pages then stay as they are. Set up the client's sign-in before the address is public, because the first visitor may create it.
 
 ## Where things are
 
@@ -30,6 +55,10 @@ Open http://localhost:8123/. Opening the file directly will not work, because br
 |---|---|
 | `index.html` | The page with both designs, prices and what each includes |
 | `v2/index.html` | All text for Premium |
+| `v2/work/index.html`, `v2/brands/index.html` | The pages "Our work" and "Brands" of Premium |
+| `v2/js/doors.js` | The lift: doors and floor display for going up and between pages. Going down, the page scrolls (`main.js` decides) |
+| `v2/js/pages.js` | Puts the projects and brands on those two pages |
+| `v2/admin/` | The client's portal |
 | `v2/js/main.js` | Links scrolling to the scenes, titles, floor buttons, labels |
 | `v2/js/live.js` | Loads the scenes and draws the one or two on screen |
 | `v2/js/stage.js` | Colours, lamps, glow, the floor that slides past, grain |
@@ -45,7 +74,7 @@ Open http://localhost:8123/. Opening the file directly will not work, because br
 | `tools/film.py` | The 3D scenes, lamps and camera moves, for Blender |
 | `tools/live.sh` | Writes scenes from Blender into `v2/models` (uses `live.py`, `live_clean.py`, `live_pack.py`) |
 | `tools/live_parts.sh` | The same for the lift that comes apart |
-| `tools/serve.py` | Shows the sites on this computer |
+| `tools/serve.py`, `tools/portal.py` | Show the sites on this computer, and answer the portal |
 | `tools/kaggle.py`, `render.sh`, `finish.sh`, `sharpen.swift`, `ground.py`, `shapes.sh`, `shapes.py`, `grade.py` | Only for the older film |
 
 ## Change a scene

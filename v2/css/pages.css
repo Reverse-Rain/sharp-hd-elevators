@@ -1,0 +1,67 @@
+/* The pages Our work and Brands. Header, buttons, colours and lift doors come from style.css */
+.sample { display: inline-block; padding: 3px 10px; border-radius: 6px; background: var(--lamp); color: var(--ink); font-size: .8125rem; font-weight: 620; line-height: 1.5; letter-spacing: 0; vertical-align: middle; }
+/* --edge: the content ends before the lift buttons on the right. --bar: on upright screens the lift is a bar at the bottom */
+.sub { background: var(--night); --edge: max(var(--gutter), calc(clamp(14px, 2vw, 32px) + 84px)); --bar: 0px; }
+@media (min-aspect-ratio: 1/1) and (max-height: 620px) { .sub { --edge: calc(clamp(14px, 2vw, 32px) + 108px); } } @media (max-aspect-ratio: 1/1) { .sub { --edge: var(--gutter); --bar: 76px; } .sub .display { padding-left: 18px; } }
+/* below the opening the header stands on solid dark, so nothing shows through the logo */
+.sub .top { transition: padding .35s; } .sub .top::before { transition: background-color .35s; } .below .top { padding-block: 10px; } .below .top::before { inset: 0; background: rgb(4 7 10 / .97); }
+.photo { position: relative; display: block; overflow: hidden; background: #0c1216; cursor: zoom-in; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo .sample { position: absolute; left: 16px; top: 16px; }
+.about h2 { font-size: clamp(1.3rem, 1.7vw, 1.75rem); font-stretch: 116%; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.about p { color: var(--muted); }
+
+/* the opening: the first project fills the screen and fades into the dark behind the title */
+.opening { position: relative; height: 100vh; height: 100svh; min-height: 330px; overflow: hidden; }
+.opening .photo { position: absolute; inset: 0 0 0 28%; background: none; -webkit-mask: linear-gradient(90deg, transparent, #000 42%); mask: linear-gradient(90deg, transparent, #000 42%); }
+.opening::after { content: ''; position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, rgb(4 7 10 / .72) 60%, var(--night)); pointer-events: none; }
+.title, .caption { position: absolute; z-index: 1; bottom: calc(clamp(40px, 7.5vh, 76px) + var(--bar)); pointer-events: none; }
+.title { left: var(--gutter); width: min(52vw, 860px); }
+.title h1 { font-size: clamp(3.4rem, 8.2vw, 9.5rem); line-height: .98; margin-left: -.045em; overflow: hidden; padding: .04em .05em .12em 0; } .title h1 span { display: block; }
+.title .lead { margin-top: 14px; max-width: 36ch; color: var(--muted); }
+.caption { right: var(--edge); text-align: right; } .caption .sample { margin-bottom: 12px; }
+
+/* the projects, two in a row: wide and narrow, then narrow and wide. One left over takes the whole row */
+.projects { list-style: none; display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(56px, 7vw, 112px) clamp(16px, 1.7vw, 28px); padding: clamp(56px, 7vw, 112px) var(--edge) 0 var(--gutter); scroll-margin-top: 40px; }
+.projects .project { grid-column: span 7; min-width: 0; } .projects .project:nth-child(4n + 2), .projects .project:nth-child(4n + 3) { grid-column: span 5; } .projects .project:nth-child(odd):last-child { grid-column: 1 / -1; }
+.projects .photo { height: clamp(380px, 46vw, 860px); border-radius: 4px; }
+.projects .about { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding-top: 18px; } .projects .about h2 { grid-column: 1 / -1; }
+
+.next { display: grid; justify-items: start; gap: 1.2rem; padding: clamp(96px, 12vw, 190px) var(--edge) clamp(80px, 9vw, 140px) var(--gutter); } .next p { max-width: 46ch; color: var(--muted); } .next .actions { margin-top: .5rem; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 26px var(--edge) calc(max(26px, env(safe-area-inset-bottom)) + var(--bar)) var(--gutter); border-top: 1px solid rgb(243 239 232 / .14); font-size: .9375rem; color: var(--muted); }
+#contact-line { display: flex; flex-wrap: wrap; gap: 4px 24px; } #contact-line a { padding: 4px 0; }
+
+/* brands: the logos themselves, large, in one colour whatever their own colours are. Logo files need a see-through background */
+.makes { padding: clamp(128px, 19vh, 210px) var(--edge) 0 var(--gutter); }
+.makes .title { position: static; width: auto; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 48px; } .makes .title h1 { font-size: clamp(2.7rem, 6vw, 7rem); } .makes .title .lead { margin: 0 0 .7em; max-width: 34ch; }
+.logos { list-style: none; padding: 0; margin-top: clamp(30px, 4.6vh, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; }
+.logos li { position: relative; display: grid; place-items: center; height: clamp(190px, 27vh, 330px); padding: 24px clamp(20px, 3.4vw, 60px); box-shadow: 0 0 0 1px rgb(243 239 232 / .15); background: linear-gradient(rgb(243 239 232 / .035), transparent); transition: background-color .35s; } .logos li:hover { background-color: rgb(243 239 232 / .05); }
+.logos img { display: block; width: 100%; max-width: 270px; height: clamp(44px, 5vw, 76px); object-fit: contain; filter: brightness(0) invert(1); opacity: .92; } .logos .own img { filter: none; opacity: 1; } .logos .sample { position: absolute; left: 16px; top: 16px; }
+
+/* one photo over the whole screen, uncut */
+.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: var(--night); color: var(--text); overflow: hidden; } .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.viewer img { width: 100%; height: 100%; object-fit: contain; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px var(--gutter) max(18px, env(safe-area-inset-bottom)); } .bar .about p { display: inline; } .bar .about p + p::before { content: ', '; }
+.keys { display: flex; gap: 10px; flex: none; } .keys button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line); background: var(--plate); cursor: pointer; transition: border-color .25s; } .keys button:hover { border-color: var(--lamp); }
+.keys svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* movement: the title rises, photos open as they come into view, all of it waits while the lift doors are closed */
+@media (prefers-reduced-motion: no-preference) {
+  .js .title h1 span { animation: rise 1.1s var(--rise) .15s both; } .js .title .lead, .js .caption { animation: show 1s ease-out .55s both; } .js .opening .photo img { animation: settle 2.4s var(--rise) both; }
+  .js .projects .photo img { clip-path: inset(0 0 100% 0); scale: 1.1; transition: clip-path 1.15s var(--rise), scale 1.6s var(--rise); } .js .projects .seen .photo img { clip-path: inset(0); scale: 1; }
+  .js .projects .about, .js .projects .sample { opacity: 0; transition: opacity .8s .35s; } .js .projects .seen .about, .js .projects .seen .sample { opacity: 1; }
+  .js .logos li > * { animation: show .9s ease-out calc(var(--i, 0) * 80ms + .45s) both; } :is(.arriving, .arrived).js .logos li > * { animation-delay: calc(var(--i, 0) * 80ms + .7s); }
+  :is(.arriving, .arrived).js .title h1 span { animation-delay: .55s; } :is(.arriving, .arrived).js :is(.title .lead, .caption) { animation-delay: .95s; }
+  .arriving.js :is(.title h1 span, .title .lead, .caption, .opening .photo img, .logos li > *) { animation-play-state: paused; }
+}
+@keyframes rise { from { transform: translateY(112%); } } @keyframes show { from { opacity: 0; } } @keyframes settle { from { scale: 1.08; } }
+
+@media (max-height: 480px) and (min-width: 761px) { .title, .caption { bottom: calc(26px + var(--bar)); } .title .lead { margin-top: 4px; font-size: 1rem; } .caption .sample { margin-bottom: 4px; } }
+@media (max-width: 760px) {
+  .opening .photo { inset: 0 0 24%; -webkit-mask: none; mask: none; } .opening { min-height: calc(560px + var(--bar)); } .opening::after { height: calc(72% + var(--bar)); background: linear-gradient(transparent, rgb(4 7 10 / .8) 46%, var(--night) 66%); }
+  .title, .caption { position: absolute; left: var(--gutter); right: var(--gutter); width: auto; text-align: left; } .caption { right: var(--edge); bottom: calc(32px + var(--bar)); padding-top: 18px; border-top: 1px solid rgb(243 239 232 / .16); } .title { bottom: calc(206px + var(--bar)); } .title h1 { font-size: 17.5vw; }
+  .caption .sample { position: absolute; right: 0; top: 20px; }
+  .projects { display: block; } .projects .project + .project { margin-top: 52px; } .projects .photo { height: 116vw; } .projects .project:nth-child(4n + 1) .photo, .projects .project:nth-child(4n) .photo { height: 78vw; }
+  .makes { padding-top: 118px; } .makes .title h1 { font-size: 12.4vw; } .logos { grid-template-columns: 1fr 1fr; } .logos li { height: 40vw; padding: 34px 16px 14px; } .logos .sample { left: 10px; top: 10px; }
+  .bar { align-items: flex-end; } .bar .about p { display: block; } .bar .about p + p::before { content: none; } .keys button { width: 44px; height: 44px; }
+}

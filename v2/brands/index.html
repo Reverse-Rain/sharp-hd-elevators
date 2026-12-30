@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brands we supply | SHARP HD Elevators &amp; Escalators</title>
+<meta name="description" content="Lift and escalator brands supplied by SHARP HD Elevators &amp; Escalators, Ras Al Khaimah, in all seven Emirates.">
+<!-- Design preview: keep out of search results until the client approves. Remove this line at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04070a">
+<link rel="icon" href="../../shared/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="preload" href="../../shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../data/content.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script>
+  // coming from another page by lift: its doors have just closed, and open on this one. Should anything go wrong, they are gone after eight seconds
+  document.documentElement.classList.add('js');
+  try { if (sessionStorage.getItem('doors')) { document.documentElement.classList.add('arriving'); setTimeout(() => document.documentElement.classList.remove('arriving'), 8000); } sessionStorage.removeItem('doors'); } catch {}
+</script>
+<script type="module" src="../js/pages.js"></script>
+</head>
+<body class="sub">
+<a class="skip" href="#brands">Skip to the brands</a>
+<div class="ride" aria-hidden="true"><div class="leaf l"></div><div class="leaf r"></div><div class="passing"></div><div class="gap"><i></i></div><div class="lintel"><b class="word"><span class="arrow"></span><span class="count">Brands</span></b></div></div>
+
+<header class="top">
+  <a class="mark" href="../">SHARP HD<span>Elevators &amp; Escalators</span></a>
+  <nav class="go" aria-label="Main"><a href="../work/">Our work</a><a href="./" aria-current="page">Brands</a><a class="btn" href="../#f0">Request a quote</a></nav>
+</header>
+
+<nav class="panel" aria-label="Floors">
+  <button class="display" type="button" aria-expanded="false" aria-controls="floors"><span id="floor-now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12V4.5H11l9.5 9.5-7.5 7.5zM8 9h.01"/></svg></span><em id="floor-name">Brands</em></button>
+  <ol id="floors">
+    <li><a href="../"><b>R</b><span>Roof</span></a></li>
+    <li><a href="../#f6"><b>6</b><span>How we work</span></a></li>
+    <li><a href="../#f5"><b>5</b><span>Passenger lifts</span></a></li>
+    <li><a href="../#f4"><b>4</b><span>Home lifts</span></a></li>
+    <li><a href="../#f3"><b>3</b><span>Hospital lifts</span></a></li>
+    <li><a href="../#f2"><b>2</b><span>Goods lifts</span></a></li>
+    <li><a href="../#f1"><b>1</b><span>Escalators</span></a></li>
+    <li><a href="../#f0"><b>G</b><span>Request a quote</span></a></li>
+    <li class="page"><a href="../work/"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M14 10h5v11M3 21h18M8.5 8h2M8.5 12h2M8.5 16h2"/></svg></b><span>Our work</span></a></li>
+    <li class="page"><a href="./" aria-current="page"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12V4.5H11l9.5 9.5-7.5 7.5zM8 9h.01"/></svg></b><span>Brands</span></a></li>
+  </ol>
+</nav>
+
+<!-- The brands come from ../data/content.json, which the portal (../admin/) writes -->
+<main>
+  <section class="makes">
+    <div class="title">
+      <h1><span>Brands we supply</span></h1>
+      <p class="lead">Lifts, escalators and components from the manufacturers we work with.</p>
+    </div>
+    <ul class="logos" id="brands"></ul>
+    <noscript><p class="lead" style="padding: 40px var(--gutter)">Please switch on JavaScript to see the brands we supply.</p></noscript>
+  </section>
+
+  <section class="next">
+    <h2>Need a particular brand?</h2>
+    <p>Tell us which one and what the building is for, and we will prepare a quotation.</p>
+    <p class="actions"><a class="btn solid" href="../#f0">Request a quote</a><a class="link" href="../work/">See our work</a><a class="link" href="../">Back to the home page</a></p>
+  </section>
+</main>
+<footer class="foot"><p>SHARP HD Elevators &amp; Escalators, Ras Al Khaimah, United Arab Emirates</p><p id="contact-line"></p></footer>
+
+</body>
+</html>

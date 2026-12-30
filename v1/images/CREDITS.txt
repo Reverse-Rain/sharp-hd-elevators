@@ -8,3 +8,10 @@ hospital.webp   Elevators at point A2 - NÄL hospital 1, CC0, https://commons.wi
 goods.webp      Elevators at point F3 - NÄL hospital 2, CC0, https://commons.wikimedia.org/wiki/File:Elevators_at_point_F3_-_N%C3%84L_hospital_2.jpg
 escalator.webp  Escalators at Auber RER station in Paris, recently renovated, with clean and modern underground architecture, CC0, https://commons.wikimedia.org/wiki/File:Escalators_at_Auber_RER_station_in_Paris,_recently_renovated,_with_clean_and_modern_underground_architecture.jpg
 service.webp    Elevator Arrows, CC0, https://commons.wikimedia.org/wiki/File:Elevator_Arrows.jpg
+
+Sample projects:
+work/work-1.webp  THE LINKPILLAR 1 SOUTH elevator hall, CC0, https://commons.wikimedia.org/wiki/File:THE_LINKPILLAR_1_SOUTH_elevator_hall.jpg
+work/work-2.webp  Eslite Multifunctional Hall and escalators at Eslite Xinyi Store 6F 20231224, CC0, https://commons.wikimedia.org/wiki/File:Eslite_Multifunctional_Hall_and_escalators_at_Eslite_Xinyi_Store_6F_20231224.jpg
+work/work-3.webp  DestinationDispatchElevator2, CC0, https://commons.wikimedia.org/wiki/File:DestinationDispatchElevator2.jpg
+work/work-4.webp  Yumeshima-STA Platform Escalator, CC0, https://commons.wikimedia.org/wiki/File:Yumeshima-STA_Platform_Escalator.jpg
+work/work-5.webp  Escalators to Bellavita B1F 20160327, CC0, https://commons.wikimedia.org/wiki/File:Escalators_to_Bellavita_B1F_20160327.JPG

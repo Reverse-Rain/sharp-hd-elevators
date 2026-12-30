@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website portal | SHARP HD</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04070a">
+<link rel="icon" href="../../shared/icon-96.png" type="image/png" sizes="96x96">
+<link rel="preload" href="../../shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="admin.css">
+<script type="module" src="admin.js"></script>
+</head>
+<body>
+<header class="bar" hidden>
+  <a class="mark" href="./">SHARP HD<span>Website portal</span></a>
+  <div class="who"><a class="link" href="../work/" target="_blank" rel="noopener" id="view">View the page</a><button class="link" type="button" id="out">Sign out</button></div>
+</header>
+
+<main>
+  <section class="door" id="door" hidden>
+    <form novalidate>
+      <p class="mark">SHARP HD<span>Website portal</span></p>
+      <h1></h1>
+      <p class="note"></p>
+      <label class="field">Email<input name="email" type="email" autocomplete="username" autocapitalize="none" required></label>
+      <label class="field">Password<input name="password" type="password" required></label>
+      <p class="error" role="alert" hidden></p>
+      <button class="btn solid" type="submit"></button>
+    </form>
+  </section>
+
+  <section id="desk" hidden>
+    <div class="tabs" role="tablist" aria-label="Parts of the portal"><button type="button" role="tab" id="tab-enquiries" aria-controls="list" data-tab="enquiries">Enquiries<span class="new" hidden></span></button><button type="button" role="tab" id="tab-projects" aria-controls="list" data-tab="projects">Our work</button><button type="button" role="tab" id="tab-brands" aria-controls="list" data-tab="brands">Brands</button></div>
+    <div class="head"><div><h1></h1><p class="note"></p></div><button class="btn solid" type="button" id="add"></button></div>
+    <div id="list" role="tabpanel"></div>
+  </section>
+</main>
+
+<dialog class="sheet" id="project" aria-labelledby="project-title">
+  <form novalidate>
+    <header><h2 id="project-title"></h2><button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="body">
+      <div class="drop"><input type="file" id="photo" accept="image/*"><label for="photo"><b>Choose a photo</b><span>Or drop it here. Any photo from a phone or camera works.</span></label><div class="aim" tabindex="0" role="application" aria-label="The part of the photo that always stays visible. Move it with the arrow keys" hidden><img alt=""><i></i></div></div>
+      <p class="hint" data-aim hidden>Select the most important part of the photo. It stays visible on every screen.</p>
+      <p class="hint warn" data-warn hidden></p>
+      <label class="field">Building name<input name="name" maxlength="80" autocomplete="off" required></label>
+      <label class="field">Lift type<input name="lift" maxlength="80" list="lifts" autocomplete="off" placeholder="For example: Two passenger lifts" required></label>
+      <datalist id="lifts"><option>Passenger lift</option><option>Panoramic lift</option><option>Home lift</option><option>Hospital lift</option><option>Goods lift</option><option>Hydraulic lift</option><option>Dumbwaiter</option><option>Escalators</option><option>Moving walkway</option><option>Modernised passenger lift</option></datalist>
+      <div class="row"><label class="field">Emirate<select name="emirate"><option>Ras Al Khaimah</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Umm Al Quwain</option><option>Fujairah</option></select></label>
+      <label class="field">Year <small>Optional</small><input name="year" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
+      <p class="error" role="alert" hidden></p>
+    </div>
+    <footer><button class="link" type="button" data-close>Cancel</button><button class="btn solid" type="submit">Save</button></footer>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="brand" aria-labelledby="brand-title">
+  <form novalidate>
+    <header><h2 id="brand-title"></h2><button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="body">
+      <div class="drop logo"><input type="file" id="logo" accept="image/*,.svg"><label for="logo"><b>Choose a logo</b><span>Or drop it here. SVG, PNG or JPG.</span></label><div class="seen" hidden><img alt=""></div></div>
+      <p class="hint warn" data-warn hidden></p>
+      <label class="field">Brand name<input name="name" maxlength="80" autocomplete="off" required></label>
+      <fieldset><legend>Show the logo</legend><div class="pick"><label><input type="radio" name="colour" value="" checked><span>In white</span></label><label><input type="radio" name="colour" value="1"><span>In its own colours</span></label></div></fieldset>
+      <p class="error" role="alert" hidden></p>
+    </div>
+    <footer><button class="link" type="button" data-close>Cancel</button><button class="btn solid" type="submit">Save</button></footer>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="mail" aria-labelledby="mail-title">
+  <form novalidate>
+    <header><h2 id="mail-title">Email alerts</h2><button class="close" type="button" data-shut aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="body">
+      <p class="note">Get an email for every new enquiry. All enquiries stay in this portal too.</p>
+      <p class="hint warn" data-problem hidden></p>
+      <label class="field">Send the alerts to<input name="to" type="email" maxlength="120" autocomplete="off" autocapitalize="none" required></label>
+      <label class="field">Mailbox that sends them<input name="from" type="email" maxlength="120" autocomplete="off" autocapitalize="none" required></label>
+      <label class="field">Password of this mailbox<input name="password" type="password" maxlength="200" autocomplete="new-password"></label>
+      <p class="hint" data-gmail hidden>Gmail needs an app password here, not the normal one. Create it in the <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">Google account</a>.</p>
+      <label class="field">Mail server<input name="host" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" required></label>
+      <p class="hint">The website signs in to this mailbox to send the alerts, like a mail app on a phone. The password is stored on this computer and is not shown again. A separate mailbox, used only for the website, is the safest choice.</p>
+      <p class="error" role="alert" hidden></p>
+    </div>
+    <footer><button class="link" type="button" data-off>Turn off</button><button class="btn solid" type="submit">Save and send a test</button></footer>
+  </form>
+</dialog>
+
+<dialog class="ask" id="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2><p></p><div><button class="link" type="button" value="">Keep it</button><button class="btn danger" type="button" value="1">Delete</button></div></dialog>
+<p class="toast" role="status"></p>
+</body>
+</html>

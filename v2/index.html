@@ -12,12 +12,17 @@
 <link rel="apple-touch-icon" href="../shared/icon-180.png">
 <link rel="preload" href="../shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/doors.js">
 <link rel="modulepreload" href="js/live.js">
 <link rel="modulepreload" href="js/stage.js">
 <link rel="modulepreload" href="js/rooms.js">
 <link rel="modulepreload" href="js/lift.js">
 <link rel="modulepreload" href="../shared/vendor/three.js">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  // coming from another page by lift: its doors have just closed, and open on this one. Should anything go wrong, they are gone after eight seconds
+  document.documentElement.classList.add('js');
+  try { if (sessionStorage.getItem('doors')) { document.documentElement.classList.add('arriving'); setTimeout(() => document.documentElement.classList.remove('arriving'), 8000); } sessionStorage.removeItem('doors'); } catch {}
+</script>
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -25,12 +30,12 @@
 <canvas id="film" aria-hidden="true"></canvas>
 <b class="slab-no" aria-hidden="true" hidden></b>
 <div class="tags" aria-hidden="true"></div>
-<!-- lift doors that close over the page on the way back to the top -->
-<div class="ride" aria-hidden="true" hidden><div class="leaf l"></div><div class="leaf r"></div><div class="passing"></div><div class="gap"><i></i></div><div class="lintel"><b><span class="arrow"></span><span class="count">G</span></b></div></div>
+<!-- the lift between floors and pages -->
+<div class="ride" aria-hidden="true"><div class="leaf l"></div><div class="leaf r"></div><div class="passing"></div><div class="gap"><i></i></div><div class="lintel"><b><span class="arrow"></span><span class="count">G</span></b></div></div>
 
 <header class="top">
   <a class="mark" href="#roof">SHARP HD<span>Elevators &amp; Escalators</span></a>
-  <a class="btn" href="#f0">Request a quote</a>
+  <nav class="go" aria-label="Main"><a href="work/">Our work</a><a href="brands/">Brands</a><a class="btn" href="#f0">Request a quote</a></nav>
 </header>
 
 <nav class="panel" aria-label="Floors">
@@ -44,6 +49,8 @@
     <li><a href="#f2" data-stop="5"><b>2</b><span>Goods lifts</span></a></li>
     <li><a href="#f1" data-stop="6"><b>1</b><span>Escalators</span></a></li>
     <li><a href="#f0" data-stop="8"><b>G</b><span>Request a quote</span></a></li>
+    <li class="page"><a href="work/"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M14 10h5v11M3 21h18M8.5 8h2M8.5 12h2M8.5 16h2"/></svg></b><span>Our work</span></a></li>
+    <li class="page"><a href="brands/"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12V4.5H11l9.5 9.5-7.5 7.5zM8 9h.01"/></svg></b><span>Brands</span></a></li>
   </ol>
 </nav>
 
@@ -114,7 +121,7 @@
       <h2>Seven Emirates, one team</h2>
       <ol class="places"><li>Abu Dhabi</li><li>Dubai</li><li>Sharjah</li><li>Ajman</li><li>Umm Al Quwain</li><li>Fujairah</li><li>Ras Al Khaimah</li></ol>
       <p>We work with property developers, building contractors, consultants and facility managers, and directly with schools, hospitals, warehouses and villa owners.</p>
-      <a class="link" href="#f0">Tell us about yours</a>
+      <p class="actions"><a class="link" href="work/">See our work</a><a class="link" href="brands/">Brands we supply</a><a class="link" href="#f0">Tell us about yours</a></p>
     </div>
   </section>
 
@@ -143,10 +150,10 @@
           <select name="service"><option>New lift</option><option>Modernise an old lift</option><option>Maintenance</option></select></label>
       </div>
       <div class="row">
-        <label class="field">Your name<input name="name" autocomplete="name" required></label>
-        <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label class="field">Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+        <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required></label>
       </div>
-      <label class="field">Anything else? <small>Optional</small><textarea name="note" rows="2" placeholder="Number of floors, drawings ready, start date"></textarea></label>
+      <label class="field">Anything else? <small>Optional</small><textarea name="note" rows="2" maxlength="2000" placeholder="Number of floors, drawings ready, start date"></textarea></label>
       <p class="error" role="alert" hidden></p>
       <p class="actions"><button class="btn solid" type="submit" value="whatsapp">Send on WhatsApp</button><button class="link" type="submit" value="email">Send by email</button></p>
       <div class="end"><p class="fine" id="contact-line">SHARP HD Elevators &amp; Escalators, Ras Al Khaimah, United Arab Emirates</p><a class="link" href="#roof">Back to the roof</a></div>

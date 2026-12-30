@@ -1,0 +1,107 @@
+{
+ "projects": [
+  {
+   "id": "sample-1",
+   "name": "Shopping mall name",
+   "lift": "Two escalators",
+   "emirate": "Dubai",
+   "year": "",
+   "photo": "images/work/project-1.webp",
+   "focus": [
+    50,
+    60
+   ],
+   "sample": true
+  },
+  {
+   "id": "sample-2",
+   "name": "Office building name",
+   "lift": "Passenger lift",
+   "emirate": "Ras Al Khaimah",
+   "year": "",
+   "photo": "images/work/project-2.webp",
+   "focus": [
+    50,
+    50
+   ],
+   "sample": true
+  },
+  {
+   "id": "sample-3",
+   "name": "Hotel name",
+   "lift": "Modernised passenger lift",
+   "emirate": "Ajman",
+   "year": "",
+   "photo": "images/work/project-3.webp",
+   "focus": [
+    70,
+    80
+   ],
+   "sample": true
+  },
+  {
+   "id": "sample-4",
+   "name": "Residential tower name",
+   "lift": "Panoramic lifts",
+   "emirate": "Abu Dhabi",
+   "year": "",
+   "photo": "images/work/project-4.webp",
+   "focus": [
+    50,
+    40
+   ],
+   "sample": true
+  },
+  {
+   "id": "sample-5",
+   "name": "Transport station name",
+   "lift": "Escalators",
+   "emirate": "Sharjah",
+   "year": "",
+   "photo": "images/work/project-5.webp",
+   "focus": [
+    50,
+    50
+   ],
+   "sample": true
+  }
+ ],
+ "brands": [
+  {
+   "id": "sample-1",
+   "name": "Brand 1",
+   "logo": "../shared/brands/brand-1.svg",
+   "sample": true
+  },
+  {
+   "id": "sample-2",
+   "name": "Brand 2",
+   "logo": "../shared/brands/brand-2.svg",
+   "sample": true
+  },
+  {
+   "id": "sample-3",
+   "name": "Brand 3",
+   "logo": "../shared/brands/brand-3.svg",
+   "sample": true
+  },
+  {
+   "id": "sample-4",
+   "name": "Brand 4",
+   "logo": "../shared/brands/brand-4.svg",
+   "sample": true
+  },
+  {
+   "id": "sample-5",
+   "name": "Brand 5",
+   "logo": "../shared/brands/brand-5.svg",
+   "sample": true
+  },
+  {
+   "id": "sample-6",
+   "name": "Brand 6",
+   "logo": "../shared/brands/brand-6.svg",
+   "sample": true
+  }
+ ]
+}

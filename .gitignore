@@ -3,3 +3,6 @@ __pycache__/
 .render/
 # The older recorded film, 92 MB. Kept on the computer only
 v2/film/
+.portal/
+# Papers for the client. This repo is public, so they stay on the computer
+client-docs/

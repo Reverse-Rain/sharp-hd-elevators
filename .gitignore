@@ -4,5 +4,13 @@ __pycache__/
 # The older recorded film, 92 MB. Kept on the computer only
 v2/film/
 .portal/
+# passwords and keys never belong here
+.env
+.env.*
 # Papers for the client. This repo is public, so they stay on the computer
 client-docs/
+# Cloudflare: tools, the put-together website and the secret for tests
+cloudflare/node_modules/
+cloudflare/dist/
+cloudflare/.wrangler/
+cloudflare/.dev.vars*

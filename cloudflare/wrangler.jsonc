@@ -1,0 +1,14 @@
+// The website and its portal on Cloudflare. See "Online" in the README
+{
+  "name": "website",
+  "account_id": "562b72b45e904c379fc81dc8431d8afc", // the client's account: nothing can go to another one by mistake
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": ["/v2", "/v2/*", "/api/*", "/data/content.json", "/uploads/*"] },
+  // the two numbers belong to the client's account. They are not secret, but they only work there
+  "d1_databases": [{ "binding": "DB", "database_name": "sharp-hd-portal", "database_id": "2febc705-2040-4096-93e2-e466d4a8593e" }],
+  "kv_namespaces": [{ "binding": "PHOTOS", "id": "126c688842db44a08cacd8d0ff3b551e" }]
+}

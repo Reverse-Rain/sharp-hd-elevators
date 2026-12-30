@@ -1,6 +1,5 @@
 // The client's portal: enquiries, projects and brands of the website. Everything it saves goes through the addresses under ../api/
 import { CONTACT } from '../../shared/enquiry.js';
-import { preview, previewApi } from '../js/preview.js'; // on GitHub Pages there is no server: the portal can be tried out there, and keeps everything in the browser
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const make = (tag, more = {}, ...inside) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(more)) { if (k === 'click') e.addEventListener('click', v); else if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v); } e.append(...inside.filter(Boolean)); return e; };
 const root = new URL('../', location.href), file = p => new URL(p, root).href, icon = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p); return s; };
@@ -9,9 +8,8 @@ let content = null, asks = [], mail = { to: '' }, tab = ['projects', 'brands'].f
 /* ---------- talking to the website ---------- */
 class Refused extends Error { constructor(text, code) { super(text); this.code = code; } }
 async function api(path, method = 'GET', body) {
-  if (preview) return previewApi(path, method, body);
   const raw = body instanceof Blob; let r; try { r = await fetch(new URL('api/' + path, root), { method, cache: 'no-store', headers: body && !raw ? { 'Content-Type': 'application/json' } : {}, body: raw || !body ? body : JSON.stringify(body) }); } catch { throw new Refused('The website cannot be reached. Check the connection and try again.', 0); }
-  const d = await r.json().catch(() => null); if (!d) throw new Refused('The portal is not connected yet.', 404); if (!r.ok) throw new Refused(d.error, r.status); return d;
+  const d = await r.json().catch(() => null); if (!d) throw new Refused('The portal does not run at this address.', 404); if (!r.ok) throw new Refused(d.error, r.status); return d;
 }
 let hush = 0; function say(text, bad = false) { const t = $('.toast'); t.textContent = text; t.classList.toggle('bad', bad); t.classList.add('on'); clearTimeout(hush); hush = setTimeout(() => t.classList.remove('on'), bad ? 7000 : 3500); }
 // saves the whole list. If somebody else was faster, the newest list is shown instead
@@ -23,18 +21,21 @@ async function save(change, done) {
 const quick = (change, done) => save(change, done).catch(e => say(e.message, true));
 
 /* ---------- signing in ---------- */
+// online, the password never leaves this browser: only what 600,000 rounds of scrambling make of it is sent
+let online = false; const invited = () => new URLSearchParams(location.hash.slice(1)).get('invite');
+async function stretch(email, password) { const text = t => new TextEncoder().encode(t), key = await crypto.subtle.importKey('raw', text(password), 'PBKDF2', false, ['deriveBits']); return [...new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: text('sharp-hd-portal:' + email), iterations: 600000 }, key, 256))].map(n => n.toString(16).padStart(2, '0')).join(''); }
 async function enter() {
   $$('dialog[open]').forEach(d => d.close()); let s; try { s = await api('session'); } catch (e) { s = { off: e.message }; }
-  if (s.signedIn) { [content, asks, mail] = await Promise.all([api('content'), api('enquiries'), api('mail')]); $('#door').hidden = true; $('.bar').hidden = $('#desk').hidden = false; $('#trial').hidden = !preview; return draw(); }
-  const f = $('#door form'), fresh = !!s.setup; $('.bar').hidden = $('#desk').hidden = true; $('#door').hidden = false; f.dataset.to = fresh ? 'setup' : 'login'; f.password.value = ''; f.password.autocomplete = fresh ? 'new-password' : 'current-password';
-  $('h1', f).textContent = s.off ? 'Not available' : fresh ? 'Create your sign-in' : 'Sign in'; $('.note', f).textContent = s.off || (fresh ? 'Choose the email and password for this portal. Use at least 10 characters for the password.' : 'Read the enquiries, and change the projects and brands on the website.'); $('.btn', f).textContent = fresh ? 'Create sign-in' : 'Sign in'; $$('.field, .btn', f).forEach(x => { x.hidden = !!s.off; }); if (s.preview) return welcome(f); if (!s.off) f.email.focus();
+  online = !!s.stretch; const invite = online && invited(); if (s.signedIn && !invite) { [content, asks, mail] = await Promise.all([api('content'), api('enquiries'), api('mail')]); $('#door').hidden = true; $('.bar').hidden = $('#desk').hidden = false; return draw(); }
+  const f = $('#door form'), fresh = !!s.setup || !!invite; $('.bar').hidden = $('#desk').hidden = true; $('#door').hidden = false; f.dataset.to = fresh ? 'setup' : 'login'; f.password.value = ''; f.password.autocomplete = fresh ? 'new-password' : 'current-password';
+  $('h1', f).textContent = s.off ? 'Not available' : fresh ? 'Create your sign-in' : 'Sign in'; $('.note', f).textContent = s.off || (fresh ? 'Choose the email and password for this portal. Use at least 10 characters for the password.' : 'Read the enquiries, and change the projects and brands on the website.'); $('.btn', f).textContent = fresh ? 'Create sign-in' : 'Sign in'; $$('.field, .btn', f).forEach(x => { x.hidden = !!s.off; }); if (!s.off) f.email.focus();
 }
-const welcome = f => { $('.note', f).textContent = 'This is a test version of your portal. Use the test email and password you received, not a password of your own.'; f.email.autocomplete = f.password.autocomplete = 'off'; f.email.focus(); }; // preview only
-$('#trial button').addEventListener('click', async () => { if (!confirm('Remove your changes and start again with the samples?')) return; await api('reset', 'POST'); await enter(); say('The test version starts again.'); });
-if (preview) $('#list').addEventListener('click', e => { if (e.target.closest('.asks a')) { e.preventDefault(); say('This is a sample enquiry. In your portal, this button contacts the visitor.'); } });
 $('#door form').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, bad = $('.error', f), b = $('.btn', f); bad.hidden = true; b.disabled = true;
-  try { await api(f.dataset.to, 'POST', { email: f.email.value, password: f.password.value }); await enter(); } catch (x) { bad.textContent = x.message; bad.hidden = false; f.password.focus(); } b.disabled = false;
+  try {
+    const email = f.email.value.trim().toLowerCase(), fresh = f.dataset.to === 'setup'; if (online && !f.email.checkValidity() || !email) throw new Refused('Check the email address.'); if (online && fresh && f.password.value.length < 10) throw new Refused('Choose a password with at least 10 characters.');
+    await api(f.dataset.to, 'POST', { email, password: online ? await stretch(email, f.password.value) : f.password.value, ...(online && fresh && { invite: invited() }) }); if (invited()) history.replaceState(null, '', location.pathname); await enter();
+  } catch (x) { bad.textContent = x.message; bad.hidden = false; f.password.focus(); } b.disabled = false;
 });
 $('#out').addEventListener('click', async () => { await api('logout', 'POST').catch(() => {}); content = null; asks = []; mail = { to: '' }; $('#mail form').reset(); count(); $('#list').replaceChildren(); enter(); });
 
@@ -44,7 +45,7 @@ const UP = 'M12 19V5M6 11l6-6 6 6', DOWN = 'M12 5v14M6 13l6 6 6-6';
 function buttons(x, n, all) {
   const k = tab, find = c => c[k].findIndex(q => q.id === x.id), move = by => () => quick(c => { const i = find(c); c[k].splice(i + by, 0, ...c[k].splice(i, 1)); }, 'Order saved.').then(() => $(`[data-id="${x.id}"] [data-move="${by}"]:not(:disabled)`)?.focus());
   return make('div', { class: 'does' }, make('button', { type: 'button', 'data-move': -1, 'aria-label': `Move ${x.name} up`, title: 'Move up', disabled: n === 0, click: move(-1) }, icon(UP)), make('button', { type: 'button', 'data-move': 1, 'aria-label': `Move ${x.name} down`, title: 'Move down', disabled: n === all.length - 1, click: move(1) }, icon(DOWN)),
-    make('button', { type: 'button', 'aria-label': `Edit ${x.name}`, click: () => open(k, x) }, 'Edit'), make('button', { type: 'button', 'aria-label': `${x.hidden ? 'Show' : 'Hide'} ${x.name}`, click: () => quick(c => { c[k][find(c)].hidden = !x.hidden; }, (x.hidden ? 'It is on the website again.' : 'Hidden from the website.') + (preview ? ' Only in this test version.' : '')) }, x.hidden ? 'Show' : 'Hide'),
+    make('button', { type: 'button', 'aria-label': `Edit ${x.name}`, click: () => open(k, x) }, 'Edit'), make('button', { type: 'button', 'aria-label': `${x.hidden ? 'Show' : 'Hide'} ${x.name}`, click: () => quick(c => { c[k][find(c)].hidden = !x.hidden; }, x.hidden ? 'It is on the website again.' : 'Hidden from the website.') }, x.hidden ? 'Show' : 'Hide'),
     make('button', { type: 'button', class: 'delete', 'aria-label': `Delete ${x.name}`, click: async () => { if (await sure(x.name)) quick(c => { c[k].splice(find(c), 1); }, 'Deleted.'); } }, 'Delete'));
 }
 // ---------- enquiries ----------
@@ -52,7 +53,7 @@ const PHONE = p => { const d = p.replace(/\D/g, ''); return /^\s*\+/.test(p) ? d
 const when = t => { const d = new Date(t * 1000), o = { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return new Intl.DateTimeFormat('en-GB', o).format(d); };
 function count() { const n = asks.filter(q => !q.answered).length, b = $('.new'); b.hidden = !n; b.textContent = n; b.setAttribute('aria-label', `${n} new`); document.title = (n ? `(${n}) ` : '') + 'Website portal | SHARP HD'; }
 async function sort(q, change, done) { try { asks = await api('enquiries', 'POST', { id: q.id, ...change }); say(done); } catch (e) { say(e.message, true); if (e.code === 401) return enter(); asks = await api('enquiries').catch(() => asks); } draw(); }
-const ask = q => make('li', { 'data-id': q.id, class: q.answered ? 'off' : undefined }, make('div', { class: 'who-asks' }, make('h2', {}, q.name), make('p', {}, make('a', { href: 'tel:' + q.phone.replace(/[^+\d]/g, '') }, q.phone)), make('p', {}, `${q.product}, ${q.service.toLowerCase()}`), make('p', {}, q.emirate), q.note && make('p', { class: 'says' }, q.note), make('div', { class: 'states' }, !q.answered && make('span', { class: 'sample' }, 'New'), q.sample && make('span', { class: 'state' }, 'Sample'), q.whatsapp && make('span', { class: 'state' }, 'Also sent on WhatsApp'), make('time', { datetime: new Date(q.time * 1000).toISOString() }, when(q.time)))),
+const ask = q => make('li', { 'data-id': q.id, class: q.answered ? 'off' : undefined }, make('div', { class: 'who-asks' }, make('h2', {}, q.name), make('p', {}, make('a', { href: 'tel:' + q.phone.replace(/[^+\d]/g, '') }, q.phone)), make('p', {}, `${q.product}, ${q.service.toLowerCase()}`), make('p', {}, q.emirate), q.note && make('p', { class: 'says' }, q.note), make('div', { class: 'states' }, !q.answered && make('span', { class: 'sample' }, 'New'), q.whatsapp && make('span', { class: 'state' }, 'Also sent on WhatsApp'), make('time', { datetime: new Date(q.time * 1000).toISOString() }, when(q.time)))),
   make('div', { class: 'does' }, make('a', { href: `https://wa.me/${PHONE(q.phone)}?text=${encodeURIComponent(`Hello ${q.name}, this is SHARP HD Elevators. Thank you for your enquiry.`)}`, target: '_blank', rel: 'noopener', 'aria-label': `Reply to ${q.name} on WhatsApp` }, 'Reply on WhatsApp'), make('button', { type: 'button', 'aria-label': `Mark ${q.name} as ${q.answered ? 'new' : 'answered'}`, click: () => sort(q, { answered: !q.answered }, q.answered ? 'Marked as new.' : 'Marked as answered.') }, q.answered ? 'Mark as new' : 'Mark as answered'),
     make('button', { type: 'button', class: 'delete', 'aria-label': `Delete the enquiry from ${q.name}`, click: async () => { if (await sure(`the enquiry from ${q.name}`, 'It cannot be brought back.')) sort(q, { delete: true }, 'Deleted.'); } }, 'Delete')));
 // new ones appear by themselves
@@ -124,7 +125,7 @@ $$('#project, #brand').forEach(d => {
     const b = $('[type=submit]', d); b.disabled = true; b.textContent = 'Saving…';
     try {
       const path = picture ? (await api('photo', 'POST', picture)).path : null, x = project ? { name: f.name.value, lift: f.lift.value, emirate: f.emirate.value, year: year ? +year : '', focus } : { name: f.name.value, colour: !!f.colour.value }; if (path) { x[project ? 'photo' : 'logo'] = path; x.sample = false; }
-      await save(c => { if (item) { const old = c[kind].find(q => q.id === item.id); if (!old) throw new Refused('This entry was deleted in the meantime.', 409); Object.assign(old, x); } else c[kind].push({ id: crypto.randomUUID(), ...x }); }, item?.hidden ? 'Saved. It is still hidden.' : preview ? 'Saved in this test version. Select “View the page” to see it.' : 'Saved. It is on the website now.'); d.close();
+      await save(c => { if (item) { const old = c[kind].find(q => q.id === item.id); if (!old) throw new Refused('This entry was deleted in the meantime.', 409); Object.assign(old, x); } else c[kind].push({ id: crypto.randomUUID(), ...x }); }, item?.hidden ? 'Saved. It is still hidden.' : 'Saved. It is on the website now.'); d.close();
     } catch (x) { if (x.code !== 401) stop(x.message); } b.disabled = false; b.textContent = 'Save';
   });
 });
@@ -136,7 +137,6 @@ function hints(f) { const host = f.host.value.trim(); $('[data-gmail]', f).hidde
 function openMail() {
   const d = $('#mail'), f = $('form', d), p = $('[data-problem]', d); f.reset(); f.to.value = mail.to || CONTACT.email; f.from.value = mail.from || CONTACT.email; f.host.value = mail.host || server(f.from.value); hints(f);
   $('[data-off]', d).textContent = mail.to ? 'Turn off' : 'Cancel'; p.textContent = mail.problem || ''; p.hidden = !mail.problem; $('.error', d).hidden = true;
-  if (preview) { $$('input', f).forEach(i => { i.disabled = true; }); f.password.closest('.field').hidden = $('[type=submit]', f).hidden = true; $('[data-off]', d).textContent = 'Close'; $('.note', f).textContent = 'Get an email for every new enquiry. You can switch this on when the portal is ready for use.'; $('[data-how]', f).textContent = 'The alerts are sent from your own mailbox, so no other service is needed.'; return d.showModal(); }
   d.showModal(); (mail.to ? f.to : f.password).focus();
 }
 {

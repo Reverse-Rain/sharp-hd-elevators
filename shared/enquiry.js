@@ -18,6 +18,7 @@ export function setupForm(form, onSend, inbox) {
     if (!a.open) return; direct = true; first.value = 'portal'; first.textContent = 'Send enquiry'; second.value = 'whatsapp'; second.textContent = 'Send on WhatsApp';
     const trap = document.createElement('input'); trap.name = 'leave_empty'; trap.tabIndex = -1; trap.autocomplete = 'off'; trap.setAttribute('aria-hidden', 'true'); trap.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0'; form.append(trap);
   }).catch(() => {});
+  const tell = (way, d) => document.dispatchEvent(new CustomEvent('enquiry', { detail: { way, product: d.product } })); // for the visitor statistics (v2/js/visits.js)
   const keep = d => fetch(inbox, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
   form.addEventListener('submit', async e => {
     e.preventDefault(); sent.hidden = true;
@@ -32,9 +33,10 @@ export function setupForm(form, onSend, inbox) {
     if (e.submitter?.value === 'portal' || (direct && !e.submitter)) {
       first.disabled = true; first.textContent = 'Sending…'; let r = null; try { r = await keep(d); } catch {} first.disabled = false; first.textContent = 'Send enquiry';
       if (!r?.ok) { const why = r && r.status < 500 && (await r.json().catch(() => null))?.error; error.textContent = why || `Your enquiry could not be sent. Please use WhatsApp or call ${CONTACT.phone}.`; error.hidden = false; return; }
-      sent.textContent = `Thank you, ${d.name.trim()}. We have received your enquiry and will contact you on ${d.phone.trim()}.`; sent.hidden = false; for (const k of ['name', 'phone', 'note']) form.elements[k].value = ''; return onSend?.();
+      sent.textContent = `Thank you, ${d.name.trim()}. We have received your enquiry and will contact you on ${d.phone.trim()}.`; sent.hidden = false; tell('website', d); for (const k of ['name', 'phone', 'note']) form.elements[k].value = ''; return onSend?.();
     }
     if (direct) keep({ ...d, whatsapp: true }).catch(() => {});
+    tell(e.submitter?.value === 'email' ? 'email' : 'whatsapp', d);
     onSend?.();
     if (e.submitter?.value === 'email') location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Quote request: ' + d.product)}&body=${encodeURIComponent(text)}`;
     else window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');

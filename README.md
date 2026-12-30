@@ -20,11 +20,11 @@ Open http://localhost:8123/. Opening the file directly will not work, because br
 ## Before launch
 
 1. Have the client confirm the WhatsApp number, phone and email in `shared/enquiry.js`. They come from their request for quotation.
-2. Remove the `noindex` line from `v2/index.html`, `v2/work/index.html` and `v2/brands/index.html`, or from `v1/index.html`. It keeps the preview out of Google.
+2. Leave the `noindex` lines in the pages: they keep the preview on GitHub Pages out of Google. The online version drops them by itself once it is launched (see "Search engines" below).
 3. Swap the text name for the client's logo.
-4. Have the client check every sentence about their services.
+4. Have the client check every sentence about their services, the common questions in `v2/services/` and the text in `v2/privacy/`.
 5. Replace every sample project and sample logo. `grep -c '"sample": true' v2/data/content.json; grep -c 'class="sample"' v1/index.html` counts what is left. The preview on GitHub Pages may show them, marked "Sample" and hidden from Google. The client's own address may not, until both say 0.
-6. Connect the portal to the client's database (see below), or leave `v2/admin/` out.
+6. Put the website and the portal online in the client's Cloudflare account (see "Online" below).
 
 ## Our work and Brands
 
@@ -37,17 +37,38 @@ Open http://localhost:8123/. Opening the file directly will not work, because br
 
 Where the portal answers, the form in Premium has the buttons "Send enquiry" and "Send on WhatsApp". Both keep the enquiry in the portal. Where it does not answer, as on GitHub Pages, the form opens WhatsApp or the visitor's email app as before. Enquiries hold names and phone numbers: before launch, agree with the client how long they are kept and say so on the website. 
 
-**Email alerts:** in the portal, Enquiries > Email alerts. The website signs in to one of the company's own mailboxes and sends from there, so no other service is involved and there is nothing to pay. It needs the mailbox, its password and the mail server (`mail.sharphdelevators.com` for the client's domain; Gmail works with an app password). A separate mailbox, used only for the website, is the safest choice, because the password is stored: for now in `.portal/mail.json`, readable only by this computer's user. It is never sent back to the browser, and never sent over a connection that is not secure (port 465, or 587 with STARTTLS). The settings are saved only after a test email has worked. At launch the password belongs in an encrypted secret, not as plain text in the database.
+**Email alerts:** in the portal, Enquiries > Email alerts. The website signs in to one of the company's own mailboxes and sends from there, so no other service is involved and there is nothing to pay. It needs the mailbox, its password and the mail server (`mail.sharphdelevators.com` for the client's domain; Gmail works with an app password). A separate mailbox, used only for the website, is the safest choice, because the password is stored: for now in `.portal/mail.json`, readable only by this computer's user. It is never sent back to the browser, and never sent over a connection that is not secure (port 465, or 587 with STARTTLS). The settings are saved only after a test email has worked. Online it is encrypted.
 
 ## The portal
 
-The client reads enquiries, and adds and changes projects and brands, at `/v2/admin/`. For now it works only on this computer, at http://localhost:8123/v2/admin/ while `tools/serve.py` runs. On GitHub Pages the same address shows a **test version** for the client (`v2/js/preview.js`): a test sign-in and sample enquiries. The code is public, so the test sign-in protects nothing: keep nothing private there. What they change there stays in their own browser, and only they see it on Our work and Brands. On any other address it is off. Remove it when the version with the database is ready; the top of the file says how.
+The client reads enquiries, and adds and changes projects and brands, at `/v2/admin/`. Visitors of the online version find it at `/admin/`. On this computer it is at http://localhost:8123/v2/admin/ while `tools/serve.py` runs, with a sign-in and a list of its own. GitHub Pages has no server, so there the page only says that the portal does not run at this address.
 
 - The first visit asks for an email and a password. To start again with a new sign-in, delete `.portal/login.json`. There is no password reset yet.
-- There is no database. `tools/portal.py` keeps everything in files: `.portal/` (full list, last 50 versions, enquiries, sign-in; never in git), `v2/data/content.json` (what visitors see) and `v2/uploads/` (photos and logos).
+- On this computer there is no database. `tools/portal.py` keeps everything in files: `.portal/` (full list, last 50 versions, enquiries, sign-in; never in git), `v2/data/content.json` (what visitors see) and `v2/uploads/` (photos and logos).
 - Photos are made smaller in the browser before they are sent. Logos lose a plain background and are saved as PNG.
 
-**Adding the database later,** in an account that belongs to the client: it has to answer the same addresses as `Portal.answer` in `tools/portal.py`: `session`, `setup`, `login`, `logout`, `content` (read and save), `photo`, `enquiry` (open to every visitor, so keep its checks and its limit), `enquiries` (read, mark, delete) and `mail` (email alerts), all under `/v2/api/`. It must also serve `v2/data/content.json` and `v2/uploads/`. The portal and the pages then stay as they are. Set up the client's sign-in before the address is public, because the first visitor may create it.
+**Online (Cloudflare).** `cloudflare/` holds the same portal with a real database, for an account that belongs to the client. `worker.js` answers the same addresses as `Portal.answer` in `tools/portal.py`, so the pages and the portal are the same files. Everything fits the free plan and needs no bank card: projects, brands, enquiries and sign-ins are in D1, photos and logos in Workers KV.
+
+- Setting it up once, inside `cloudflare/`: `npm install`, `export XDG_CONFIG_HOME=$PWD/.wrangler/login` (keeps the client's account apart from any other Cloudflare account on this computer; needed in every new terminal), `npx wrangler login` (sign in to the **client's** account), `npx wrangler d1 create sharp-hd-portal`, `npx wrangler kv namespace create PHOTOS`, put both numbers in `wrangler.jsonc`, `npx wrangler d1 execute sharp-hd-portal --remote --file schema.sql`, `npm run deploy`, then `openssl rand -hex 32 | npx wrangler secret put PORTAL_KEY`. Do not change that secret later: all sign-ins and the saved mailbox password depend on it.
+- After changes to the website: `npm run deploy`. What the client has put in stays as it is.
+- Sign-ins are made with a private link: `npm run invite -- https://the-address`. It works once, for seven days. Used with an email that already has a sign-in, it sets a new password. Nobody can create a sign-in without such a link.
+- Passwords are scrambled in the browser before they are sent (PBKDF2, 600,000 rounds) and again on the server. The mailbox password for the email alerts is encrypted. Email goes out on port 465 only.
+- Online the website sits at the top address (`/`, `/services/`, `/work/`, `/brands/`, `/about/`, `/admin/`). Old links that start with `/v2/` lead to the new ones.
+- To try it on this computer: put `PORTAL_KEY=` and 64 letters and numbers in `cloudflare/.dev.vars`, run the schema with `--local`, then `npm run dev`.
+
+## Search engines and visitor numbers
+
+`cloudflare/build.mjs` adds what search engines need while it builds the online version: the full address of each page, the picture and text for link previews (`shared/preview.jpg`), business data, the common questions as data, `sitemap.xml` and `robots.txt`. Three settings are in `cloudflare/site.json`:
+
+| Setting | Meaning |
+|---|---|
+| `address` | The address visitors use, without a slash at the end |
+| `launched` | `false` keeps the whole website out of Google. With `true` the build stops as long as projects or brands marked "Sample" are shown |
+| `analytics` | The client's Google Analytics number, `G-` and letters. Empty means that nothing is counted and nothing loads from Google |
+
+Launch: connect the client's domain to the Worker, set `address` to it and `launched` to `true`, `npm run deploy`, then send `/sitemap.xml` in Google Search Console and Bing Webmaster Tools. **Before the domain moves to Cloudflare, copy its email records, and point MX at `mail.` instead of the main name.** Otherwise the company's email stops.
+
+With a number set, `v2/js/visits.js` counts page views, sent enquiries, and taps on phone, WhatsApp and email. It never sends what people type, uses no advertising features, and stays off for browsers that ask not to be tracked. Visitors can switch it off on the privacy page.
 
 ## Where things are
 
@@ -56,10 +77,14 @@ The client reads enquiries, and adds and changes projects and brands, at `/v2/ad
 | `index.html` | The page with both designs, prices and what each includes |
 | `v2/index.html` | All text for Premium |
 | `v2/work/index.html`, `v2/brands/index.html` | The pages "Our work" and "Brands" of Premium |
+| `v2/services/index.html`, `v2/privacy/index.html` | Services with common questions, and the privacy page |
+| `v2/about/index.html` | About us, with the bronze light of the home page (`.gold` in `v2/css/pages.css`). Text, brands, office, dealers and photo come from the client's brochure of August 2025; phone and email stay those of the newer request for quotation |
+| `v2/js/visits.js` | Google Analytics, only in the online version and only with a number in `site.json` |
+| `shared/preview.jpg` | The picture WhatsApp and others show with a link |
 | `v2/js/doors.js` | The lift: doors and floor display for going up and between pages. Going down, the page scrolls (`main.js` decides) |
 | `v2/js/pages.js` | Puts the projects and brands on those two pages |
 | `v2/admin/` | The client's portal |
-| `v2/js/preview.js` | Lets the client try the portal on GitHub Pages, without a server |
+| `cloudflare/` | The online version: website, portal and database on Cloudflare |
 | `v2/js/main.js` | Links scrolling to the scenes, titles, floor buttons, labels |
 | `v2/js/live.js` | Loads the scenes and draws the one or two on screen |
 | `v2/js/stage.js` | Colours, lamps, glow, the floor that slides past, grain |

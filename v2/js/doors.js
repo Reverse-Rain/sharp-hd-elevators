@@ -25,7 +25,7 @@ export async function open(opened = () => {}) {
 export function clear() { ride.classList.remove('on'); running.forEach(a => a.cancel()); running = []; root.classList.remove('arriving'); }
 
 // to another page: the doors close here and open there
-const NAMES = [[/\/work\/$/, 'Our work'], [/\/brands\/$/, 'Brands']]; let leaving = false;
+const NAMES = [[/\/work\/$/, 'Our work'], [/\/brands\/$/, 'Brands'], [/\/services\/$/, 'Services'], [/\/about\/$/, 'About us'], [/\/privacy\/$/, 'Privacy']]; let leaving = false;
 export function pagesByLift(links, here, free = () => true) {
   links.forEach(a => a.addEventListener('click', async e => {
     const to = new URL(a.href); if (to.pathname === location.pathname) { e.preventDefault(); return scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' }); }

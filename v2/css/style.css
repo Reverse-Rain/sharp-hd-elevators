@@ -94,7 +94,7 @@ main { position: relative; z-index: 2; }
 /* the way to the pages of projects and brands: in the header and in the lift. On phones only in the lift */
 .go { display: flex; align-items: center; gap: 30px; } .go a:not(.btn) { display: inline-flex; align-items: center; min-height: 50px; font-weight: 600; text-decoration: underline transparent 1.5px; text-underline-offset: 8px; transition: text-decoration-color .25s; } .go a:not(.btn):is(:hover, [aria-current]) { text-decoration-color: var(--lamp); }
 .panel svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 600px) { .go a:not(.btn) { display: none; } }
+@media (max-width: 780px) { .go a:not(.btn) { display: none; } }
 
 /* ---------- car panel: the page navigation ---------- */
 .panel { position: fixed; right: clamp(14px, 2vw, 32px); top: 50%; translate: 0 -50%; z-index: 19; display: grid; justify-items: end; gap: 14px; }
@@ -109,7 +109,7 @@ main { position: relative; z-index: 2; }
 .panel a[aria-current] { color: var(--lamp); box-shadow: 0 0 0 2.5px var(--lamp), 0 0 22px rgb(255 176 46 / .6); }
 .panel a span { position: absolute; right: calc(100% + 14px); white-space: nowrap; background: #080c0e; color: var(--text); font-size: .875rem; padding: 6px 12px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .panel a:hover span, .panel a:focus-visible span { opacity: 1; }
-.panel li:nth-last-child(2) { margin-top: 10px; } .panel a b { display: grid; place-items: center; }
+.panel li:not(.page) + .page { margin-top: 10px; } .panel a b { display: grid; place-items: center; }
 
 /* ---------- the five stages ---------- */
 .stages { list-style: none; padding: 0; width: 100%; max-width: 440px; }
@@ -151,7 +151,7 @@ legend, .field { font-size: .9375rem; font-weight: 550; }
 .error { color: #ffb9a6 !important; font-weight: 550; }
 .sent { color: var(--lamp) !important; font-weight: 550; overflow-wrap: anywhere; }
 .fine { font-size: .875rem; }
-.end { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; } .end .fine { max-width: 38ch; color: var(--muted); } .end .link { white-space: nowrap; }
+.end { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; } .end .fine { max-width: 38ch; color: var(--muted); } .end .link { white-space: nowrap; } .ends { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 24px; }
 
 /* ---------- phones and narrow windows: film on top, words below ---------- */
 @media (max-aspect-ratio: 1/1) {
@@ -165,7 +165,7 @@ legend, .field { font-size: .9375rem; font-weight: 550; }
   .panel { top: auto; translate: none; bottom: max(16px, env(safe-area-inset-bottom)); left: var(--gutter); right: var(--gutter); gap: 8px; justify-items: stretch; }
   .display { order: 2; pointer-events: auto; cursor: pointer; width: 100%; height: 56px; border-radius: 12px; padding: 0 18px 0 36px; justify-content: flex-start; } .arrow { left: 15px; }
   .display em { display: block; margin-left: auto; font: 500 1rem Archivo, sans-serif; color: var(--text); text-shadow: none; }
-  .panel ol { display: none; } .panel.open ol { display: grid; grid-template-columns: 1fr 1fr; width: 100%; background: #080c0e; border: 1px solid rgb(255 255 255 / .12); border-radius: 12px; padding: 16px; gap: 12px; justify-items: start; } .panel li:nth-last-child(2) { margin-top: 0; }
+  .panel ol { display: none; } .panel.open ol { display: grid; grid-template-columns: 1fr 1fr; width: 100%; background: #080c0e; border: 1px solid rgb(255 255 255 / .12); border-radius: 12px; padding: 16px; gap: 12px; justify-items: start; } .panel li:not(.page) + .page { margin-top: 0; }
   .panel a { display: flex; width: auto; height: 44px; background: none; box-shadow: none !important; gap: 12px; }
   .panel a b { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 25%, #3a4448, #171d20 70%); box-shadow: 0 0 0 1px rgb(255 255 255 / .2); }
   .panel a[aria-current] b { box-shadow: 0 0 0 2.5px var(--lamp), 0 0 18px rgb(255 176 46 / .6); }
@@ -177,10 +177,11 @@ legend, .field { font-size: .9375rem; font-weight: 550; }
 @media (max-width: 480px) { .row { grid-template-columns: 1fr; } .lead { font-size: 1.0625rem; } }
 @media (min-aspect-ratio: 1/1) and (max-height: 780px) { .contact .copy { gap: .7rem; padding-top: 84px; } .stages li { padding-block: 6px; } h2 { font-size: clamp(1.8rem, 2.9vw, 2.9rem); } .panel { top: calc(50% + 26px); gap: 10px; } .panel ol { gap: 5px; } .panel a { width: 35px; height: 35px; } .display { height: 48px; } }
 /* sideways phones and very low windows: the buttons stand in two rows, as in a real lift */
-@media (min-aspect-ratio: 1/1) and (max-height: 620px) { .panel { justify-items: center; } .panel ol { grid-template-columns: 1fr 1fr; width: 86px; gap: 7px; } .panel li:nth-last-child(2) { margin-top: 0; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 620px) { .panel { justify-items: center; } .panel ol { grid-template-columns: 1fr 1fr; width: 86px; gap: 7px; } .panel li:not(.page) + .page { margin-top: 0; } }
 @media (min-aspect-ratio: 1/1) and (max-height: 440px) { .panel .display { display: none; } .steps .copy { padding-top: 74px; gap: .4rem; justify-content: flex-start; } .steps h2 { font-size: 1.3rem; } .stages li { padding-block: 3px; } .stages h3 { font-size: 1rem; } .stages p { font-size: .875rem; } }
 /* short laptop screens: the whole form fits under the logo */
 @media (min-aspect-ratio: 1/1) and (max-height: 700px) { .contact .copy { gap: .5rem; padding: 74px 0 16px; width: min(46vw, 620px); } .contact h2 { font-size: 1.5rem; } .contact legend, .contact .field { font-size: .875rem; } .emirates > div { gap: 6px; margin-top: 5px; } .emirates span { min-height: 34px; padding: 0 12px; font-size: .9375rem; } .field input, .field select, .field textarea { min-height: 42px; margin-top: 4px; padding: 8px 12px; } .field textarea { height: 42px; } }
 /* where the form is taller than the screen it passes behind a dark header, not through the logo */
 @media (max-aspect-ratio: 1/1), (max-height: 570px) { .top::before { transition: background-color .4s; } body:has(.contact.here) .top::before { inset: 0; background: rgb(4 7 10); } }
+@media (min-aspect-ratio: 1/1) and (max-height: 570px) { .contact .copy { padding-top: 108px; } }
 @media (prefers-reduced-motion: reduce) { *, .js .w i { transition-duration: .01ms !important; transition-delay: 0s !important; } }

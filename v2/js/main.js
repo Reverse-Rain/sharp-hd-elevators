@@ -89,7 +89,7 @@ async function comeIn() {
   try { await travel(up); while (!root.classList.contains('ready') && performance.now() < late) await travel(up.slice(-1)); land(); await arrive(k); } finally { letOut(); clear(); riding = false; }
 }
 // Our work and Brands are pages of their own
-pagesByLift($$('a[href="work/"], a[href="brands/"]'), () => FLOOR[position(scrollY).i] || '1', () => { if (riding) return false; close(); glide++; return riding = true; });
+pagesByLift($$('a[href="services/"], a[href="work/"], a[href="brands/"], a[href="about/"], a[href="privacy/"]'), () => FLOOR[position(scrollY).i] || '1', () => { if (riding) return false; close(); glide++; return riding = true; });
 addEventListener('pageshow', e => { if (e.persisted) riding = false; });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'), k = a ? sections.findIndex(s => s.id === a.hash.slice(1)) : -1; if (k < 0) return;

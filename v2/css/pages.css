@@ -17,7 +17,7 @@
 .opening::after { content: ''; position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, rgb(4 7 10 / .72) 60%, var(--night)); pointer-events: none; }
 .title, .caption { position: absolute; z-index: 1; bottom: calc(clamp(40px, 7.5vh, 76px) + var(--bar)); pointer-events: none; }
 .title { left: var(--gutter); width: min(52vw, 860px); }
-.title h1 { font-size: clamp(3.4rem, 8.2vw, 9.5rem); line-height: .98; margin-left: -.045em; overflow: hidden; padding: .04em .05em .12em 0; } .title h1 span { display: block; }
+.title h1 { font-size: clamp(3.4rem, 8.2vw, 9.5rem); line-height: .98; margin-left: -.045em; overflow: hidden; padding: .04em .05em .24em 0; margin-bottom: -.12em; } .title h1 span { display: block; }
 .title .lead { margin-top: 14px; max-width: 36ch; color: var(--muted); }
 .caption { right: var(--edge); text-align: right; } .caption .sample { margin-bottom: 12px; }
 
@@ -29,7 +29,6 @@
 
 .next { display: grid; justify-items: start; gap: 1.2rem; padding: clamp(96px, 12vw, 190px) var(--edge) clamp(80px, 9vw, 140px) var(--gutter); } .next p { max-width: 46ch; color: var(--muted); } .next .actions { margin-top: .5rem; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 26px var(--edge) calc(max(26px, env(safe-area-inset-bottom)) + var(--bar)) var(--gutter); border-top: 1px solid rgb(243 239 232 / .14); font-size: .9375rem; color: var(--muted); }
-.tried { width: 100%; color: var(--text); }
 #contact-line { display: flex; flex-wrap: wrap; gap: 4px 24px; } #contact-line a { padding: 4px 0; }
 
 /* brands: the logos themselves, large, in one colour whatever their own colours are. Logo files need a see-through background */
@@ -66,3 +65,24 @@
   .makes { padding-top: 118px; } .makes .title h1 { font-size: 12.4vw; } .logos { grid-template-columns: 1fr 1fr; } .logos li { height: 40vw; padding: 34px 16px 14px; } .logos .sample { left: 10px; top: 10px; }
   .bar { align-items: flex-end; } .bar .about p { display: block; } .bar .about p + p::before { content: none; } .keys button { width: 44px; height: 44px; }
 }
+
+/* services: what we do, what we supply, common questions */
+.deeds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 72px); margin-top: clamp(36px, 6vh, 72px); } .deeds section { display: grid; align-content: start; justify-items: start; gap: 12px; padding-top: 22px; border-top: 1px solid rgb(243 239 232 / .24); } .deeds h2, .kinds h2, .asked h2, .words h2 { font-size: clamp(1.5rem, 2.1vw, 2.1rem); font-stretch: 114%; line-height: 1.2; } .deeds p { color: var(--muted); }
+.kinds, .asked { padding: clamp(72px, 9vw, 140px) var(--edge) 0 var(--gutter); } .kinds dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 72px); margin-top: 26px; } .kinds dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 20px; padding: 16px 0; border-top: 1px solid rgb(243 239 232 / .14); } .kinds dt { font-weight: 600; } .kinds dd { margin: 0; color: var(--muted); }
+.asked h2 { margin-bottom: 26px; } .asked details { border-top: 1px solid rgb(243 239 232 / .14); } .asked details:last-child { border-bottom: 1px solid rgb(243 239 232 / .14); } .asked summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 12px 0; font-weight: 600; cursor: pointer; list-style: none; } .asked summary::-webkit-details-marker { display: none; }
+.asked summary::after { content: ''; flex: none; width: 10px; height: 10px; margin-right: 6px; border: solid var(--lamp); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -3px; transition: rotate .25s, translate .25s; } .asked [open] summary::after { rotate: 225deg; translate: 0 3px; } .asked details p { max-width: 68ch; padding: 0 0 24px; color: var(--muted); }
+.words { min-height: 78vh; padding-bottom: clamp(72px, 9vw, 140px); } .words h2 { margin: 40px 0 12px; } .words p { max-width: 64ch; color: var(--muted); } .words p + p { margin-top: 12px; } .words button { cursor: pointer; margin-top: 8px; }
+@media (max-width: 860px) { .deeds, .kinds dl { grid-template-columns: minmax(0, 1fr); } }
+
+/* about us: the opening has a photo but no project, then a statement, vision and mission, brands, office and dealers */
+.still .photo { cursor: default; } .still .photo img { object-position: 60% 42%; } .story { padding: clamp(56px, 8vw, 128px) var(--edge) 0 var(--gutter); scroll-margin-top: 40px; } .story > p { max-width: 64ch; color: var(--muted); } .story .say { max-width: 27ch; margin-bottom: 28px; color: var(--text); font-size: clamp(1.7rem, 3.3vw, 3.4rem); font-stretch: 114%; font-weight: 600; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance; }
+.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(56px, 7vw, 104px); } .deeds h3 { font-size: clamp(1.2rem, 1.5vw, 1.5rem); font-stretch: 112%; line-height: 1.25; } .kinds .deeds { margin-top: 26px; }
+.names { list-style: none; padding: 0; margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 72px); } .names li { padding: 20px 0; border-top: 1px solid rgb(243 239 232 / .14); font-size: clamp(1.15rem, 1.7vw, 1.75rem); font-stretch: 114%; font-weight: 600; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .names { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; } .names li { padding: 15px 0; } }
+@media (max-width: 760px) { .still .title { bottom: calc(40px + var(--bar)); } }
+/* this page has the light of the home page: black, with bronze light on a ribbed wall. The light stays where it is while the page moves over it, and the photo fades out into it */
+.gold { background: none; } html:has(.gold) { background: #04070a; }
+.gold::before { content: ''; position: fixed; inset: 0; height: 100lvh; z-index: -1; background: repeating-linear-gradient(90deg, rgb(4 6 8 / .8) 0, rgb(4 6 8 / .12) 8px 12px, rgb(4 6 8 / .8) 20px), radial-gradient(46% 96% at 104% 46%, rgb(176 112 52 / .8), rgb(120 74 34 / .3) 40%, transparent 78%), radial-gradient(44% 60% at -6% 104%, rgb(150 94 42 / .44), transparent 76%), #04070a; }
+.gold .opening::after { content: none; } .gold .opening .photo { -webkit-mask: linear-gradient(90deg, transparent, #000 42%), linear-gradient(#000 56%, transparent 99%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 42%) intersect, linear-gradient(#000 56%, transparent 99%); }
+.gold :is(.deeds section, .kinds dl div, .names li) { border-top-color: rgb(214 158 92 / .5); } .gold .foot { border-top-color: rgb(214 158 92 / .4); }
+@media (max-width: 760px) { .gold .opening .photo { -webkit-mask: linear-gradient(#000 52%, transparent 96%); mask: linear-gradient(#000 52%, transparent 96%); } .gold::before { background: repeating-linear-gradient(90deg, rgb(4 6 8 / .8) 0, rgb(4 6 8 / .12) 6px 9px, rgb(4 6 8 / .8) 15px), radial-gradient(120% 60% at 110% 34%, rgb(160 102 48 / .6), transparent 80%), radial-gradient(110% 46% at -10% 104%, rgb(150 94 42 / .5), transparent 78%), #04070a; } }

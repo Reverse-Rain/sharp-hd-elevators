@@ -21,7 +21,7 @@ Open http://localhost:8123/. Opening the file directly will not work, because br
 
 1. Have the client confirm the WhatsApp number, phone and email in `shared/enquiry.js`. They come from their request for quotation.
 2. Leave the `noindex` lines in the pages: they keep the preview on GitHub Pages out of Google. The online version drops them by itself once it is launched (see "Search engines" below).
-3. Swap the text name for the client's logo.
+3. Have the client confirm the logo. `shared/logo.svg` (light second line, for the dark pages) and `shared/logo-original.svg` (original colours) come from their brochure of August 2025. The link preview picture and the tab icon do not show it yet.
 4. Have the client check every sentence about their services, the common questions in `v2/services/` and the text in `v2/privacy/`.
 5. Replace every sample project and sample logo. `grep -c '"sample": true' v2/data/content.json; grep -c 'class="sample"' v1/index.html` counts what is left. The preview on GitHub Pages may show them, marked "Sample" and hidden from Google. The client's own address may not, until both say 0.
 6. Put the website and the portal online in the client's Cloudflare account (see "Online" below).

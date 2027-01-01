@@ -50,18 +50,18 @@ let shown = -1;
 function paint({ i, travel, hold }, dir) {
   const at = travel > .3 ? i + 1 : i; panel.dataset.dir = Math.abs(dir) > .2 ? (dir > 0 ? 'down' : 'up') : '';
   if (i === 1) { const s = Math.min(4, Math.floor(hold * 5)); stages.forEach((li, k) => li.classList.toggle('on', k === s)); }
-  if (i === 7) { const s = Math.min(6, Math.floor(hold * 7)); places.forEach((li, k) => { li.classList.toggle('on', k === s); li.classList.toggle('past', k < s); }); }
+  if (i === 7) { const s = Math.min(places.length - 1, Math.floor(hold * places.length)); places.forEach((li, k) => { li.classList.toggle('on', k === s); li.classList.toggle('past', k < s); }); }
   if (at === shown) return; shown = at;
   sections.forEach((s, k) => { s.classList.toggle('here', k === at); s.classList.toggle('past', k < at); });
   if (root.dataset.film !== 'loading') now.textContent = FLOOR[at] || '↓';
-  links.forEach(a => { const on = +a.dataset.stop === (at === 7 ? 8 : at); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on) $('#floor-name').textContent = at === 7 ? 'All seven Emirates' : $('span', a).textContent; });
+  links.forEach(a => { const on = +a.dataset.stop === (at === 7 ? 8 : at); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on) $('#floor-name').textContent = at === 7 ? 'Who we work with' : $('span', a).textContent; });
 }
 const close = setupPanel();
 // The way down: a calm start, one steady speed, a soft stop, so every scene on the way can be seen. most: the longest it may take, in seconds. Scrolling by hand takes over at once
 let glide = 0; const letGo = () => { glide++; }; ['wheel', 'touchstart', 'pointerdown'].forEach(k => addEventListener(k, letGo, { passive: true })); addEventListener('keydown', e => { if (/^(Arrow|Page|Home|End|Tab| )/.test(e.key)) letGo(); });
-function go(to, most = 10) {
+function go(to, most = 3.4) {
   to = clamp(to, 0, document.documentElement.scrollHeight - innerHeight); if (calm) return scrollTo(0, to);
-  const id = ++glide, from = scrollY, T = clamp(1.7 + Math.abs(to - from) / innerHeight * .42, 1.2, most) * 1000, A = .22, B = .3, top = 1 / (1 - (A + B) / 2), t0 = performance.now(); // A, B: the share of the time spent speeding up and slowing down
+  const id = ++glide, from = scrollY, T = clamp(.8 + Math.abs(to - from) / innerHeight * .26, .7, most) * 1000, A = .22, B = .3, top = 1 / (1 - (A + B) / 2), t0 = performance.now(); // A, B: the share of the time spent speeding up and slowing down
   const way = u => u < A ? top * u * u / (2 * A) : u < 1 - B ? top * (u - A / 2) : 1 - top * (1 - u) ** 2 / (2 * B);
   const step = t => { if (id !== glide) return; const u = clamp((t - t0) / T); scrollTo({ top: from + (to - from) * way(u), behavior: 'instant' }); if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
 }
@@ -74,7 +74,7 @@ const hold = e => { if (e.type !== 'keydown' || /^(Arrow|Page|Home|End| )/.test(
 let still = 0; const pin = () => { if (Math.abs(scrollY - still) > 1.5) scrollTo({ top: still, behavior: 'instant' }); };
 function stand(k) { root.style.overflow = 'hidden'; if (k) root.classList.add('riding'); measure(); still = place(k, true); scrollTo({ top: still, behavior: 'instant' }); land(); addEventListener('scroll', pin); }
 const letIn = () => HOLD.forEach(t => addEventListener(t, hold, { passive: false })), letOut = () => { HOLD.forEach(t => removeEventListener(t, hold)); removeEventListener('scroll', pin); root.style.overflow = ''; root.classList.remove('riding'); };
-async function arrive(k) { removeEventListener('scroll', pin); root.style.overflow = ''; root.classList.remove('riding'); if (k > 1 && k < 8) go(place(k), 2); await open(letOut); }
+async function arrive(k) { removeEventListener('scroll', pin); root.style.overflow = ''; root.classList.remove('riding'); if (k > 1 && k < 8) go(place(k), .9); await open(letOut); }
 async function liftUp(from, k) {
   if (riding) return; riding = true; glide++; const floors = ORDER.slice(level(k), level(from) + 1).reverse(); letIn();
   try {
@@ -89,14 +89,14 @@ async function comeIn() {
   try { await travel(up); while (!root.classList.contains('ready') && performance.now() < late) await travel(up.slice(-1)); land(); await arrive(k); } finally { letOut(); clear(); riding = false; }
 }
 // Our work and Brands are pages of their own
-pagesByLift($$('a[href="services/"], a[href="work/"], a[href="brands/"], a[href="about/"], a[href="privacy/"]'), () => FLOOR[position(scrollY).i] || '1', () => { if (riding) return false; close(); glide++; return riding = true; });
+pagesByLift($$('a[href^="services/"], a[href="work/"], a[href="brands/"], a[href="about/"], a[href="contact/"], a[href="privacy/"]'), () => FLOOR[position(scrollY).i] || '1', () => { if (riding) return false; close(); glide++; return riding = true; });
 addEventListener('pageshow', e => { if (e.persisted) riding = false; });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'), k = a ? sections.findIndex(s => s.id === a.hash.slice(1)) : -1; if (k < 0) return;
   e.preventDefault(); close(); if (riding) return; measure(); history.replaceState(null, '', a.hash);
   // where is the visitor now? Between two floors it is the one the display shows. A higher floor: by lift. A lower one, or the same: the page scrolls there
   const { i, travel: between } = position(scrollY), here = between > .3 ? i + 1 : i;
-  if (k < here && !calm) liftUp(here, k); else go(place(k), a.closest('.panel') ? 10 : 5.5);
+  if (k < here && !calm) liftUp(here, k); else go(place(k), a.closest('.panel') ? 5.5 : 3.4);
   // when the link was used by keyboard, the next Tab goes on from the top, or in the form
   if (k === 0 && !e.detail) $('.mark').focus({ preventScroll: true }); if (k === 8) $('#f0 input:checked').focus({ preventScroll: true });
 });
@@ -128,7 +128,7 @@ if (!film) {
     const order = [...new Set([...REEL.slice(here), ...REEL])]; for (const s of order) await film.load(s, { lanes: 6 }); root.dataset.film = 'complete';
   }
   const size = () => { const w = root.clientWidth, h = $('#film').clientHeight; if (film.resize(w, h, ratio)) reel(); measure(); };
-  const PULL = 9; let start = 0, y = scrollY, last = performance.now(), dir = 0, closeUp = 0, vel = 0, slow = 0, seen = 0, poor = 0, lastW = 0, lastH = 0; const leads = new Map(), look = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
+  const PULL = 16; let start = 0, y = scrollY, last = performance.now(), dir = 0, closeUp = 0, vel = 0, slow = 0, seen = 0, poor = 0, lastW = 0, lastH = 0; const leads = new Map(), look = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
   // on phones the address bar comes and goes: that small change of height is not a new size
   const SLACK = matchMedia('(pointer: coarse)').matches ? 140 : 0;
   size(); lastW = innerWidth; lastH = innerHeight; addEventListener('resize', () => { if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > SLACK) { lastW = innerWidth; lastH = innerHeight; size(); } });
@@ -143,7 +143,7 @@ if (!film) {
     poor = ms > 20.5 ? poor + 1 : 0; if (poor >= 3 && soft < SOFT.length - 1) { poor = 0; trial = { ms, soft }; film.soften(SOFT[++soft]); }
   };
 
-  land = () => { y = scrollY; vel = 0; dir = 0; if (start) start = performance.now() + 700; }; // the opening of the first scene plays again when the doors open
+  land = () => { y = scrollY; vel = 0; dir = 0; if (start) start = performance.now() + 400; }; // the opening of the first scene plays again when the doors open
 
   const frame = t => {
     const raw = t - last, dt = Math.min(.05, raw / 1000); last = t; 
@@ -161,7 +161,7 @@ if (!film) {
     };
     const at = (k, hold, into, out) => {
       const n = SHOTS[REEL[k]] - 1, u = calm ? 0 : playhead(k, hold, into, out);
-      if (k === 0) { const intro = start ? ease(clamp((t - start - 350) / 2900)) * OPEN : 0; return { shot: 'doors', frame: calm ? OPEN : intro < OPEN ? lerp(intro, n, ease(clamp(u * 1.9 - .55))) : settle('doors', lerp(OPEN, n, ease(clamp(u * 1.9 - .55))), n) }; }
+      if (k === 0) { const intro = start ? ease(clamp((t - start - 150) / 1900)) * OPEN : 0; return { shot: 'doors', frame: calm ? OPEN : intro < OPEN ? lerp(intro, n, ease(clamp(u * 1.9 - .55))) : settle('doors', lerp(OPEN, n, ease(clamp(u * 1.9 - .55))), n) }; }
       if (k === 8) { closeUp += ((farewell ? 0 : into) - closeUp) * (1 - Math.exp(-2.2 * dt)); return { shot: 'ground', frame: OPEN * (1 - ease(clamp(closeUp))) }; }
       return { shot: REEL[k], frame: calm ? (film.live ? n * .5 : Math.round(n / 2)) : settle(REEL[k], u * n, n) };
     };

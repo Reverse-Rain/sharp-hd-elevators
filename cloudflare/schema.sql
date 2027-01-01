@@ -1,6 +1,6 @@
 -- The portal's database (Cloudflare D1). Safe to run again: it only adds what is missing.
 
--- the projects and brands, one row for every save. The highest number is what counts
+-- the services, projects, clients and brands, one row for every save. The highest number is what counts
 CREATE TABLE IF NOT EXISTS content (rev INTEGER PRIMARY KEY, data TEXT NOT NULL, at INTEGER NOT NULL);
 
 CREATE TABLE IF NOT EXISTS enquiries (

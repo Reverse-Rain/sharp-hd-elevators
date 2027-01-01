@@ -1,107 +1,640 @@
 {
- "projects": [
+ "services": [
   {
-   "id": "sample-1",
-   "name": "Shopping mall name",
-   "lift": "Two escalators",
-   "emirate": "Dubai",
-   "year": "",
-   "photo": "images/work/project-1.webp",
-   "focus": [
-    50,
-    60
-   ],
-   "sample": true
+   "id": "design-and-installation",
+   "slug": "design-and-installation",
+   "kind": "work",
+   "name": "Design and installation",
+   "text": "We design each lift for its building and install it, from the first drawing to the finished lift. For villas, towers, malls and industry."
   },
   {
-   "id": "sample-2",
-   "name": "Office building name",
-   "lift": "Passenger lift",
-   "emirate": "Ras Al Khaimah",
-   "year": "",
-   "photo": "images/work/project-2.webp",
+   "id": "annual-maintenance",
+   "slug": "annual-maintenance",
+   "kind": "work",
+   "name": "Annual maintenance (AMC)",
+   "text": "Annual contracts for all types and brands of lifts and escalators, so that they stay in good condition all year round."
+  },
+  {
+   "id": "preventive-maintenance",
+   "slug": "preventive-maintenance",
+   "kind": "work",
+   "name": "Preventive maintenance",
+   "text": "A planned programme of inspections and checks. It keeps lifts and escalators running smoothly and helps to avoid breakdowns."
+  },
+  {
+   "id": "modernisation",
+   "slug": "modernisation",
+   "kind": "work",
+   "name": "Modernisation",
+   "text": "New controllers, updated systems and better safety for an older lift, at an affordable cost and with little disruption in the building."
+  },
+  {
+   "id": "breakdown-repair",
+   "slug": "breakdown-repair",
+   "kind": "work",
+   "name": "Breakdown repair",
+   "text": "When a lift or escalator stops, our technicians find the fault, repair it and get it running again. Day and night."
+  },
+  {
+   "id": "emergency-support",
+   "slug": "emergency-support",
+   "kind": "work",
+   "name": "24-hour emergency support",
+   "text": "Immediate response to breakdowns and trapped passengers at any time, and fast delivery of spare parts."
+  },
+  {
+   "id": "passenger-lifts",
+   "slug": "passenger-lifts",
+   "kind": "lift",
+   "name": "Passenger lifts",
+   "text": "For offices, hotels and apartment towers, with or without a machine room.",
+   "intro": "Our passenger lifts are made for smooth, quiet and safe use every day. VVVF speed control changes the speed gradually, without sudden starts or stops, and brings the cabin level with each floor.\n\nWith a machine room (MR): a proven traction machine stands above the shaft. This suits projects that need durability, smooth operation and low maintenance over many years.\n\nWithout a machine room (MRL): a compact gearless machine fits inside the shaft. This saves space, lowers construction costs and gives more freedom in the design of the building.",
+   "points": [
+    [
+     "Precise levelling",
+     "High-speed sensors bring the cabin within 3 mm of the floor level."
+    ],
+    [
+     "Quiet doors",
+     "A toothed belt moves the doors smoothly and quietly, with few faults."
+    ],
+    [
+     "Reliable control",
+     "A 32-bit microprocessor controls the lift in real time, with a low fault rate."
+    ],
+    [
+     "Fewer cables",
+     "CAN bus communication connects the controls with less wiring."
+    ],
+    [
+     "Durable machine",
+     "A compact traction machine with proven, long-lasting performance."
+    ],
+    [
+     "No lubrication oil",
+     "The gearless machine of an MRL lift needs no oil. This lowers maintenance costs."
+    ]
+   ],
+   "specs": [
+    [
+     "Ceiling",
+     "Stainless steel with soft LED or acrylic lighting"
+    ],
+    [
+     "Ventilation",
+     "Quiet axial fan"
+    ],
+    [
+     "Cabin walls",
+     "Stainless steel with a hairline or mirror finish, or decorative panels"
+    ],
+    [
+     "Floor",
+     "Anti-slip PVC, granite or another finish of your choice"
+    ],
+    [
+     "Control panels",
+     "Backlit buttons with Braille"
+    ],
+    [
+     "Drive",
+     "VVVF, with or without a machine room"
+    ]
+   ],
+   "photo": "images/services/passenger.webp",
    "focus": [
     50,
     50
-   ],
-   "sample": true
+   ]
   },
   {
-   "id": "sample-3",
-   "name": "Hotel name",
-   "lift": "Modernised passenger lift",
-   "emirate": "Ajman",
-   "year": "",
-   "photo": "images/work/project-3.webp",
-   "focus": [
-    70,
-    80
+   "id": "panoramic-lifts",
+   "slug": "panoramic-lifts",
+   "kind": "lift",
+   "name": "Panoramic lifts",
+   "text": "Glass lifts for hotels, malls, office towers and restaurants.",
+   "intro": "A panoramic lift gives passengers an open view during the ride and makes the building itself more attractive. Glass panels, elegant finishes and a spacious cabin create a bright and open feeling.\n\nVVVF speed control keeps the ride quiet and stable and stops the cabin precisely at each floor.",
+   "points": [
+    [
+     "Bright and spacious",
+     "Glass panels and slim finishes make the cabin feel open."
+    ],
+    [
+     "Precise control",
+     "VVVF control for smooth, quiet and exact operation."
+    ],
+    [
+     "Lower energy use",
+     "Smart AC drive systems save up to 30% energy."
+    ],
+    [
+     "Elegant materials",
+     "High-quality materials and colours to match the building."
+    ],
+    [
+     "Comfortable ride",
+     "The speed is adjusted for the most comfortable ride."
+    ],
+    [
+     "Reliable safety",
+     "Advanced controls and emergency features."
+    ]
    ],
-   "sample": true
-  },
-  {
-   "id": "sample-4",
-   "name": "Residential tower name",
-   "lift": "Panoramic lifts",
-   "emirate": "Abu Dhabi",
-   "year": "",
-   "photo": "images/work/project-4.webp",
-   "focus": [
-    50,
-    40
-   ],
-   "sample": true
-  },
-  {
-   "id": "sample-5",
-   "name": "Transport station name",
-   "lift": "Escalators",
-   "emirate": "Sharjah",
-   "year": "",
-   "photo": "images/work/project-5.webp",
+   "photo": "images/services/panoramic.webp",
    "focus": [
     50,
     50
+   ]
+  },
+  {
+   "id": "home-lifts",
+   "slug": "home-lifts",
+   "kind": "lift",
+   "name": "Home lifts",
+   "text": "Quiet, compact lifts for villas, duplexes and apartments, finished to suit your home.",
+   "intro": "A home lift makes every floor easy to reach for the whole family, including children and older people. It can be planned into a new villa or added to an existing home.\n\nVVVF speed control gives gentle starts, a stable ride and precise levelling, with little noise and vibration. If space is limited, our team will advise you on the right design.",
+   "points": [
+    [
+     "Compact design",
+     "Modern designs that take up little space and suit your interior."
+    ],
+    [
+     "Smooth and quiet",
+     "A quiet, comfortable ride for everyday use."
+    ],
+    [
+     "Safety",
+     "Emergency stop, child lock and backup power are built in."
+    ],
+    [
+     "Low energy use",
+     "Low power consumption keeps running costs down."
+    ],
+    [
+     "Little building work",
+     "Versions without a pit or a machine room are available."
+    ],
+    [
+     "Your own finish",
+     "Choose the finishes, the lighting and the controls."
+    ]
    ],
-   "sample": true
+   "specs": [
+    [
+     "Ceiling",
+     "Hairline stainless steel with soft LED lighting"
+    ],
+    [
+     "Ventilation",
+     "Silent axial fan"
+    ],
+    [
+     "Cabin walls",
+     "Stainless steel, or panels that match your interior"
+    ],
+    [
+     "Floor",
+     "Anti-slip PVC that is easy to clean, or a premium finish"
+    ],
+    [
+     "Control panels",
+     "Simple to use, with a modern design"
+    ],
+    [
+     "Drive",
+     "VVVF speed control"
+    ]
+   ],
+   "photo": "images/services/home.webp",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "hospital-lifts",
+   "slug": "hospital-lifts",
+   "kind": "lift",
+   "name": "Hospital lifts",
+   "text": "Smooth, quiet lifts with room for a bed, medical staff and equipment.",
+   "intro": "Our hospital lifts carry patients, medical staff and equipment safely and quietly. The cabin stops exactly level with the floor, so stretchers, wheelchairs and trolleys roll in and out easily.\n\nVVVF speed control avoids sudden starts and stops and keeps motor noise low. This matters in hospitals and other sensitive surroundings.",
+   "points": [
+    [
+     "Exact levelling",
+     "Smooth starts and stops, and a cabin that is level with the floor."
+    ],
+    [
+     "Low noise",
+     "A quiet motor and traction system keep the building calm."
+    ],
+    [
+     "Stable ride",
+     "Soft acceleration and steady movement for patients."
+    ],
+    [
+     "Easy access",
+     "A flat floor for stretchers, wheelchairs and trolleys."
+    ],
+    [
+     "Ready for emergencies",
+     "Fast and reliable operation in urgent medical situations."
+    ]
+   ],
+   "specs": [
+    [
+     "Ceiling",
+     "Hairline stainless steel with acrylic lighting"
+    ],
+    [
+     "Ventilation",
+     "Axial fan for constant fresh air"
+    ],
+    [
+     "Cabin walls",
+     "Hairline stainless steel, hygienic and easy to clean"
+    ],
+    [
+     "Floor",
+     "Durable PVC, easy to clean and maintain"
+    ],
+    [
+     "Control panels",
+     "High quality and easy to use"
+    ],
+    [
+     "Drive",
+     "VVVF speed control with low noise"
+    ],
+    [
+     "Cabin size",
+     "Made to fit the shaft and the load"
+    ]
+   ],
+   "photo": "images/services/hospital.webp",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "goods-lifts",
+   "slug": "goods-lifts",
+   "kind": "lift",
+   "name": "Goods lifts",
+   "text": "Strong lifts with a spacious cabin for factories, warehouses, shops and malls.",
+   "intro": "Our goods and service lifts are built for heavy work. Microcomputer control makes them reliable and reduces breakdowns, and the compact design makes installation and maintenance easier.\n\nThe speed changes gradually and the cabin stops level with the floor, so trolleys and goods roll in and out without effort.",
+   "points": [
+    [
+     "Smart control",
+     "Advanced control for smooth and efficient operation."
+    ],
+    [
+     "High load capacity",
+     "Built to carry heavy goods."
+    ],
+    [
+     "Compact design",
+     "Saves space and makes maintenance simpler."
+    ],
+    [
+     "Safe transport",
+     "Goods travel smoothly, quietly and securely."
+    ],
+    [
+     "Cabin to your needs",
+     "Choose the colour and the interior of the cabin."
+    ],
+    [
+     "Many uses",
+     "For factories, malls, hotels and warehouses."
+    ]
+   ],
+   "specs": [
+    [
+     "Ceiling",
+     "Strong stainless steel with LED lighting"
+    ],
+    [
+     "Ventilation",
+     "Heavy-duty axial fan"
+    ],
+    [
+     "Cabin walls",
+     "Reinforced hairline stainless steel"
+    ],
+    [
+     "Floor",
+     "Anti-slip checkered steel or heavy-duty PVC"
+    ],
+    [
+     "Control panels",
+     "Easy to use, with durable buttons"
+    ],
+    [
+     "Drive",
+     "High-capacity VVVF drive"
+    ]
+   ],
+   "photo": "images/services/goods.webp",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "hydraulic-lifts",
+   "slug": "hydraulic-lifts",
+   "kind": "lift",
+   "name": "Hydraulic lifts",
+   "text": "For low buildings with 2 to 8 floors and for heavy loads.",
+   "intro": "A hydraulic lift is moved by a piston. An electric pump presses oil into the cylinder and the cabin rises. When the oil flows back, the cabin comes down gently. The machine room is on the lowest level, next to the shaft.\n\nHydraulic lifts travel at up to 200 feet per minute, about 1 metre per second. Exact control of the oil flow gives a smooth ride and brings the cabin level with each floor.",
+   "points": [
+    [
+     "Conventional",
+     "Piston and sheave below the pit. Travel of up to 60 ft (18 m)."
+    ],
+    [
+     "Telescopic",
+     "For shallow pits and limited space."
+    ],
+    [
+     "Without a borehole",
+     "No drilling below the lift. Suits restricted sites."
+    ],
+    [
+     "Telescopic pistons",
+     "Up to 50 ft (15 m) of travel without a borehole."
+    ],
+    [
+     "Single pistons",
+     "About 20 ft (6 m) of travel."
+    ],
+    [
+     "Roped hydraulic",
+     "Ropes and pistons together. Up to 60 ft (18 m) with a shallower pit."
+    ]
+   ],
+   "specs": [
+    [
+     "Ceiling",
+     "Hairline stainless steel with acrylic lighting"
+    ],
+    [
+     "Ventilation",
+     "Axial fan"
+    ],
+    [
+     "Cabin walls",
+     "Hairline stainless steel"
+    ],
+    [
+     "Floor",
+     "Durable PVC, easy to maintain"
+    ],
+    [
+     "Control panels",
+     "Modern and easy to use"
+    ],
+    [
+     "Drive",
+     "VVVF speed control with accurate levelling and low noise"
+    ]
+   ],
+   "photo": "images/services/hydraulic.webp",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "dumbwaiters",
+   "slug": "dumbwaiters",
+   "kind": "lift",
+   "name": "Dumbwaiters",
+   "text": "Small lifts for food, documents and other light goods, in kitchens, hospitals and offices.",
+   "intro": "A dumbwaiter carries food, documents, utensils and other small items between floors. It saves time, reduces carrying by hand and keeps the transport hygienic.\n\nDumbwaiters suit homes, restaurants, hotels, clinics and offices.",
+   "points": [
+    [
+     "Compact",
+     "Fits into small spaces without major changes to the building."
+    ],
+    [
+     "Smooth and quiet",
+     "Quiet enough for homes and restaurants."
+    ],
+    [
+     "Stainless steel cabin",
+     "Hygienic, durable and easy to clean."
+    ],
+    [
+     "Load to your needs",
+     "From 100 kg to 300 kg."
+    ],
+    [
+     "Simple controls",
+     "Push buttons that everybody understands."
+    ],
+    [
+     "Safety",
+     "Interlocks, limit switches and an emergency stop."
+    ]
+   ],
+   "specs": [
+    [
+     "Cabin",
+     "Closed, stainless steel (SS 304 or SS 316)"
+    ],
+    [
+     "Drive",
+     "Traction or drum"
+    ],
+    [
+     "Load",
+     "100 to 300 kg"
+    ],
+    [
+     "Cabin size",
+     "Made to fit the shaft and the load"
+    ],
+    [
+     "Control panel",
+     "Microprocessor with push buttons"
+    ],
+    [
+     "Safety",
+     "Door interlocks, limit switches, overspeed governor and emergency stop"
+    ]
+   ],
+   "photo": "images/services/dumbwaiter.webp",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "escalators",
+   "slug": "escalators",
+   "kind": "lift",
+   "name": "Escalators",
+   "text": "Smooth, quiet escalators for malls, airports and public buildings.",
+   "intro": "Our escalators are made for places with many visitors. They run smoothly and quietly, and their modern design suits every type of building.\n\nVVVF drive technology starts and stops the escalator gently and keeps its speed constant. This is comfortable for passengers, saves energy and reduces wear.",
+   "points": [
+    [
+     "Exact control",
+     "Precise operation with a compact metal structure."
+    ],
+    [
+     "Elegant appearance",
+     "A slim, ergonomic design for every space."
+    ],
+    [
+     "Comfortable ride",
+     "Quiet and stable, with little vibration."
+    ],
+    [
+     "Long life",
+     "Strong and light materials."
+    ],
+    [
+     "Automatic lubrication",
+     "Keeps the parts running smoothly with less maintenance."
+    ],
+    [
+     "Reliable",
+     "Built for continuous use in busy places."
+    ]
+   ],
+   "photo": "images/services/escalator.webp",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "moving-walkways",
+   "slug": "moving-walkways",
+   "kind": "lift",
+   "name": "Moving walkways",
+   "text": "Easy movement over long distances in airports, malls and metro stations.",
+   "intro": "A moving walkway carries people over long distances without effort, with luggage, a stroller, a shopping cart or a wheelchair.\n\nSpeed control gives a smooth start, constant movement and a gentle stop. It also saves energy and makes the equipment last longer.",
+   "points": [
+    [
+     "Smooth operation",
+     "A quiet, stable and comfortable ride."
+    ],
+    [
+     "Durable",
+     "Strong materials for heavy use every day."
+    ],
+    [
+     "Energy efficient",
+     "Intelligent systems reduce power consumption."
+    ],
+    [
+     "Safety",
+     "Anti-slip surfaces, emergency stop buttons and safety sensors."
+    ],
+    [
+     "Easy for everybody",
+     "For trolleys, strollers, wheelchairs and shopping carts."
+    ],
+    [
+     "Made to fit",
+     "Different lengths and angles for every building."
+    ]
+   ],
+   "photo": "images/services/walkway.webp",
+   "focus": [
+    50,
+    50
+   ]
+  }
+ ],
+ "projects": [],
+ "clients": [
+  {
+   "id": "al-khalili-group",
+   "name": "Al Khalili Group",
+   "text": "Lift systems for the group's commercial properties, used by tenants and visitors.",
+   "logo": "images/clients/al-khalili-group.webp"
+  },
+  {
+   "id": "hotel-muscat-holiday",
+   "name": "Hotel Muscat Holiday",
+   "text": "Modern lifts and escalators throughout the hotel, for its guests.",
+   "logo": "images/clients/hotel-muscat-holiday.webp"
+  },
+  {
+   "id": "the-zubair-corporation",
+   "name": "The Zubair Corporation",
+   "text": "High-performance lifts for the corporation's facilities.",
+   "logo": "images/clients/the-zubair-corporation.webp"
+  },
+  {
+   "id": "gutech-in-oman",
+   "name": "GUtech, Oman",
+   "text": "Energy-efficient lifts across the campus, for students, staff and visitors.",
+   "logo": "images/clients/gutech-in-oman.webp"
+  },
+  {
+   "id": "aster-dm-healthcare",
+   "name": "Aster DM Healthcare",
+   "text": "Special lift solutions for healthcare facilities, for patients and medical staff.",
+   "logo": "images/clients/aster-dm-healthcare.webp"
+  },
+  {
+   "id": "porsche",
+   "name": "Porsche",
+   "text": "Premium lifts for the Porsche showrooms in Oman.",
+   "logo": "images/clients/porsche.webp"
+  },
+  {
+   "id": "al-hayat-international-hospital",
+   "name": "Al Hayat International Hospital",
+   "text": "Lift systems for patients, staff and equipment.",
+   "logo": "images/clients/al-hayat-international-hospital.webp"
+  },
+  {
+   "id": "oman-investment-authority",
+   "name": "Oman Investment Authority",
+   "text": "High-capacity lifts for the authority's offices.",
+   "logo": "images/clients/oman-investment-authority.webp"
+  },
+  {
+   "id": "apollo-hospitals",
+   "name": "Apollo Hospitals",
+   "text": "Lifts and escalators across its facilities, for easier access for patients.",
+   "logo": "images/clients/apollo-hospitals.webp"
+  },
+  {
+   "id": "suhail-bahwan-group",
+   "name": "Suhail Bahwan Group",
+   "text": "Modern lifts across the group's facilities in the UAE, for employees and guests.",
+   "logo": "images/clients/suhail-bahwan-group.webp"
+  },
+  {
+   "id": "burjeel-hospital",
+   "name": "Burjeel Hospital",
+   "text": "Lifts for the safe transport of patients and staff across the hospital.",
+   "logo": "images/clients/burjeel-hospital.webp"
+  },
+  {
+   "id": "ali-shaihani-group",
+   "name": "Ali Shaihani Group",
+   "text": "Lifts for the group's properties in the UAE, for tenants and visitors.",
+   "logo": "images/clients/ali-shaihani-group.webp"
   }
  ],
  "brands": [
   {
-   "id": "sample-1",
-   "name": "Brand 1",
-   "logo": "../shared/brands/brand-1.svg",
-   "sample": true
+   "id": "fujilf",
+   "name": "FUJILF Elevator",
+   "logo": "images/brands/fujilf.webp"
   },
   {
-   "id": "sample-2",
-   "name": "Brand 2",
-   "logo": "../shared/brands/brand-2.svg",
-   "sample": true
-  },
-  {
-   "id": "sample-3",
-   "name": "Brand 3",
-   "logo": "../shared/brands/brand-3.svg",
-   "sample": true
-  },
-  {
-   "id": "sample-4",
-   "name": "Brand 4",
-   "logo": "../shared/brands/brand-4.svg",
-   "sample": true
-  },
-  {
-   "id": "sample-5",
-   "name": "Brand 5",
-   "logo": "../shared/brands/brand-5.svg",
-   "sample": true
-  },
-  {
-   "id": "sample-6",
-   "name": "Brand 6",
-   "logo": "../shared/brands/brand-6.svg",
-   "sample": true
+   "id": "garaventa-lift",
+   "name": "Garaventa Lift",
+   "logo": "images/brands/garaventa-lift.webp"
   }
  ]
 }

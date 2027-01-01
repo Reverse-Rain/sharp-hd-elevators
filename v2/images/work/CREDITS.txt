@@ -1,7 +1,0 @@
-Stand-ins for the client's own project photos. All are CC0: free for commercial use, no credit needed.
-
-project-1.webp  Man using escalators (Unsplash), CC0, https://commons.wikimedia.org/wiki/File:Man_using_escalators_(Unsplash).jpg
-project-2.webp  Looking inside to elevator (Unsplash), CC0, https://commons.wikimedia.org/wiki/File:Looking_inside_to_elevator_(Unsplash).jpg
-project-3.webp  Elevator in the Koppers Building, 2022-11-29, 01, CC0, https://commons.wikimedia.org/wiki/File:Elevator_in_the_Koppers_Building,_2022-11-29,_01.jpg
-project-4.webp  Fondo L9 2025, CC0, https://commons.wikimedia.org/wiki/File:Fondo_L9_2025.jpg
-project-5.webp  Escalators criss-crossing, Thiais–Orly station, 2024-06-26 07, CC0, https://commons.wikimedia.org/wiki/File:Escalators_criss-crossing,_Thiais%E2%80%93Orly_station,_2024-06-26_07.jpg

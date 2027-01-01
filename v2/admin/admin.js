@@ -1,9 +1,9 @@
-// The client's portal: enquiries, projects and brands of the website. Everything it saves goes through the addresses under ../api/
+// The client's portal: enquiries, services, projects, clients and brands of the website. Everything it saves goes through the addresses under ../api/
 import { CONTACT } from '../../shared/enquiry.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const make = (tag, more = {}, ...inside) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(more)) { if (k === 'click') e.addEventListener('click', v); else if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v); } e.append(...inside.filter(Boolean)); return e; };
 const root = new URL('../', location.href), file = p => new URL(p, root).href, icon = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p); return s; };
-let content = null, asks = [], mail = { to: '' }, tab = ['projects', 'brands'].find(t => location.hash === '#' + t) || 'enquiries';
+let content = null, asks = [], mail = { to: '' }, tab = ['services', 'clients', 'projects', 'brands'].find(t => location.hash === '#' + t) || 'enquiries';
 
 /* ---------- talking to the website ---------- */
 class Refused extends Error { constructor(text, code) { super(text); this.code = code; } }
@@ -28,7 +28,7 @@ async function enter() {
   $$('dialog[open]').forEach(d => d.close()); let s; try { s = await api('session'); } catch (e) { s = { off: e.message }; }
   online = !!s.stretch; const invite = online && invited(); if (s.signedIn && !invite) { [content, asks, mail] = await Promise.all([api('content'), api('enquiries'), api('mail')]); $('#door').hidden = true; $('.bar').hidden = $('#desk').hidden = false; return draw(); }
   const f = $('#door form'), fresh = !!s.setup || !!invite; $('.bar').hidden = $('#desk').hidden = true; $('#door').hidden = false; f.dataset.to = fresh ? 'setup' : 'login'; f.password.value = ''; f.password.autocomplete = fresh ? 'new-password' : 'current-password';
-  $('h1', f).textContent = s.off ? 'Not available' : fresh ? 'Create your sign-in' : 'Sign in'; $('.note', f).textContent = s.off || (fresh ? 'Choose the email and password for this portal. Use at least 10 characters for the password.' : 'Read the enquiries, and change the projects and brands on the website.'); $('.btn', f).textContent = fresh ? 'Create sign-in' : 'Sign in'; $$('.field, .btn', f).forEach(x => { x.hidden = !!s.off; }); if (!s.off) f.email.focus();
+  $('h1', f).textContent = s.off ? 'Not available' : fresh ? 'Create your sign-in' : 'Sign in'; $('.note', f).textContent = s.off || (fresh ? 'Choose the email and password for this portal. Use at least 10 characters for the password.' : 'Read the enquiries, and change the services, the work and the brands on the website.'); $('.btn', f).textContent = fresh ? 'Create sign-in' : 'Sign in'; $$('.field, .btn', f).forEach(x => { x.hidden = !!s.off; }); if (!s.off) f.email.focus();
 }
 $('#door form').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, bad = $('.error', f), b = $('.btn', f); bad.hidden = true; b.disabled = true;
@@ -40,10 +40,10 @@ $('#door form').addEventListener('submit', async e => {
 $('#out').addEventListener('click', async () => { await api('logout', 'POST').catch(() => {}); content = null; asks = []; mail = { to: '' }; $('#mail form').reset(); count(); $('#list').replaceChildren(); enter(); });
 
 /* ---------- the lists ---------- */
-const WORDS = { enquiries: { title: 'Enquiries', add: 'Email alerts', note: 'Sent with the form on the website. The newest is at the top.', none: 'No enquiries yet. New ones appear here by themselves.', page: '../#f0' }, projects: { title: 'Our work', add: 'Add a project', note: 'The first project fills the whole screen at the top of the page. Put your best wide photo there.', none: 'No projects yet. Add the first one.', page: '../work/' }, brands: { title: 'Brands', add: 'Add a brand', note: 'The logos appear on the page in this order.', none: 'No brands yet. Add the first one.', page: '../brands/' } };
+const WORDS = { enquiries: { title: 'Enquiries', add: 'Email alerts', note: 'Sent with the form on the website. The newest is at the top.', none: 'No enquiries yet. New ones appear here by themselves.', page: '../#f0' }, services: { title: 'Services', add: 'Add a service', note: 'Everything on the Services page, in this order. Each lift type has a page of its own.', none: 'No services yet. Add the first one.', page: '../services/' }, projects: { title: 'Project photos', add: 'Add a project', note: 'Large photos of finished projects on the Our work page. The first one fills the whole screen at the top, so put your best wide photo there.', none: 'No project photos yet. Until you add one, the page shows a picture of the website and your clients.', page: '../work/' }, clients: { title: 'Our work', add: 'Add a client', note: 'The clients you have worked for: logo, name and what was done. The page shows them in this order.', none: 'No clients yet. Add the first one.', page: '../work/' }, brands: { title: 'Brands', add: 'Add a brand', note: 'The logos appear on the page in this order.', none: 'No brands yet. Add the first one.', page: '../brands/' } };
 const UP = 'M12 19V5M6 11l6-6 6 6', DOWN = 'M12 5v14M6 13l6 6 6-6';
 function buttons(x, n, all) {
-  const k = tab, find = c => c[k].findIndex(q => q.id === x.id), move = by => () => quick(c => { const i = find(c); c[k].splice(i + by, 0, ...c[k].splice(i, 1)); }, 'Order saved.').then(() => $(`[data-id="${x.id}"] [data-move="${by}"]:not(:disabled)`)?.focus());
+  const k = tab, find = c => c[k].findIndex(q => q.id === x.id), move = by => () => quick(c => { const i = find(c), j = c[k].findIndex(q => q.id === all[n + by].id); [c[k][i], c[k][j]] = [c[k][j], c[k][i]]; }, 'Order saved.').then(() => $(`[data-id="${x.id}"] [data-move="${by}"]:not(:disabled)`)?.focus());
   return make('div', { class: 'does' }, make('button', { type: 'button', 'data-move': -1, 'aria-label': `Move ${x.name} up`, title: 'Move up', disabled: n === 0, click: move(-1) }, icon(UP)), make('button', { type: 'button', 'data-move': 1, 'aria-label': `Move ${x.name} down`, title: 'Move down', disabled: n === all.length - 1, click: move(1) }, icon(DOWN)),
     make('button', { type: 'button', 'aria-label': `Edit ${x.name}`, click: () => open(k, x) }, 'Edit'), make('button', { type: 'button', 'aria-label': `${x.hidden ? 'Show' : 'Hide'} ${x.name}`, click: () => quick(c => { c[k][find(c)].hidden = !x.hidden; }, x.hidden ? 'It is on the website again.' : 'Hidden from the website.') }, x.hidden ? 'Show' : 'Hide'),
     make('button', { type: 'button', class: 'delete', 'aria-label': `Delete ${x.name}`, click: async () => { if (await sure(x.name)) quick(c => { c[k].splice(find(c), 1); }, 'Deleted.'); } }, 'Delete'));
@@ -62,12 +62,15 @@ setInterval(lookAgain, 20000); document.addEventListener('visibilitychange', loo
 
 function draw() {
   count(); const w = WORDS[tab], all = tab === 'enquiries' ? asks : content[tab], lead = all.find(p => !p.hidden), states = x => make('div', { class: 'states' }, tab === 'projects' && x === lead && make('span', { class: 'state' }, 'Opens the page'), x.hidden && make('span', { class: 'state' }, 'Hidden'), x.sample && make('span', { class: 'sample' }, 'Sample'));
-  $$('[data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); $('#list').setAttribute('aria-labelledby', 'tab-' + tab); $('#desk h1').textContent = w.title; $('#desk .note').textContent = tab !== 'enquiries' || !mail.to ? w.note : mail.problem ? `The last email alert was not sent. ${mail.problem} The enquiry is safe here.` : `${w.note} Each one is also emailed to ${mail.to}.`; $('#add').textContent = w.add; $('#add').classList.toggle('solid', tab !== 'enquiries'); $('#view').href = w.page;
-  $('#list').replaceChildren(!all.length ? make('p', { class: 'empty' }, w.none) : tab === 'enquiries' ? make('ol', { class: 'asks' }, ...all.map(ask)) : tab === 'projects'
-    ? make('ol', { class: 'works' }, ...all.map((p, n) => make('li', { 'data-id': p.id, class: p.hidden ? 'off' : undefined }, make('img', { src: file(p.photo), alt: '', loading: 'lazy', style: `object-position: ${p.focus[0]}% ${p.focus[1]}%` }), make('div', {}, make('h2', {}, p.name), make('p', {}, p.lift), make('p', {}, p.emirate + (p.year ? `, ${p.year}` : '')), states(p)), buttons(p, n, all))))
-    : make('ol', { class: 'makes' }, ...all.map((b, n) => make('li', { 'data-id': b.id, class: [b.hidden && 'off', b.colour && 'own'].filter(Boolean).join(' ') || undefined }, make('div', { class: 'logo' }, make('img', { src: file(b.logo), alt: '' })), make('h2', {}, b.name), states(b), buttons(b, n, all)))));
+  $$('[data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); $('#list').setAttribute('aria-labelledby', 'tab-' + tab); $('#desk h1').textContent = w.title; $('#desk .note').textContent = tab !== 'enquiries' || !mail.to ? w.note : mail.problem ? `The last email alert was not sent. ${mail.problem} The enquiry is safe here.` : `${w.note} Each one is also emailed to ${mail.to}.`; $('#add').textContent = w.add; $('#add').classList.toggle('solid', tab !== 'enquiries'); $('#view').href = tab === 'enquiries' ? w.page : `${w.page}?new=${content.rev}`; /* browsers keep a page for ten seconds: with the number of the last save it is always the newest one */
+  const row = (x, n, all, photo, ...text) => make('li', { 'data-id': x.id, class: [x.hidden && 'off', !photo && 'bare'].filter(Boolean).join(' ') || undefined }, photo && make('img', { src: file(photo), alt: '', loading: 'lazy', style: `object-position: ${x.focus[0]}% ${x.focus[1]}%` }), make('div', {}, make('h3', {}, x.name), ...text.map(p => make('p', {}, p)), states(x)), buttons(x, n, all));
+  const card = (x, n, all, more) => make('li', { 'data-id': x.id, class: [x.hidden && 'off', more].filter(Boolean).join(' ') || undefined }, make('div', { class: 'logo' }, make('img', { src: file(x.logo), alt: '', loading: 'lazy' })), make('h3', {}, x.name), x.text && make('p', {}, x.text), states(x), buttons(x, n, all));
+  const lists = { enquiries: () => [make('ol', { class: 'asks' }, ...all.map(ask))], projects: () => [make('ol', { class: 'works' }, ...all.map((p, n) => row(p, n, all, p.photo, p.lift, p.emirate + (p.year ? `, ${p.year}` : ''))))],
+    services: () => [['Services', 'work'], ['Lift types', 'lift']].flatMap(([title, kind]) => { const part = all.filter(s => s.kind === kind); return part.length ? [make('h2', { class: 'part' }, title), make('ol', { class: 'works' }, ...part.map((s, n) => row(s, n, part, s.photo, s.text)))] : []; }),
+    clients: () => [make('ol', { class: 'makes' }, ...all.map((c, n) => card(c, n, all, 'card')))], brands: () => [make('ol', { class: 'makes' }, ...all.map((b, n) => card(b, n, all, b.colour ? 'own' : 'white')))] };
+  $('#list').replaceChildren(...all.length ? lists[tab]() : [make('p', { class: 'empty' }, w.none)]);
 }
-$$('[data-tab]').forEach(b => { b.addEventListener('click', () => { tab = b.dataset.tab; history.replaceState(null, '', '#' + tab); draw(); }); b.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const t = $$('[data-tab]'), o = t[(t.indexOf(b) + (e.key === 'ArrowRight' ? 1 : t.length - 1)) % t.length]; o.click(); o.focus(); } }); });
+$$('[data-tab]').forEach(b => { b.addEventListener('click', () => { tab = b.dataset.tab; history.replaceState(null, '', '#' + tab); draw(); b.scrollIntoView({ block: 'nearest', inline: 'center' }); }); b.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const t = $$('[data-tab]'), o = t[(t.indexOf(b) + (e.key === 'ArrowRight' ? 1 : t.length - 1)) % t.length]; o.click(); o.focus(); } }); });
 const sure = (name, text = 'It disappears from the website. To take it off only for a while, use Hide instead.') => new Promise(done => { const d = $('#ask'); $('h2', d).textContent = `Delete ${name}?`; $('p', d).textContent = text; let yes = false; $$('button', d).forEach(b => { b.onclick = () => { yes = !!b.value; d.close(); }; }); d.onclose = () => done(yes); d.showModal(); });
 
 /* ---------- pictures: made smaller here, before they are sent ---------- */
@@ -90,41 +93,75 @@ async function asLogo(f) {
   const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').putImageData(im, -x0, -y0); return { b: await blob(o, 'image/png'), warn };
 }
 
-/* ---------- the two forms ---------- */
-let now = null; // what is being edited: { kind, item, picture, focus, touched }
+// the logo of a client keeps its own colours and stands on a card of one size. What is around it becomes the card
+async function asCard(f) {
+  const c = paper(await read(f), 1200), { width: W, height: H } = c, d = c.getContext('2d').getImageData(0, 0, W, H).data, px = i => [d[i * 4], d[i * 4 + 1], d[i * 4 + 2], d[i * 4 + 3]], corners = [0, W - 1, W * (H - 1), W * H - 1].map(px), solid = corners.every(p => p[3] > 250), plain = solid && corners.every(p => p.every((v, k) => Math.abs(v - corners[0][k]) < 14)), o = document.createElement('canvas'), q = o.getContext('2d'); let back = '#fff', x0 = 0, y0 = 0, x1 = W - 1, y1 = H - 1;
+  if (plain || !solid) { // without its empty edges
+    let light = 0, seen = 0; x0 = W; y0 = H; x1 = y1 = -1; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = px(y * W + x); if (solid ? p.some((v, k) => Math.abs(v - corners[0][k]) > 20) : p[3] > 24) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); light += p[0] * .3 + p[1] * .59 + p[2] * .11; seen++; } } if (!seen) throw new Error();
+    if (solid) back = `rgb(${corners[0].slice(0, 3)})`; else if (light / seen > 200) back = '#1b2328'; // a white logo needs a dark card
+  }
+  o.width = 960; o.height = 681; q.fillStyle = back; q.fillRect(0, 0, 960, 681); const w = x1 - x0 + 1, h = y1 - y0 + 1, k = solid && !plain ? Math.min(960 / w, 681 / h) : Math.min(720 / w, 480 / h); q.imageSmoothingQuality = 'high'; q.drawImage(c, x0, y0, w, h, (960 - w * k) / 2, (681 - h * k) / 2, w * k, h * k);
+  let b = await blob(o, 'image/webp', .88); if (b?.type !== 'image/webp') b = await blob(o, 'image/jpeg', .9); return { b, warn: Math.max(w, h) < 240 ? 'This logo is small and may look blurred.' : '' };
+}
+
+/* ---------- the forms ---------- */
+// "Title: text" on each line, as it stands in the form, and back
+const asLines = l => (l || []).map(([t, p]) => p ? `${t}: ${p}` : t).join('\n');
+function asPairs(field, what) {
+  const l = field.value.split('\n').map(x => x.trim()).filter(Boolean).map(x => { const [, t, p] = x.match(/^([^:]+):\s*(.*)$/) || [, x, '']; return [t.trim(), p.trim()]; });
+  if (l.length > 24) throw new Wrong(`There is room for 24 ${what}.`, field); for (const [t, p] of l) { if (t.length > 80) throw new Wrong(`This title is too long: “${t.slice(0, 40)}…”. Put a colon after the title.`, field); if (p.length > 240) throw new Wrong(`The text after “${t}” is too long.`, field); } return l;
+}
+class Wrong extends Error { constructor(text, field) { super(text); this.field = field; } }
+const filled = (field, text) => { if (!field.value.trim()) throw new Wrong(text, field); return field.value; };
+// what is different from form to form. put: from the entry into the form, get: back again
+const FORMS = {
+  services: { form: '#service', one: 'service', picture: 'photo', read: asPhoto, name: 'Type the name.', put(f, s) { f.kind.value = s.kind; f.text.value = s.text; f.intro.value = s.intro || ''; f.points.value = asLines(s.points); f.specs.value = asLines(s.specs); },
+    get: f => ({ kind: f.kind.value, text: filled(f.text, 'Type the short text.').replace(/\s+/g, ' '), intro: f.intro.value, points: asPairs(f.points, 'features'), specs: asPairs(f.specs, 'specifications'), focus: now.focus }) },
+  projects: { form: '#project', one: 'project', picture: 'photo', read: asPhoto, name: 'Type the building name.', put(f, p) { f.lift.value = p.lift; f.emirate.value = p.emirate; f.year.value = p.year || ''; },
+    get(f) { const lift = filled(f.lift, 'Type the lift type.'), year = f.year.value.trim(); if (year && !(/^\d{4}$/.test(year) && +year >= 1970 && +year <= new Date().getFullYear() + 1)) throw new Wrong('Type the year with four digits, for example 2026.', f.year); return { lift, emirate: f.emirate.value, year: year ? +year : '', focus: now.focus }; } },
+  clients: { form: '#client', one: 'client', picture: 'logo', read: asCard, name: 'Type the name of the client.', put(f, c) { f.text.value = c.text || ''; }, get: f => ({ text: f.text.value }) },
+  brands: { form: '#brand', one: 'brand', picture: 'logo', read: asLogo, name: 'Type the brand name.', put(f, b) { f.colour.value = b.colour ? '1' : ''; }, get: f => ({ colour: !!f.colour.value }) },
+};
+let now = null; // what is being edited: { kind, item, picture, focus, touched, gone }
 function open(kind, item = null) {
-  const d = $(kind === 'projects' ? '#project' : '#brand'), f = $('form', d); f.reset(); now = { kind, item, picture: null, focus: item?.focus ? [...item.focus] : [50, 50], touched: false, d, f }; $('h2', d).textContent = item ? 'Edit ' + (kind === 'projects' ? 'project' : 'brand') : WORDS[kind].add; $('.error', d).hidden = $('[data-warn]', d).hidden = true; $$('[aria-invalid]', d).forEach(i => i.removeAttribute('aria-invalid'));
-  if (item) { f.name.value = item.name; if (kind === 'projects') { f.lift.value = item.lift; f.emirate.value = item.emirate; f.year.value = item.year || ''; } else f.colour.value = item.colour ? '1' : ''; }
-  look(item && file(item.photo || item.logo)); if (item?.sample) warn(kind === 'projects' ? 'This is a sample. Choose your own photo to replace it.' : 'This is a sample. Choose the real logo to replace it.'); d.showModal(); $('.body', d).scrollTop = 0; $('.drop input', d).focus();
+  const k = FORMS[kind], d = $(k.form), f = $('form', d); f.reset(); now = { kind, what: k.picture, item, picture: null, focus: item?.focus ? [...item.focus] : [50, 50], touched: false, gone: false, d, f }; $('h2', d).textContent = item ? `Edit ${k.one}` : WORDS[kind].add; $('.error', d).hidden = $('[data-warn]', d).hidden = true; $$('[aria-invalid]', d).forEach(i => i.removeAttribute('aria-invalid'));
+  if (item) { f.name.value = item.name; k.put(f, item); } const src = item && (item.photo || item.logo);
+  look(src && file(src)); if (item?.sample) warn(k.picture === 'photo' ? 'This is a sample. Choose your own photo to replace it.' : 'This is a sample. Choose the real logo to replace it.'); d.showModal(); $('.body', d).scrollTop = 0; $('.body input:not([type=radio]), .body input:checked', d).focus();
 }
 const warn = text => { const w = $('[data-warn]', now.d); w.textContent = text; w.hidden = !text; };
 function look(src) {
-  const box = $('.drop', now.d), seen = $('.aim, .seen', box), i = $('img', seen); box.classList.toggle('full', !!src); seen.hidden = !src; if (src) i.src = src; else i.removeAttribute('src'); $('label b', box).textContent = src ? (now.kind === 'projects' ? 'Choose another photo' : 'Choose another logo') : (now.kind === 'projects' ? 'Choose a photo' : 'Choose a logo');
-  if (now.kind === 'projects') { $('[data-aim]', now.d).hidden = !src; dot(); } else tint();
+  const box = $('.drop', now.d), seen = $('.aim, .seen', box), i = $('img', seen); box.classList.toggle('full', !!src); seen.hidden = !src; if (src) i.src = src; else i.removeAttribute('src'); $('label b', box).textContent = src ? `Choose another ${now.what}` : `Choose a ${now.what}`;
+  if (now.what === 'photo') { $$('[data-aim]', now.d).forEach(h => { h.hidden = !src; }); dot(); } tint();
 }
-const tint = () => $('.seen', now.d).classList.toggle('white', !now.f.colour.value);
-function dot() { const i = $('#project .aim img'), m = $('#project .aim i'); m.style.left = i.offsetLeft + i.offsetWidth * now.focus[0] / 100 + 'px'; m.style.top = i.offsetTop + i.offsetHeight * now.focus[1] / 100 + 'px'; }
+function tint() { // what depends on the choices in the form
+  if (now.kind === 'brands') $('.seen', now.d).classList.toggle('white', !now.f.colour.value);
+  if (now.kind === 'services') $('[data-kind]', now.d).textContent = now.f.kind.value === 'lift' ? 'Shown with its photo under “Lift types”.' : 'Shown as a short text at the top of the Services page. A photo is optional and appears only on its own page.';
+}
+function dot() { const i = $('.aim img', now.d), m = $('.aim i', now.d); m.style.left = i.offsetLeft + i.offsetWidth * now.focus[0] / 100 + 'px'; m.style.top = i.offsetTop + i.offsetHeight * now.focus[1] / 100 + 'px'; }
 const aimAt = (x, y) => { now.focus = [x, y].map(v => Math.min(100, Math.max(0, v))); now.touched = true; dot(); };
-$('#project .aim img').addEventListener('load', () => now && dot()); addEventListener('resize', () => now?.kind === 'projects' && now.d.open && dot());
-$('.aim').addEventListener('click', e => { const r = $('.aim img').getBoundingClientRect(); aimAt((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); });
-$('.aim').addEventListener('keydown', e => { const by = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key]; if (by) { e.preventDefault(); aimAt(now.focus[0] + by[0], now.focus[1] + by[1]); } });
+addEventListener('resize', () => now?.what === 'photo' && now.d.open && dot());
+$$('.aim').forEach(a => {
+  $('img', a).addEventListener('load', () => now && dot()); a.addEventListener('click', e => { const r = $('img', a).getBoundingClientRect(); aimAt((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); });
+  a.addEventListener('keydown', e => { const by = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key]; if (by) { e.preventDefault(); aimAt(now.focus[0] + by[0], now.focus[1] + by[1]); } });
+});
+$('[data-remove]').addEventListener('click', () => { now.picture = null; now.gone = now.touched = true; now.focus = [50, 50]; look(null); warn(''); $('.drop input', now.d).focus(); });
 async function take(f) {
-  if (!f) return; const mine = now; warn('Preparing the picture…'); try { const p = await (mine.kind === 'projects' ? asPhoto : asLogo)(f); if (now !== mine) return; mine.picture = p.b; mine.touched = true; mine.focus = [50, 50]; $('.error', mine.d).hidden = true; look(URL.createObjectURL(p.b)); warn(p.warn); } catch { if (now === mine) warn(mine.kind === 'projects' ? 'This file could not be read. Save the photo as JPG and try again.' : 'This logo could not be read. Try a PNG or SVG file.'); }
+  if (!f) return; const mine = now; warn('Preparing the picture…'); try { const p = await FORMS[mine.kind].read(f); if (now !== mine) return; mine.picture = p.b; mine.touched = true; mine.gone = false; mine.focus = [50, 50]; $('.error', mine.d).hidden = true; look(URL.createObjectURL(p.b)); warn(p.warn); } catch { if (now === mine) warn(mine.what === 'photo' ? 'This file could not be read. Save the photo as JPG and try again.' : 'This logo could not be read. Try a PNG or SVG file.'); }
 }
 $$('.drop').forEach(b => { $('input', b).addEventListener('change', e => { take(e.target.files[0]); e.target.value = ''; }); for (const k of ['dragenter', 'dragover']) b.addEventListener(k, e => { e.preventDefault(); b.classList.add('over'); }); for (const k of ['dragleave', 'drop']) b.addEventListener(k, e => { e.preventDefault(); b.classList.remove('over'); }); b.addEventListener('drop', e => take(e.dataTransfer.files[0])); });
 // a file dropped beside the box must not replace the page
 for (const k of ['dragover', 'drop']) addEventListener(k, e => e.preventDefault());
 
-$$('#project, #brand').forEach(d => {
+$$(Object.values(FORMS).map(k => k.form).join()).forEach(d => {
   const f = $('form', d), bad = $('.error', d), leave = () => { if (!now.touched || confirm('Close without saving?')) d.close(); };
-  f.addEventListener('input', e => { now.touched = bad.hidden = true; e.target.removeAttribute('aria-invalid'); if (now.kind === 'brands') tint(); }); $$('[data-close]', d).forEach(b => b.addEventListener('click', leave)); d.addEventListener('cancel', e => { if (e.target === d) { e.preventDefault(); leave(); } });
+  f.addEventListener('input', e => { now.touched = bad.hidden = true; e.target.removeAttribute('aria-invalid'); tint(); }); $$('[data-close]', d).forEach(b => b.addEventListener('click', leave)); d.addEventListener('cancel', e => { if (e.target === d) { e.preventDefault(); leave(); } });
   f.addEventListener('submit', async e => {
-    e.preventDefault(); const { kind, item, picture, focus } = now, project = kind === 'projects', stop = (text, field) => { bad.textContent = text; bad.hidden = false; $$('[aria-invalid]', d).forEach(i => i.removeAttribute('aria-invalid')); if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); } bad.scrollIntoView({ block: 'nearest' }); }; bad.hidden = true;
-    if (!item && !picture) return stop(project ? 'Choose a photo first.' : 'Choose a logo first.'); if (!f.name.value.trim()) return stop(project ? 'Type the building name.' : 'Type the brand name.', f.name);
-    const year = project ? f.year.value.trim() : ''; if (project) { if (!f.lift.value.trim()) return stop('Type the lift type.', f.lift); if (year && !(/^\d{4}$/.test(year) && +year >= 1970 && +year <= new Date().getFullYear() + 1)) return stop('Type the year with four digits, for example 2026.', f.year); }
+    e.preventDefault(); const { kind, item, picture, gone, what } = now, k = FORMS[kind], stop = (text, field) => { bad.textContent = text; bad.hidden = false; $$('[aria-invalid]', d).forEach(i => i.removeAttribute('aria-invalid')); if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); } bad.scrollIntoView({ block: 'nearest' }); }; bad.hidden = true; let x;
+    const has = picture || !gone && item?.[what]; if (!has && !(kind === 'services' && f.kind.value === 'work')) return stop(`Choose a ${what} first.`);
+    try { x = { name: filled(f.name, k.name), ...k.get(f) }; } catch (w) { if (w instanceof Wrong) return stop(w.message, w.field); throw w; }
     const b = $('[type=submit]', d); b.disabled = true; b.textContent = 'Saving…';
     try {
-      const path = picture ? (await api('photo', 'POST', picture)).path : null, x = project ? { name: f.name.value, lift: f.lift.value, emirate: f.emirate.value, year: year ? +year : '', focus } : { name: f.name.value, colour: !!f.colour.value }; if (path) { x[project ? 'photo' : 'logo'] = path; x.sample = false; }
+      if (picture) { x[what] = (await api('photo', 'POST', picture)).path; x.sample = false; } else if (gone) x[what] = '';
       await save(c => { if (item) { const old = c[kind].find(q => q.id === item.id); if (!old) throw new Refused('This entry was deleted in the meantime.', 409); Object.assign(old, x); } else c[kind].push({ id: crypto.randomUUID(), ...x }); }, item?.hidden ? 'Saved. It is still hidden.' : 'Saved. It is on the website now.'); d.close();
     } catch (x) { if (x.code !== 401) stop(x.message); } b.disabled = false; b.textContent = 'Save';
   });

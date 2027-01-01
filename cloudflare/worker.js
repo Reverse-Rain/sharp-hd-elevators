@@ -1,12 +1,14 @@
 // The website and its portal on Cloudflare. Answers the same addresses under /api/ as tools/portal.py does on the laptop under /v2/api/.
-//   DB      D1 database: projects, brands, enquiries, sign-ins (schema.sql)
+//   DB      D1 database: services, projects, clients, brands, enquiries, sign-ins (schema.sql)
 //   PHOTOS  Workers KV: the photos and logos the client puts in
 //   ASSETS  the files of the website, put together by build.mjs
 //   PORTAL_KEY  a secret: scrambles the passwords and encrypts the password of the mailbox. Without it nobody can sign in
 import { send, MailProblem } from './smtp.js';
+import { deep, fill, fillList, find } from '../v2/js/services.js';
+import site from './site.json';
 
 const EMIRATES = ['Ras Al Khaimah', 'Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Fujairah'];
-const UPLOAD = /^uploads\/[0-9a-f]{20}\.(webp|jpg|png)$/, OWN = /^(images\/work\/[\w-]+\.webp|\.\.\/shared\/brands\/[\w-]+\.svg)$/;
+const UPLOAD = /^uploads\/[0-9a-f]{20}\.(webp|jpg|png)$/, OWN = /^(images\/(work|services|clients|brands)\/[\w-]+\.webp|\.\.\/shared\/brands\/[\w-]+\.svg)$/;
 const TYPES = { webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png' }, HOURS = 12, COOKIE = '__Host-portal';
 
 class Problem extends Error { constructor(code, text) { super(text); this.code = code; } }
@@ -14,6 +16,10 @@ const now = () => Math.floor(Date.now() / 1000), bytes = text => new TextEncoder
 const hex = b => [...new Uint8Array(b)].map(n => n.toString(16).padStart(2, '0')).join(''), random = n => hex(crypto.getRandomValues(new Uint8Array(n)));
 const hash = async data => hex(await crypto.subtle.digest('SHA-256', typeof data === 'string' ? bytes(data) : data));
 const line = (value, label, longest = 80) => { const v = typeof value === 'string' ? value.replace(/[\x00-\x1f\x7f]/g, ' ').split(/\s+/).filter(Boolean).join(' ') : ''; if (!v) throw new Problem(400, `${label} is missing.`); if (v.length > longest) throw new Problem(400, `${label} is too long.`); return v; };
+
+// longer text keeps its line breaks. Nothing at all is fine too
+const words = (value, label, longest) => { const v = typeof value === 'string' ? value.replace(/\r\n?/g, '\n').replace(/[\x00-\x08\x0b-\x1f\x7f]/g, '').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim() : ''; if (v.length > longest) throw new Problem(400, `${label} is too long.`); return v; };
+const pairs = (value, label) => { const v = value ?? []; if (!Array.isArray(v) || v.length > 24 || !v.every(Array.isArray)) throw new Problem(400, `${label} could not be read.`); return v.map(([a, b]) => [line(a, label, 80), b ? line(b, label, 240) : '']); };
 
 /* ---------- the secret ---------- */
 function secret(env) { if (!env.PORTAL_KEY || env.PORTAL_KEY.length < 32) throw new Problem(503, 'The portal is not set up yet.'); return env.PORTAL_KEY; }
@@ -55,30 +61,47 @@ async function setup(env, request, d) {
   await env.DB.batch([env.DB.prepare('INSERT INTO admins (email, password, at) VALUES (?, ?, ?) ON CONFLICT (email) DO UPDATE SET password = excluded.password, at = excluded.at').bind(email, password, now()), env.DB.prepare('DELETE FROM sessions WHERE email = ?').bind(email)]); return enter(env, email);
 }
 
-/* ---------- projects and brands ---------- */
+/* ---------- services, projects, clients and brands ---------- */
+const KINDS = ['services', 'projects', 'clients', 'brands'], own = async (env, request) => (await env.ASSETS.fetch(new URL('/data/content.json', request.url))).json(); // the list that came with the website
 async function content(env, request) {
-  const kept = await env.DB.prepare('SELECT rev, data FROM content ORDER BY rev DESC LIMIT 1').first(); if (kept) return { rev: kept.rev, ...JSON.parse(kept.data) };
-  return { rev: 1, ...await (await env.ASSETS.fetch(new URL('/data/content.json', request.url))).json() }; // the first time: start from what the website shows
+  const kept = await env.DB.prepare('SELECT rev, data FROM content ORDER BY rev DESC LIMIT 1').first(); if (kept) { const c = JSON.parse(kept.data); return { ...(KINDS.every(k => c[k]) ? {} : await own(env, request)), ...c, rev: kept.rev }; } // a part that is newer than the last save starts from the website's own list
+  return { ...await own(env, request), rev: 1 }; // the first time: start from what the website shows
 }
 async function save(env, request, sent) {
   const old = await content(env, request), changed = 'Somebody else saved a change in the meantime. You now see the newest version. Please make your change again.'; if (sent.rev !== old.rev) throw new Problem(409, changed);
   const list = k => { const v = sent[k]; if (!Array.isArray(v) || v.length > 300 || !v.every(x => x && typeof x === 'object' && !Array.isArray(x))) throw new Problem(400, 'The list could not be read.'); return v; };
-  const known = new Set([...old.projects.map(p => p.photo), ...old.brands.map(b => b.logo)]), fresh = [];
+  const known = new Set(KINDS.flatMap(k => old[k].map(x => x.photo || x.logo)).filter(Boolean)), fresh = [];
   const picture = (v, label) => { if (typeof v !== 'string' || !(UPLOAD.test(v) || OWN.test(v)) || (!known.has(v) && !UPLOAD.test(v))) throw new Problem(400, `${label} is missing.`); if (!known.has(v)) fresh.push([v, label]); return v; };
+  const spot = f => Array.isArray(f) && f.length === 2 && f.every(n => typeof n === 'number' && n >= 0 && n <= 100) ? f.map(Math.round) : [50, 50];
   const flags = (x, ...names) => Object.fromEntries(names.filter(n => x[n] === true).map(n => [n, true])), id = x => typeof x.id === 'string' && /^[\w-]{1,40}$/.test(x.id) ? x.id : random(6);
   const projects = list('projects').map(p => {
-    const year = p.year || '', f = p.focus; if (year && !(Number.isInteger(year) && year >= 1970 && year <= new Date().getFullYear() + 1)) throw new Problem(400, 'Check the year.'); if (!EMIRATES.includes(p.emirate)) throw new Problem(400, 'Choose the Emirate.');
-    return { id: id(p), name: line(p.name, 'The building name'), lift: line(p.lift, 'The lift type'), emirate: p.emirate, year, photo: picture(p.photo, 'The photo'), focus: Array.isArray(f) && f.length === 2 && f.every(n => typeof n === 'number' && n >= 0 && n <= 100) ? f.map(Math.round) : [50, 50], ...flags(p, 'sample', 'hidden') };
-  }), brands = list('brands').map(b => ({ id: id(b), name: line(b.name, 'The brand name'), logo: picture(b.logo, 'The logo'), ...flags(b, 'colour', 'sample', 'hidden') }));
-  for (const l of [projects, brands]) if (new Set(l.map(x => x.id)).size !== l.length) throw new Problem(400, 'The same entry was sent twice.');
+    const year = p.year || ''; if (year && !(Number.isInteger(year) && year >= 1970 && year <= new Date().getFullYear() + 1)) throw new Problem(400, 'Check the year.'); if (!EMIRATES.includes(p.emirate)) throw new Problem(400, 'Choose the Emirate.');
+    return { id: id(p), name: line(p.name, 'The building name'), lift: line(p.lift, 'The lift type'), emirate: p.emirate, year, photo: picture(p.photo, 'The photo'), focus: spot(p.focus), ...flags(p, 'sample', 'hidden') };
+  }), brands = list('brands').map(b => ({ id: id(b), name: line(b.name, 'The brand name'), logo: picture(b.logo, 'The logo'), ...flags(b, 'colour', 'sample', 'hidden') })), clients = list('clients').map(c => ({ id: id(c), name: line(c.name, 'The name of the client'), text: words(c.text, 'The text', 240), logo: picture(c.logo, 'The logo'), ...flags(c, 'sample', 'hidden') }));
+  // the address of a service is made from its name once and then stays, so links to it keep working
+  const taken = new Set(['page']), slug = (x, name) => { const from = typeof x.slug === 'string' && /^[a-z\d]+(-[a-z\d]+)*$/.test(x.slug) && x.slug.length <= 60 ? x.slug : name.toLowerCase().normalize('NFKD').replace(/[^a-z\d]+/g, '-').slice(0, 50).replace(/^-+|-+$/g, '') || 'service'; let s = from; for (let n = 2; taken.has(s); n++) s = `${from}-${n}`; taken.add(s); return s; };
+  const services = list('services').map(s => { const name = line(s.name, 'The name'); return { id: id(s), slug: slug(s, name), kind: s.kind === 'lift' ? 'lift' : 'work', name, text: line(s.text, 'The short text', 300), intro: words(s.intro, 'The full text', 4000), points: pairs(s.points, 'The features'), specs: pairs(s.specs, 'The specifications'), ...(s.photo && { photo: picture(s.photo, 'The photo'), focus: spot(s.focus) }), ...flags(s, 'sample', 'hidden') }; });
+  const next = { services, projects, clients, brands };
+  for (const l of Object.values(next)) if (new Set(l.map(x => x.id)).size !== l.length) throw new Problem(400, 'The same entry was sent twice.');
   for (const [name, label] of fresh) if (!await env.DB.prepare('SELECT 1 FROM photos WHERE name = ?').bind(name).first()) throw new Problem(400, `${label} is missing.`);
-  const rev = old.rev + 1; try { await env.DB.prepare('INSERT INTO content (rev, data, at) VALUES (?, ?, ?)').bind(rev, JSON.stringify({ projects, brands }), now()).run(); } catch (e) { if (/UNIQUE|constraint/i.test(e.message)) throw new Problem(409, changed); throw e; } // two saves at the same moment: only one gets the number
-  await env.DB.prepare('DELETE FROM content WHERE rev < ?').bind(rev - 50).run(); return { rev, projects, brands };
+  const rev = old.rev + 1; try { await env.DB.prepare('INSERT INTO content (rev, data, at) VALUES (?, ?, ?)').bind(rev, JSON.stringify(next), now()).run(); } catch (e) { if (/UNIQUE|constraint/i.test(e.message)) throw new Problem(409, changed); throw e; } // two saves at the same moment: only one gets the number
+  await env.DB.prepare('DELETE FROM content WHERE rev < ?').bind(rev - 50).run(); return { rev, ...next };
 }
 // what visitors get: only what is switched on
-async function shown(env, request) {
-  const c = await content(env, request), out = l => l.filter(x => !x.hidden).map(({ hidden, ...x }) => x);
-  return Response.json({ projects: out(c.projects), brands: out(c.brands) }, { headers: { 'Cache-Control': 'no-cache' } });
+const visible = c => Object.fromEntries(KINDS.map(k => [k, c[k].filter(x => !x.hidden).map(({ hidden, ...x }) => x)]));
+const shown = async (env, request) => Response.json(visible(await content(env, request)), { headers: { 'Cache-Control': 'no-cache' } });
+
+/* ---------- the pages with the services: written here, so that search engines read them too ---------- */
+async function services(env, request, url, path) {
+  const slug = path.slice(10).replace(/\/$/, ''), go = (to, code) => Response.redirect(new URL(to, url.origin).href, code); if (slug && !path.endsWith('/')) return go(path + '/' + url.search, 301);
+  let list; try { list = visible(await content(env, request)).services; } catch (e) { console.error(path, e.message); list = (await own(env, request)).services; } // should the database not answer, visitors still get the website's own list
+  const s = slug && find(list, slug); if (slug && !s) return go('/services/', 302); // deleted, hidden or never there
+  const page = await env.ASSETS.fetch(new URL(s ? '/services/page/' : '/services/', url.origin)), html = await page.text(), address = (site.address || url.origin).replace(/\/$/, ''), headers = new Headers(page.headers); for (const h of ['ETag', 'Content-Length', 'Last-Modified']) headers.delete(h); headers.set('Cache-Control', 'private, max-age=10');
+  return new Response(s ? fill(html, s, list, address) : fillList(html, list), { headers });
+}
+async function sitemap(env, request, url) {
+  const map = await env.ASSETS.fetch(new URL('/sitemap.xml', url.origin)), xml = await map.text(), list = await content(env, request).then(c => visible(c).services).catch(() => []);
+  return new Response(xml.replace('</urlset>', () => list.filter(deep).map(s => `  <url><loc>${(site.address || url.origin).replace(/\/$/, '')}/services/${s.slug}/</loc></url>\n`).join('') + '</urlset>'), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-cache' } });
 }
 
 /* ---------- photos and logos ---------- */
@@ -168,6 +191,8 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Not allowed', { status: 405 });
     if (old) return Response.redirect(new URL(path.replace(/^\/+/, '/') + url.search, url.origin).href, 301);
     if (path === '/data/content.json') try { return await shown(env, request); } catch (e) { console.error(path, e.message); } // should the database not answer, visitors still get the website's own list below
+    if (path === '/services' || path.startsWith('/services/')) return path === '/services' ? Response.redirect(url.origin + '/services/', 301) : services(env, request, url, path);
+    if (path === '/sitemap.xml') return sitemap(env, request, url);
     if (path.startsWith('/uploads/')) return picture(env, path.slice(1));
     return env.ASSETS.fetch(request);
   }

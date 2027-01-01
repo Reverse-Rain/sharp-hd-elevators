@@ -2,9 +2,9 @@
 .sample { display: inline-block; padding: 3px 10px; border-radius: 6px; background: var(--lamp); color: var(--ink); font-size: .8125rem; font-weight: 620; line-height: 1.5; letter-spacing: 0; vertical-align: middle; }
 /* --edge: the content ends before the lift buttons on the right. --bar: on upright screens the lift is a bar at the bottom */
 .sub { background: var(--night); --edge: max(var(--gutter), calc(clamp(14px, 2vw, 32px) + 84px)); --bar: 0px; }
-@media (min-aspect-ratio: 1/1) and (max-height: 620px) { .sub { --edge: calc(clamp(14px, 2vw, 32px) + 108px); } } @media (max-aspect-ratio: 1/1) { .sub { --edge: var(--gutter); --bar: 76px; } .sub .display { padding-left: 18px; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) { .sub { --edge: calc(clamp(14px, 2vw, 32px) + 108px); } } @media (max-aspect-ratio: 1/1) { .sub { --edge: var(--gutter); } .sub .panel { display: none; /* the pages are in the menu, and the floors on the home page */ } }
 /* below the opening the header stands on solid dark, so nothing shows through the logo */
-.sub .top { transition: padding .35s; } .sub .top::before { transition: background-color .35s; } .below .top { padding-block: 10px; } .below .top::before { inset: 0; background: rgb(4 7 10 / .97); }
+.sub .top { transition: padding .35s; } .sub .top::before { transition: background-color .35s; background-image: linear-gradient(rgb(4 7 10 / .88) 45%, transparent); } .below .top { padding-block: 10px; } .below .top::before { inset: 0; background: rgb(4 7 10 / .97); }
 .photo { position: relative; display: block; overflow: hidden; background: #0c1216; cursor: zoom-in; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .photo .sample { position: absolute; left: 16px; top: 16px; }
@@ -47,12 +47,12 @@
 
 /* movement: the title rises, photos open as they come into view, all of it waits while the lift doors are closed */
 @media (prefers-reduced-motion: no-preference) {
-  .js .title h1 span { animation: rise 1.1s var(--rise) .15s both; } .js .title .lead, .js .caption { animation: show 1s ease-out .55s both; } .js .opening .photo img { animation: settle 2.4s var(--rise) both; }
-  .js .projects .photo img { clip-path: inset(0 0 100% 0); scale: 1.1; transition: clip-path 1.15s var(--rise), scale 1.6s var(--rise); } .js .projects .seen .photo img { clip-path: inset(0); scale: 1; }
-  .js .projects .about, .js .projects .sample { opacity: 0; transition: opacity .8s .35s; } .js .projects .seen .about, .js .projects .seen .sample { opacity: 1; }
-  .js .logos li > * { animation: show .9s ease-out calc(var(--i, 0) * 80ms + .45s) both; } :is(.arriving, .arrived).js .logos li > * { animation-delay: calc(var(--i, 0) * 80ms + .7s); }
-  :is(.arriving, .arrived).js .title h1 span { animation-delay: .55s; } :is(.arriving, .arrived).js :is(.title .lead, .caption) { animation-delay: .95s; }
-  .arriving.js :is(.title h1 span, .title .lead, .caption, .opening .photo img, .logos li > *) { animation-play-state: paused; }
+  .js .title h1 span { animation: rise .55s var(--rise) .03s both; } .js .title .lead, .js .title .actions, .js .caption { animation: show .45s ease-out .15s both; } .js .opening .photo img { animation: settle 1.1s var(--rise) both; }
+  .js .projects .photo img { clip-path: inset(0 0 100% 0); scale: 1.1; transition: clip-path .7s var(--rise), scale 1s var(--rise); } .js .projects .seen .photo img { clip-path: inset(0); scale: 1; }
+  .js .projects .about, .js .projects .sample { opacity: 0; transition: opacity .5s .15s; } .js .projects .seen .about, .js .projects .seen .sample { opacity: 1; }
+  .js .logos li > * { animation: show .6s ease-out calc(var(--i, 0) * 50ms + .2s) both; } :is(.arriving, .arrived).js .logos li > * { animation-delay: calc(var(--i, 0) * 40ms + .15s); }
+  :is(.arriving, .arrived).js .title h1 span { animation-delay: .1s; } :is(.arriving, .arrived).js :is(.title .lead, .title .actions, .caption) { animation-delay: .2s; }
+  .arriving.js :is(.title h1 span, .title .lead, .title .actions, .caption, .opening .photo img, .logos li > *) { animation-play-state: paused; }
 }
 @keyframes rise { from { transform: translateY(112%); } } @keyframes show { from { opacity: 0; } } @keyframes settle { from { scale: 1.08; } }
 
@@ -86,3 +86,19 @@
 .gold .opening::after { content: none; } .gold .opening .photo { -webkit-mask: linear-gradient(90deg, transparent, #000 42%), linear-gradient(#000 56%, transparent 99%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 42%) intersect, linear-gradient(#000 56%, transparent 99%); }
 .gold :is(.deeds section, .kinds dl div, .names li) { border-top-color: rgb(214 158 92 / .5); } .gold .foot { border-top-color: rgb(214 158 92 / .4); }
 @media (max-width: 760px) { .gold .opening .photo { -webkit-mask: linear-gradient(#000 52%, transparent 96%); mask: linear-gradient(#000 52%, transparent 96%); } .gold::before { background: repeating-linear-gradient(90deg, rgb(4 6 8 / .8) 0, rgb(4 6 8 / .12) 6px 9px, rgb(4 6 8 / .8) 15px), radial-gradient(120% 60% at 110% 34%, rgb(160 102 48 / .6), transparent 80%), radial-gradient(110% 46% at -10% 104%, rgb(150 94 42 / .5), transparent 78%), #04070a; } }
+
+/* services: the lift types with their photos. Each leads to a page of its own (services/page/, filled by js/services.js) */
+.lifts { list-style: none; padding: 0; margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) clamp(16px, 1.7vw, 28px); } .lifts a { display: block; text-decoration: none; } .lifts .photo { aspect-ratio: 4 / 3; border-radius: 4px; cursor: pointer; } .lifts .photo img { transition: scale .6s var(--rise); } .lifts a:hover img { scale: 1.04; }
+.lifts h3 { margin-top: 18px; font-size: clamp(1.25rem, 1.6vw, 1.6rem); font-stretch: 114%; font-weight: 600; line-height: 1.25; text-decoration: underline transparent 1.5px; text-underline-offset: 7px; transition: text-decoration-color .25s; } .lifts a:hover h3 { text-decoration-color: var(--lamp); } .lifts p { margin-top: 6px; color: var(--muted); max-width: 42ch; }
+/* the page of one service */
+.opening .title .actions { margin-top: 24px; pointer-events: auto; } #service .title h1 { font-size: clamp(2.9rem, 6.4vw, 7.4rem); } #service .still .photo img { object-position: 50% 50%; } #service .plain { height: auto; min-height: 0; padding-top: clamp(128px, 24vh, 240px); } #service .plain .title { position: static; margin: 0 var(--gutter); } #service .plain::after { content: none; }
+#service .story { padding-top: clamp(40px, 5vw, 80px); } #service .story p { font-size: 1.1875rem; } .story p + p { margin-top: 16px; } .story h2 { margin-bottom: 22px; font-size: clamp(1.5rem, 2.1vw, 2.1rem); font-stretch: 114%; line-height: 1.2; } .names a { text-decoration: none; display: block; transition: color .25s; } .names a:hover { color: var(--lamp); }
+/* our clients: their logos in their own colours, all on the same light card */
+.under { margin-top: 12px; color: var(--muted); max-width: 56ch; } .clients { list-style: none; padding: 0; margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(30px, 3.4vw, 52px) clamp(16px, 1.7vw, 28px); } .clients .card { aspect-ratio: 640 / 454; border-radius: 4px; overflow: hidden; background: #ece5d9; } .clients img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; } .clients h3 { margin-top: 16px; font-size: 1.3125rem; font-stretch: 112%; font-weight: 600; line-height: 1.3; } .clients p { margin-top: 4px; color: var(--muted); }
+/* the message from the CEO */
+.letter { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); align-items: center; } .letter img { display: block; width: 100%; height: auto; border-radius: 4px; } .letter p { margin-top: 16px; color: var(--muted); max-width: 62ch; } .letter .signed { margin-top: 24px; color: var(--text); font-weight: 600; font-size: 1.1875rem; } .signed span { display: block; font-weight: 400; font-size: 1rem; color: var(--muted); }
+/* contact: large ways to reach the company, and the form */
+.reach { padding-bottom: clamp(72px, 9vw, 140px); } .sides { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); margin-top: clamp(30px, 5vh, 60px); } .ways h2 { margin: 40px 0 10px; font-size: 1.25rem; font-stretch: 112%; } .ways p { color: var(--muted); } #ways { display: grid; } #ways a { padding: 18px 0; border-top: 1px solid rgb(243 239 232 / .2); text-decoration: none; color: var(--text); font-size: clamp(1.2rem, 1.8vw, 1.7rem); font-stretch: 110%; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; transition: color .25s; } #ways a:hover { color: var(--lamp); } #ways a:last-child { border-bottom: 1px solid rgb(243 239 232 / .2); } #ways small { display: block; font-size: .9375rem; font-stretch: 100%; font-weight: 400; color: var(--muted); }
+.sides form { display: grid; gap: 20px; align-content: start; }
+@media (max-width: 860px) { .clients { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lifts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sides, .letter { grid-template-columns: minmax(0, 1fr); } .letter img { max-width: 360px; } }
+@media (max-width: 760px) { #service .title h1 { font-size: 12.4vw; } .opening .title .actions { margin-top: 18px; } } @media (max-width: 560px) { .lifts { grid-template-columns: minmax(0, 1fr); } .clients h3 { font-size: 1.125rem; } }

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services | SHARP HD Elevators</title>
+<meta name="description" content="Lifts and services from SHARP HD Elevators &amp; Escalators in the UAE.">
+<!-- Design preview: keep out of search results until the client approves. Remove this line at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04070a">
+<link rel="icon" href="../../../shared/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../../shared/icon-180.png">
+<link rel="preload" href="../../../shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/pages.css">
+<script>
+  // coming from another page by lift: its doors have just closed, and open on this one. Should anything go wrong, they are gone after eight seconds
+  document.documentElement.classList.add('js');
+  try { if (sessionStorage.getItem('doors')) { document.documentElement.classList.add('arriving'); setTimeout(() => document.documentElement.classList.remove('arriving'), 8000); } sessionStorage.removeItem('doors'); } catch {}
+</script>
+<script type="module" src="../../js/pages.js"></script>
+<!--head--></head>
+<body class="sub">
+<a class="skip" href="#service">Skip to the text</a>
+<div class="ride" aria-hidden="true"><div class="leaf l"></div><div class="leaf r"></div><div class="passing"></div><div class="gap"><i></i></div><div class="lintel"><b class="word"><span class="arrow"></span><span class="count">Services</span></b></div></div>
+
+<header class="top">
+  <a class="mark" href="../../"><img src="../../../shared/logo.svg" width="185" height="46" alt="SHARP HD Elevator L.L.C"></a>
+  <nav class="go" aria-label="Main"><div class="pages" id="pages"><a href="../../">Home</a><a href="../../about/">About us</a><a href="../" aria-current="page">Services</a><a href="../../work/">Our work</a><a href="../../brands/">Brands</a><a href="../../contact/">Contact us</a></div><a class="btn" href="../../contact/">Request a quote</a><button class="menu" type="button" aria-expanded="false" aria-controls="pages" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="shut" d="M4 7h16M4 12h16M4 17h16"/><path class="out" d="M6 6l12 12M18 6L6 18"/></svg></button></nav>
+</header>
+
+<nav class="panel" aria-label="Floors">
+  <button class="display" type="button" aria-expanded="false" aria-controls="floors"><span id="floor-now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5L12 5l4.5 5.5M7.5 13.5L12 19l4.5-5.5"/></svg></span><em>Floors</em></button>
+  <ol id="floors">
+    <li><a href="../../"><b>R</b><span>Roof</span></a></li>
+    <li><a href="../../#f6"><b>6</b><span>How we work</span></a></li>
+    <li><a href="../../#f5"><b>5</b><span>Passenger lifts</span></a></li>
+    <li><a href="../../#f4"><b>4</b><span>Home lifts</span></a></li>
+    <li><a href="../../#f3"><b>3</b><span>Hospital lifts</span></a></li>
+    <li><a href="../../#f2"><b>2</b><span>Goods lifts</span></a></li>
+    <li><a href="../../#f1"><b>1</b><span>Escalators</span></a></li>
+    <li><a href="../../#f0"><b>G</b><span>Request a quote</span></a></li>
+  </ol>
+</nav>
+
+<!-- The text comes from the portal: js/services.js puts it in, online already in cloudflare/worker.js -->
+<main>
+  <div id="service"><!--service--></div>
+
+  <section class="next">
+    <h2>Tell us about your building</h2>
+    <p>Send us the drawings or a short description, and we will prepare a quotation.</p>
+    <p class="actions"><a class="btn solid" href="../../contact/">Request a quote</a><a class="link" href="../../work/">See our work</a><a class="link" href="../../">Back to the home page</a></p>
+  </section>
+</main>
+<footer class="foot"><p>SHARP HD Elevators &amp; Escalators, Ras Al Khaimah, United Arab Emirates</p><p id="contact-line"><a href="../../contact/">Contact us</a><a href="../../privacy/">Privacy</a></p></footer>
+
+</body>
+</html>

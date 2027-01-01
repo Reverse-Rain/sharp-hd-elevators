@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact SHARP HD | Elevator Company in Ras Al Khaimah, UAE</title>
+<meta name="description" content="Call SHARP HD Elevators, write on WhatsApp or send an enquiry for a new lift, maintenance or modernisation.">
+<!-- Design preview: keep out of search results until the client approves. Remove this line at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04070a">
+<link rel="icon" href="../../shared/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../shared/icon-180.png">
+<link rel="preload" href="../../shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/pages.css">
+<script>
+  // coming from another page by lift: its doors have just closed, and open on this one. Should anything go wrong, they are gone after eight seconds
+  document.documentElement.classList.add('js');
+  try { if (sessionStorage.getItem('doors')) { document.documentElement.classList.add('arriving'); setTimeout(() => document.documentElement.classList.remove('arriving'), 8000); } sessionStorage.removeItem('doors'); } catch {}
+</script>
+<script type="module" src="../js/pages.js"></script>
+</head>
+<body class="sub">
+<a class="skip" href="#privacy">Skip to the text</a>
+<div class="ride" aria-hidden="true"><div class="leaf l"></div><div class="leaf r"></div><div class="passing"></div><div class="gap"><i></i></div><div class="lintel"><b class="word"><span class="arrow"></span><span class="count">Contact us</span></b></div></div>
+
+<header class="top">
+  <a class="mark" href="../"><img src="../../shared/logo.svg" width="185" height="46" alt="SHARP HD Elevator L.L.C"></a>
+  <nav class="go" aria-label="Main"><div class="pages" id="pages"><a href="../">Home</a><a href="../about/">About us</a><a href="../services/">Services</a><a href="../work/">Our work</a><a href="../brands/">Brands</a><a href="./" aria-current="page">Contact us</a></div><a class="btn" href="#quote">Request a quote</a><button class="menu" type="button" aria-expanded="false" aria-controls="pages" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="shut" d="M4 7h16M4 12h16M4 17h16"/><path class="out" d="M6 6l12 12M18 6L6 18"/></svg></button></nav>
+</header>
+
+<nav class="panel" aria-label="Floors">
+  <button class="display" type="button" aria-expanded="false" aria-controls="floors"><span id="floor-now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5L12 5l4.5 5.5M7.5 13.5L12 19l4.5-5.5"/></svg></span><em>Floors</em></button>
+  <ol id="floors">
+    <li><a href="../"><b>R</b><span>Roof</span></a></li>
+    <li><a href="../#f6"><b>6</b><span>How we work</span></a></li>
+    <li><a href="../#f5"><b>5</b><span>Passenger lifts</span></a></li>
+    <li><a href="../#f4"><b>4</b><span>Home lifts</span></a></li>
+    <li><a href="../#f3"><b>3</b><span>Hospital lifts</span></a></li>
+    <li><a href="../#f2"><b>2</b><span>Goods lifts</span></a></li>
+    <li><a href="../#f1"><b>1</b><span>Escalators</span></a></li>
+    <li><a href="../#f0"><b>G</b><span>Request a quote</span></a></li>
+  </ol>
+</nav>
+
+<main>
+  <section class="makes reach">
+    <div class="title">
+      <h1><span>Contact us</span></h1>
+      <p class="lead">For a new lift, maintenance or a repair. Call us, write to us or send the form.</p>
+    </div>
+    <div class="sides">
+      <div class="ways">
+        <p id="ways"></p>
+        <h2>Our office</h2>
+        <p>Level 42, Julphar Tower<br>Al Hisn Road, Ras Al Khaimah<br>PO Box 328066, United Arab Emirates</p>
+      </div>
+      <form id="quote" novalidate>
+      <fieldset class="emirates">
+        <legend>Where is it?</legend>
+        <div>
+          <label><input type="radio" name="emirate" value="Ras Al Khaimah" checked><span>Ras Al Khaimah</span></label>
+          <label><input type="radio" name="emirate" value="Dubai"><span>Dubai</span></label>
+          <label><input type="radio" name="emirate" value="Abu Dhabi"><span>Abu Dhabi</span></label>
+          <label><input type="radio" name="emirate" value="Sharjah"><span>Sharjah</span></label>
+          <label><input type="radio" name="emirate" value="Ajman"><span>Ajman</span></label>
+          <label><input type="radio" name="emirate" value="Umm Al Quwain"><span>Umm Al Quwain</span></label>
+          <label><input type="radio" name="emirate" value="Fujairah"><span>Fujairah</span></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label class="field">What do you need?
+          <select name="product" id="product">
+            <option>Passenger or panoramic lift</option><option>Home lift</option><option>Hospital lift</option>
+            <option>Goods, material or hydraulic lift</option><option>Dumbwaiter</option><option>Escalator or moving walkway</option><option>Not sure yet</option>
+          </select></label>
+        <label class="field">Which service?
+          <select name="service"><option>New lift</option><option>Modernise an old lift</option><option>Maintenance</option></select></label>
+      </div>
+      <div class="row">
+        <label class="field">Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+        <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required></label>
+      </div>
+      <label class="field">Anything else? <small>Optional</small><textarea name="note" rows="2" maxlength="2000" placeholder="Number of floors, drawings ready, start date"></textarea></label>
+      <p class="error" role="alert" hidden></p>
+      <p class="actions"><button class="btn solid" type="submit" value="whatsapp">Send on WhatsApp</button><button class="link" type="submit" value="email">Send by email</button></p>
+    </form>
+    </div>
+  </section>
+</main>
+<footer class="foot"><p>SHARP HD Elevators &amp; Escalators, Ras Al Khaimah, United Arab Emirates</p><p id="contact-line"><a href="../privacy/">Privacy</a></p></footer>
+
+</body>
+</html>

@@ -10,9 +10,10 @@ from email.utils import formatdate
 from urllib.parse import urlparse
 
 EMIRATES = ['Ras Al Khaimah', 'Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Fujairah']
-PHOTO = re.compile(r'(uploads/[0-9a-f]{20}\.(webp|jpg|png)|images/work/[\w-]+\.webp|\.\./shared/brands/[\w-]+\.svg)')
+PHOTO = re.compile(r'(uploads/[0-9a-f]{20}\.(webp|jpg|png)|images/(work|services|clients|brands)/[\w-]+\.webp|\.\./shared/brands/[\w-]+\.svg)')
 KINDS = [('webp', lambda b: b[:4] == b'RIFF' and b[8:12] == b'WEBP'), ('jpg', lambda b: b[:3] == b'\xff\xd8\xff'), ('png', lambda b: b[:8] == b'\x89PNG\r\n\x1a\n')]
 BIGGEST = 15 * 1024 * 1024
+KEPT = ('services', 'projects', 'clients', 'brands')
 HOURS = 12  # how long a sign-in lasts
 PORTS = (465, 587)  # the two secure ways to hand an email to a mail server
 CERTS = '/etc/ssl/cert.pem' if os.path.exists('/etc/ssl/cert.pem') else None  # Python on a Mac does not find the system's certificates by itself
@@ -27,6 +28,19 @@ def line(value, label, longest=80):
     if not value: raise Problem(400, f'{label} is missing.')
     if len(value) > longest: raise Problem(400, f'{label} is too long.')
     return value
+
+
+def words(value, label, longest):
+    """Longer text keeps its line breaks. Nothing at all is fine too."""
+    value = re.sub(r'\n{3,}', '\n\n', re.sub(r' ?\n ?', '\n', re.sub(r'[^\S\n]+', ' ', re.sub(r'[\x00-\x08\x0b-\x1f\x7f]', '', value.replace('\r\n', '\n'))))).strip() if isinstance(value, str) else ''
+    if len(value) > longest: raise Problem(400, f'{label} is too long.')
+    return value
+
+
+def pairs(value, label):
+    value = value or []
+    if not isinstance(value, list) or len(value) > 24 or not all(isinstance(p, list) and p for p in value): raise Problem(400, f'{label} could not be read.')
+    return [[line(p[0], label), line(p[1], label, 240) if len(p) > 1 and p[1] else ''] for p in value]
 
 
 def scramble(password, salt): return hashlib.pbkdf2_hmac('sha256', password.encode(), bytes.fromhex(salt), 600_000).hex()
@@ -80,21 +94,21 @@ class Portal:
         except FileNotFoundError: return default
 
     def content(self):
-        kept = self.load('content.json')
-        if kept: return kept
-        with open(os.path.join(self.site, 'data', 'content.json'), encoding='utf-8') as f: return {'rev': 1, **json.load(f)}  # the first time: start from what the website shows
+        with open(os.path.join(self.site, 'data', 'content.json'), encoding='utf-8') as f: shown = {'rev': 1, **json.load(f)}
+        return {**shown, **self.load('content.json', {})}  # the first time, and for a part that is newer than the last save: start from what the website shows
 
     def save(self, sent):
         with self.lock:
             old = self.content()
             if sent.get('rev') != old['rev']: raise Problem(409, 'Somebody else saved a change in the meantime. You now see the newest version. Please make your change again.')
-            new = {'rev': old['rev'] + 1, 'projects': [self.project(p) for p in self.items(sent, 'projects')], 'brands': [self.brand(b) for b in self.items(sent, 'brands')]}
-            for k in ('projects', 'brands'):
+            taken = {'page'}
+            new = {'rev': old['rev'] + 1, 'services': [self.service(s, taken) for s in self.items(sent, 'services')], 'projects': [self.project(p) for p in self.items(sent, 'projects')], 'clients': [self.client(c) for c in self.items(sent, 'clients')], 'brands': [self.brand(b) for b in self.items(sent, 'brands')]}
+            for k in KEPT:
                 if len({x['id'] for x in new[k]}) != len(new[k]): raise Problem(400, 'The same entry was sent twice.')
             past = os.path.join(self.private, 'earlier'); write(os.path.join(past, f"{old['rev']:06d}.json"), old)
             for f in sorted(os.listdir(past))[:-50]: os.remove(os.path.join(past, f))
             write(os.path.join(self.private, 'content.json'), new)
-            write(os.path.join(self.site, 'data', 'content.json'), {k: [{a: b for a, b in x.items() if a != 'hidden'} for x in new[k] if not x.get('hidden')] for k in ('projects', 'brands')})
+            write(os.path.join(self.site, 'data', 'content.json'), {k: [{a: b for a, b in x.items() if a != 'hidden'} for x in new[k] if not x.get('hidden')] for k in KEPT})
             return new
 
     # ---------- checking what was sent ----------
@@ -111,12 +125,22 @@ class Portal:
 
     def id(self, x): return x['id'] if isinstance(x.get('id'), str) and re.fullmatch(r'[\w-]{1,40}', x['id']) else secrets.token_hex(6)
 
+    def focus(self, f): return [round(n) for n in f] if isinstance(f, list) and len(f) == 2 and all(isinstance(n, (int, float)) and 0 <= n <= 100 for n in f) else [50, 50]
+
+    def service(self, s, taken):
+        name, slug = line(s.get('name'), 'The name'), s.get('slug')
+        if not (isinstance(slug, str) and len(slug) <= 60 and re.fullmatch(r'[a-z\d]+(-[a-z\d]+)*', slug)): slug = re.sub(r'[^a-z\d]+', '-', name.lower())[:50].strip('-') or 'service'
+        free = next(x for x in (slug, *(f'{slug}-{n}' for n in range(2, 999))) if x not in taken); taken.add(free)  # the address is made from the name once and then stays
+        photo = {'photo': self.picture(s['photo'], 'The photo'), 'focus': self.focus(s.get('focus'))} if s.get('photo') else {}
+        return {'id': self.id(s), 'slug': free, 'kind': 'lift' if s.get('kind') == 'lift' else 'work', 'name': name, 'text': line(s.get('text'), 'The short text', 300), 'intro': words(s.get('intro'), 'The full text', 4000), 'points': pairs(s.get('points'), 'The features'), 'specs': pairs(s.get('specs'), 'The specifications'), **photo, **self.flags(s, 'sample', 'hidden')}
+
+    def client(self, c): return {'id': self.id(c), 'name': line(c.get('name'), 'The name of the client'), 'text': words(c.get('text'), 'The text', 240), 'logo': self.picture(c.get('logo'), 'The logo'), **self.flags(c, 'sample', 'hidden')}
+
     def project(self, p):
-        year, focus = p.get('year') or '', p.get('focus')
+        year = p.get('year') or ''
         if year and not (isinstance(year, int) and not isinstance(year, bool) and 1970 <= year <= time.localtime().tm_year + 1): raise Problem(400, 'Check the year.')
         if p.get('emirate') not in EMIRATES: raise Problem(400, 'Choose the Emirate.')
-        if not (isinstance(focus, list) and len(focus) == 2 and all(isinstance(n, (int, float)) and 0 <= n <= 100 for n in focus)): focus = [50, 50]
-        return {'id': self.id(p), 'name': line(p.get('name'), 'The building name'), 'lift': line(p.get('lift'), 'The lift type'), 'emirate': p['emirate'], 'year': year, 'photo': self.picture(p.get('photo'), 'The photo'), 'focus': [round(n) for n in focus], **self.flags(p, 'sample', 'hidden')}
+        return {'id': self.id(p), 'name': line(p.get('name'), 'The building name'), 'lift': line(p.get('lift'), 'The lift type'), 'emirate': p['emirate'], 'year': year, 'photo': self.picture(p.get('photo'), 'The photo'), 'focus': self.focus(p.get('focus')), **self.flags(p, 'sample', 'hidden')}
 
     def brand(self, b): return {'id': self.id(b), 'name': line(b.get('name'), 'The brand name'), 'logo': self.picture(b.get('logo'), 'The logo'), **self.flags(b, 'colour', 'sample', 'hidden')}
 

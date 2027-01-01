@@ -1,5 +1,5 @@
 """Shows the websites and the client's portal on this computer: python3 tools/serve.py, then open http://localhost:8123/"""
-import http.server, os, sys
+import http.server, os, re, sys
 from urllib.parse import unquote, urlparse
 from portal import Portal
 root = os.path.abspath(os.environ.get('SITE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); os.chdir(root)
@@ -13,6 +13,7 @@ class Files(http.server.SimpleHTTPRequestHandler):
         path = urlparse(self.path).path
         if path.startswith(API): return portal.handle(self, method, path[len(API):])
         if method != 'GET' or self.private(): self.close_connection = True; return self.send_error(404)
+        if re.fullmatch(r'/v2/services/[a-z\d-]+/', path): self.path = '/v2/services/page/index.html'   # one page for every lift type: js/pages.js reads the address
         super().do_GET()
     def do_GET(self): self.route('GET')
     def do_POST(self): self.route('POST')

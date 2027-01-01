@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Elevator Company in the UAE | SHARP HD Elevators &amp; Escalators</title>
-<meta name="description" content="Elevator company in Ras Al Khaimah for all seven Emirates: supply, installation, maintenance and modernisation of home, passenger, hospital and goods lifts and escalators.">
+<meta name="description" content="Elevator and escalator company based in Ras Al Khaimah: design, supply, installation, maintenance and modernisation of home, passenger, hospital and goods lifts and escalators.">
 <!-- Design preview: keep out of search results until the client approves. Remove this line at launch. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#04070a">
@@ -18,6 +18,13 @@
 <link rel="modulepreload" href="js/rooms.js">
 <link rel="modulepreload" href="js/lift.js">
 <link rel="modulepreload" href="../shared/vendor/three.js">
+<link rel="preload" href="models/doors.bin" as="fetch" crossorigin>
+<link rel="preload" href="models/colour.bin" as="fetch" crossorigin>
+<link rel="preload" href="models/doors_light0.webp" as="fetch" crossorigin>
+<link rel="preload" href="models/doors_light1.webp" as="fetch" crossorigin>
+<link rel="preload" href="models/doors_marble.webp" as="fetch" crossorigin>
+<link rel="preload" href="models/doors_walnut.webp" as="fetch" crossorigin>
+<link rel="preload" href="models/doors_m2.webp" as="fetch" crossorigin>
 <script>
   // coming from another page by lift: its doors have just closed, and open on this one. Should anything go wrong, they are gone after eight seconds
   document.documentElement.classList.add('js');
@@ -35,7 +42,7 @@
 
 <header class="top">
   <a class="mark" href="#roof"><img src="../shared/logo.svg" width="185" height="46" alt="SHARP HD Elevator L.L.C"></a>
-  <nav class="go" aria-label="Main"><a href="about/">About us</a><a href="services/">Services</a><a href="work/">Our work</a><a href="brands/">Brands</a><a class="btn" href="#f0">Request a quote</a></nav>
+  <nav class="go" aria-label="Main"><div class="pages" id="pages"><a href="#roof" aria-current="page">Home</a><a href="about/">About us</a><a href="services/">Services</a><a href="work/">Our work</a><a href="brands/">Brands</a><a href="contact/">Contact us</a></div><a class="btn" href="#f0">Request a quote</a><button class="menu" type="button" aria-expanded="false" aria-controls="pages" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="shut" d="M4 7h16M4 12h16M4 17h16"/><path class="out" d="M6 6l12 12M18 6L6 18"/></svg></button></nav>
 </header>
 
 <nav class="panel" aria-label="Floors">
@@ -49,10 +56,6 @@
     <li><a href="#f2" data-stop="5"><b>2</b><span>Goods lifts</span></a></li>
     <li><a href="#f1" data-stop="6"><b>1</b><span>Escalators</span></a></li>
     <li><a href="#f0" data-stop="8"><b>G</b><span>Request a quote</span></a></li>
-    <li class="page"><a href="about/"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0-.01 0zM2.5 20a6.5 6.5 0 0 1 13 0M15.5 4.3a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></svg></b><span>About us</span></a></li>
-    <li class="page"><a href="services/"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></b><span>Services</span></a></li>
-    <li class="page"><a href="work/"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M14 10h5v11M3 21h18M8.5 8h2M8.5 12h2M8.5 16h2"/></svg></b><span>Our work</span></a></li>
-    <li class="page"><a href="brands/"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12V4.5H11l9.5 9.5-7.5 7.5zM8 9h.01"/></svg></b><span>Brands</span></a></li>
   </ol>
 </nav>
 
@@ -60,7 +63,7 @@
   <section id="roof" class="stop hero" data-stop="0">
     <div class="copy">
       <h1>We lift the Emirates.</h1>
-      <p class="lead">SHARP HD is an elevator company in the UAE. We design, supply, install, modernise and maintain lifts and escalators, from Ras Al Khaimah to all seven Emirates.</p>
+      <p class="lead">SHARP HD is an elevator and escalator company based in Ras Al Khaimah. We design, supply, install, modernise and maintain lifts and escalators.</p>
       <p class="actions"><a class="btn solid" href="#f0">Request a quote</a><a class="link" href="#f6">Ride down</a></p>
     </div>
   </section>
@@ -82,7 +85,7 @@
     <div class="copy">
       <h2>Passenger and panoramic lifts</h2>
       <p>For offices, hotels and apartment towers. Glass cabins where there is a view, steel cabins where there is a crowd.</p>
-      <a class="link" href="#f0" data-ask="Passenger or panoramic lift">Ask about passenger lifts</a>
+      <p class="actions"><a class="link" href="services/passenger-lifts/">Passenger lifts</a><a class="link" href="services/panoramic-lifts/">Panoramic lifts</a><a class="link" href="#f0" data-ask="Passenger or panoramic lift">Request a quote</a></p>
     </div>
   </section>
 
@@ -90,7 +93,7 @@
     <div class="copy">
       <h2>Home lifts</h2>
       <p>For villas. A small lift that takes up little floor space, finished to match the rooms it opens into.</p>
-      <a class="link" href="#f0" data-ask="Home lift">Ask about home lifts</a>
+      <p class="actions"><a class="link" href="services/home-lifts/">More about home lifts</a><a class="link" href="#f0" data-ask="Home lift">Request a quote</a></p>
     </div>
   </section>
 
@@ -98,7 +101,7 @@
     <div class="copy">
       <h2>Hospital lifts</h2>
       <p>Deep enough for a bed and the people moving it, with wide doors and level landings so wheels roll straight in.</p>
-      <a class="link" href="#f0" data-ask="Hospital lift">Ask about hospital lifts</a>
+      <p class="actions"><a class="link" href="services/hospital-lifts/">More about hospital lifts</a><a class="link" href="#f0" data-ask="Hospital lift">Request a quote</a></p>
     </div>
   </section>
 
@@ -106,7 +109,7 @@
     <div class="copy">
       <h2>Goods lifts and dumbwaiters</h2>
       <p>For warehouses, shops and kitchens. Hydraulic and material lifts carry the heavy loads. Dumbwaiters carry the small ones.</p>
-      <a class="link" href="#f0" data-ask="Goods, material or hydraulic lift">Ask about goods lifts</a>
+      <p class="actions"><a class="link" href="services/goods-lifts/">Goods lifts</a><a class="link" href="services/hydraulic-lifts/">Hydraulic lifts</a><a class="link" href="services/dumbwaiters/">Dumbwaiters</a><a class="link" href="#f0" data-ask="Goods, material or hydraulic lift">Request a quote</a></p>
     </div>
   </section>
 
@@ -114,16 +117,16 @@
     <div class="copy">
       <h2>Escalators and moving walkways</h2>
       <p>For places where people arrive all at once and nobody wants to wait for a door to open.</p>
-      <a class="link" href="#f0" data-ask="Escalator or moving walkway">Ask about escalators</a>
+      <p class="actions"><a class="link" href="services/escalators/">Escalators</a><a class="link" href="services/moving-walkways/">Moving walkways</a><a class="link" href="#f0" data-ask="Escalator or moving walkway">Request a quote</a></p>
     </div>
   </section>
 
   <section id="all" class="stop" data-stop="7">
     <div class="copy">
-      <h2>Seven Emirates, one team</h2>
-      <ol class="places"><li>Abu Dhabi</li><li>Dubai</li><li>Sharjah</li><li>Ajman</li><li>Umm Al Quwain</li><li>Fujairah</li><li>Ras Al Khaimah</li></ol>
-      <p>We work with property developers, building contractors, consultants and facility managers, and directly with schools, hospitals, warehouses and villa owners.</p>
-      <p class="actions"><a class="link" href="work/">See our work</a><a class="link" href="brands/">Brands we supply</a><a class="link" href="#f0">Tell us about yours</a></p>
+      <h2>Who we work with</h2>
+      <ul class="places"><li>Property developers</li><li>Building contractors</li><li>Consultants</li><li>Facility managers</li><li>Schools and hospitals</li><li>Warehouses</li><li>Villa owners</li></ul>
+      <p>Tell us about your building, and we will prepare a quotation.</p>
+      <p class="actions"><a class="link" href="work/">See our work</a><a class="link" href="brands/">Brands we supply</a><a class="link" href="#f0">Request a quote</a></p>
     </div>
   </section>
 
@@ -158,7 +161,7 @@
       <label class="field">Anything else? <small>Optional</small><textarea name="note" rows="2" maxlength="2000" placeholder="Number of floors, drawings ready, start date"></textarea></label>
       <p class="error" role="alert" hidden></p>
       <p class="actions"><button class="btn solid" type="submit" value="whatsapp">Send on WhatsApp</button><button class="link" type="submit" value="email">Send by email</button></p>
-      <div class="end"><p class="fine" id="contact-line">SHARP HD Elevators &amp; Escalators, Ras Al Khaimah, United Arab Emirates</p><p class="ends"><a class="link" href="privacy/">Privacy</a><a class="link" href="#roof">Back to the roof</a></p></div>
+      <div class="end"><p class="fine" id="contact-line">SHARP HD Elevators &amp; Escalators, Ras Al Khaimah, United Arab Emirates</p><p class="ends"><a class="link" href="contact/">Contact us</a><a class="link" href="privacy/">Privacy</a><a class="link" href="#roof">Back to the roof</a></p></div>
     </form>
   </section>
 </main>

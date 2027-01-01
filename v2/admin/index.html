@@ -32,11 +32,38 @@
   </section>
 
   <section id="desk" hidden>
-    <div class="tabs" role="tablist" aria-label="Parts of the portal"><button type="button" role="tab" id="tab-enquiries" aria-controls="list" data-tab="enquiries">Enquiries<span class="new" hidden></span></button><button type="button" role="tab" id="tab-projects" aria-controls="list" data-tab="projects">Our work</button><button type="button" role="tab" id="tab-brands" aria-controls="list" data-tab="brands">Brands</button></div>
+    <div class="tabs" role="tablist" aria-label="Parts of the portal"><button type="button" role="tab" id="tab-enquiries" aria-controls="list" data-tab="enquiries">Enquiries<span class="new" hidden></span></button><button type="button" role="tab" id="tab-services" aria-controls="list" data-tab="services">Services</button><button type="button" role="tab" id="tab-clients" aria-controls="list" data-tab="clients">Our work</button><button type="button" role="tab" id="tab-projects" aria-controls="list" data-tab="projects">Project photos</button><button type="button" role="tab" id="tab-brands" aria-controls="list" data-tab="brands">Brands</button></div>
     <div class="head"><div><h1></h1><p class="note"></p></div><button class="btn solid" type="button" id="add"></button></div>
     <div id="list" role="tabpanel"></div>
   </section>
 </main>
+
+<dialog class="sheet" id="service" aria-labelledby="service-title">
+  <form novalidate>
+    <header><h2 id="service-title"></h2><button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="body">
+      <fieldset><legend>What is it?</legend><div class="pick"><label><input type="radio" name="kind" value="lift" checked><span>Lift type</span></label><label><input type="radio" name="kind" value="work"><span>Service</span></label></div></fieldset>
+      <p class="hint" data-kind></p>
+      <div class="drop"><input type="file" id="service-photo" accept="image/*"><label for="service-photo"><b>Choose a photo</b><span>Or drop it here. Any photo from a phone or camera works.</span></label><div class="aim" tabindex="0" role="application" aria-label="The part of the photo that always stays visible. Move it with the arrow keys" hidden><img alt=""><i></i></div></div>
+      <p class="hint" data-aim hidden>Select the most important part of the photo. It stays visible on every screen.</p>
+      <p class="hint" data-aim hidden><button class="link" type="button" data-remove>Remove the photo</button></p>
+      <p class="hint warn" data-warn hidden></p>
+      <label class="field">Name<input name="name" maxlength="80" autocomplete="off" required></label>
+      <label class="field">Short text<textarea name="text" maxlength="300" rows="3" required></textarea></label>
+      <p class="hint">One or two sentences for the list on the Services page.</p>
+      <h3>Its own page</h3>
+      <p class="hint">Fill in any of these, and it gets a page of its own. Leave all of them empty if the short text is enough.</p>
+      <label class="field">Full text <small>Optional</small><textarea name="intro" maxlength="4000" rows="7"></textarea></label>
+      <p class="hint">Leave a line empty to start a new paragraph.</p>
+      <label class="field">Features <small>Optional</small><textarea name="points" rows="7" placeholder="Quiet doors: A belt moves the doors smoothly and quietly."></textarea></label>
+      <p class="hint">One on each line: the title, a colon, then the text.</p>
+      <label class="field">Specifications <small>Optional</small><textarea name="specs" rows="6" placeholder="Ceiling: Stainless steel with soft LED lighting"></textarea></label>
+      <p class="hint">One on each line, written in the same way.</p>
+      <p class="error" role="alert" hidden></p>
+    </div>
+    <footer><button class="link" type="button" data-close>Cancel</button><button class="btn solid" type="submit">Save</button></footer>
+  </form>
+</dialog>
 
 <dialog class="sheet" id="project" aria-labelledby="project-title">
   <form novalidate>
@@ -50,6 +77,20 @@
       <datalist id="lifts"><option>Passenger lift</option><option>Panoramic lift</option><option>Home lift</option><option>Hospital lift</option><option>Goods lift</option><option>Hydraulic lift</option><option>Dumbwaiter</option><option>Escalators</option><option>Moving walkway</option><option>Modernised passenger lift</option></datalist>
       <div class="row"><label class="field">Emirate<select name="emirate"><option>Ras Al Khaimah</option><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Umm Al Quwain</option><option>Fujairah</option></select></label>
       <label class="field">Year <small>Optional</small><input name="year" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
+      <p class="error" role="alert" hidden></p>
+    </div>
+    <footer><button class="link" type="button" data-close>Cancel</button><button class="btn solid" type="submit">Save</button></footer>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="client" aria-labelledby="client-title">
+  <form novalidate>
+    <header><h2 id="client-title"></h2><button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="body">
+      <div class="drop logo"><input type="file" id="client-logo" accept="image/*,.svg"><label for="client-logo"><b>Choose a logo</b><span>Or drop it here. SVG, PNG or JPG.</span></label><div class="seen card" hidden><img alt=""></div></div>
+      <p class="hint warn" data-warn hidden></p>
+      <label class="field">Name of the client<input name="name" maxlength="80" autocomplete="off" required></label>
+      <label class="field">What was done <small>Optional</small><textarea name="text" maxlength="240" rows="3" placeholder="For example: Lifts for patients and medical staff."></textarea></label>
       <p class="error" role="alert" hidden></p>
     </div>
     <footer><button class="link" type="button" data-close>Cancel</button><button class="btn solid" type="submit">Save</button></footer>

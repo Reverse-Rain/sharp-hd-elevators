@@ -158,6 +158,7 @@ legend, .field { font-size: .9375rem; font-weight: 550; }
 .sent { color: var(--lamp) !important; font-weight: 550; overflow-wrap: anywhere; }
 .fine { font-size: .875rem; }
 .end { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; } .end .fine { max-width: 38ch; color: var(--muted); } .end .link { white-space: nowrap; } .ends { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 24px; }
+@media (max-width: 360px) { .end { flex-direction: column; align-items: flex-start; gap: 8px; } .ends { justify-content: flex-start; } }
 
 /* ---------- phones and narrow windows: film on top, words below ---------- */
 @media (max-aspect-ratio: 1/1) {

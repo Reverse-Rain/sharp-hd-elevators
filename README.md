@@ -24,7 +24,7 @@ Open http://localhost:8123/. Opening the file directly will not work, because br
 3. Have the client confirm the logo. `shared/logo.svg` (light second line, for the dark pages) and `shared/logo-original.svg` (original colours) come from their brochure of August 2025. The link preview picture and the tab icon do not show it yet.
 4. Have the client check every sentence about their services, the common questions in `v2/services/` and the text in `v2/privacy/`.
 5. Premium shows no samples any more (January 2027). Ask the client for photos of their finished projects: the portal has a tab for them. The Static design still has samples (`grep -c 'class="sample"' v1/index.html`); it is only in the preview on GitHub Pages, hidden from Google.
-6. Ask the client which areas the company serves. Until that is confirmed, the website only says that it is based in Ras Al Khaimah.
+6. Ask the client where the company is based and which areas it serves. Until that is confirmed, the website gives only the office address.
 7. Put the website and the portal online in the client's Cloudflare account (see "Online" below).
 
 ## Services, Our work, Clients and Brands
